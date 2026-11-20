@@ -109,3 +109,248 @@ fn lexicon_file_and_stage() {
     let (_, ok) = nrmlz(&["de", "--lexicon", "/nonexistent/terms.toml", "x"], "");
     assert!(!ok);
 }
+
+fn nrmlz_in(dir: &std::path::Path, args: &[&str], stdin: &str) -> (String, String, bool) {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_nrmlz"))
+        .args(args)
+        .env("XDG_CONFIG_HOME", dir)
+        .env_remove("NRMLZ_LEXICON")
+        .env_remove("NRMLZ_LEXICON_STAGE")
+        .env_remove("NRMLZ_ENGINE")
+        .current_dir(dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(stdin.as_bytes())
+        .unwrap();
+    let out = child.wait_with_output().unwrap();
+    (
+        String::from_utf8(out.stdout).unwrap(),
+        String::from_utf8(out.stderr).unwrap(),
+        out.status.success(),
+    )
+}
+
+#[test]
+fn engine_lexicons_layer_shipped_and_user_entries() {
+    let dir = std::env::temp_dir().join(format!("nrmlz-engine-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    // shipped Pocket list applies with --engine
+    assert_eq!(
+        nrmlz_in(
+            &dir,
+            &["de", "--engine", "pocket-bilingual", "Das Update ist da."],
+            ""
+        )
+        .0,
+        "Das Abdäht ist da.\n"
+    );
+    // a new engine starts empty; add, use, list, override, remove
+    assert_eq!(
+        nrmlz_in(&dir, &["de", "--engine", "qwen", "Ginee lacht."], "").0,
+        "Ginee lacht.\n"
+    );
+    assert!(
+        nrmlz_in(
+            &dir,
+            &["lexicon", "add", "--engine", "qwen", "--lang", "de", "Ginee", "Dschinie"],
+            ""
+        )
+        .2
+    );
+    assert!(
+        nrmlz_in(
+            &dir,
+            &[
+                "lexicon",
+                "add",
+                "--engine",
+                "qwen",
+                "--lang",
+                "de",
+                "Kaffee-Bar",
+                "Kaffee Bahr"
+            ],
+            ""
+        )
+        .2
+    );
+    assert_eq!(
+        nrmlz_in(
+            &dir,
+            &["de", "--engine", "qwen", "Ginee lacht in der Kaffee-Bar."],
+            ""
+        )
+        .0,
+        "Dschinie lacht in der Kaffee Bahr.\n"
+    );
+    assert!(
+        nrmlz_in(
+            &dir,
+            &[
+                "lexicon",
+                "add",
+                "--engine",
+                "qwen",
+                "--lang",
+                "de",
+                "ginee",
+                "Dschienie"
+            ],
+            ""
+        )
+        .2
+    );
+    assert_eq!(
+        nrmlz_in(&dir, &["de", "--engine", "qwen", "Ginee lacht."], "").0,
+        "Dschienie lacht.\n"
+    );
+    let listed = nrmlz_in(
+        &dir,
+        &[
+            "lexicon", "list", "--engine", "qwen", "--lang", "de", "--json",
+        ],
+        "",
+    )
+    .0;
+    assert_eq!(listed.lines().count(), 2, "{listed}");
+    assert!(listed.contains("\"spoken\":\"Dschienie\"") && listed.contains("\"source\":\"user\""));
+    assert!(
+        nrmlz_in(
+            &dir,
+            &["lexicon", "remove", "--engine", "qwen", "--lang", "de", "Ginee"],
+            ""
+        )
+        .2
+    );
+    assert_eq!(
+        nrmlz_in(&dir, &["de", "--engine", "qwen", "Ginee lacht."], "").0,
+        "Ginee lacht.\n"
+    );
+    // user layer overrides a shipped entry, also with different case; mapping to itself switches it off
+    assert!(
+        nrmlz_in(
+            &dir,
+            &[
+                "lexicon",
+                "add",
+                "--engine",
+                "pocket-bilingual",
+                "--lang",
+                "de",
+                "update",
+                "Apdäit"
+            ],
+            ""
+        )
+        .2
+    );
+    assert_eq!(
+        nrmlz_in(
+            &dir,
+            &["de", "--engine", "pocket-bilingual", "Das Update ist da."],
+            ""
+        )
+        .0,
+        "Das Apdäit ist da.\n"
+    );
+    assert!(
+        nrmlz_in(
+            &dir,
+            &[
+                "lexicon",
+                "add",
+                "--engine",
+                "pocket-bilingual",
+                "--lang",
+                "de",
+                "Update",
+                "Update"
+            ],
+            ""
+        )
+        .2
+    );
+    assert_eq!(
+        nrmlz_in(
+            &dir,
+            &["de", "--engine", "pocket-bilingual", "Das Update ist da."],
+            ""
+        )
+        .0,
+        "Das Update ist da.\n"
+    );
+    // shipped entries cannot be removed, the error says how to switch them off
+    let (_, err, ok) = nrmlz_in(
+        &dir,
+        &[
+            "lexicon",
+            "remove",
+            "--engine",
+            "pocket-bilingual",
+            "--lang",
+            "de",
+            "Design",
+        ],
+        "",
+    );
+    assert!(!ok && err.contains("shipped entry"), "{err}");
+    // bad names are refused; the user file stays valid TOML
+    assert!(
+        !nrmlz_in(
+            &dir,
+            &["lexicon", "add", "--engine", "../x", "--lang", "de", "a", "b"],
+            ""
+        )
+        .2
+    );
+    assert!(
+        !nrmlz_in(
+            &dir,
+            &["lexicon", "add", "--engine", "qwen", "--lang", "fr", "a", "b"],
+            ""
+        )
+        .2
+    );
+    let path = nrmlz_in(
+        &dir,
+        &["lexicon", "path", "--engine", "qwen", "--lang", "de"],
+        "",
+    )
+    .0;
+    let text = std::fs::read_to_string(path.trim()).unwrap();
+    assert!(
+        text.contains("[terms]") && text.contains("Kaffee"),
+        "{text}"
+    );
+    // engine + explicit lexicon file: the file is applied on top
+    std::fs::write(
+        dir.join("extra.toml"),
+        "[terms]\n\"Kaffee-Bar\" = \"Café\"\n",
+    )
+    .unwrap();
+    assert_eq!(
+        nrmlz_in(
+            &dir,
+            &[
+                "de",
+                "--engine",
+                "qwen",
+                "--lexicon",
+                dir.join("extra.toml").to_str().unwrap(),
+                "In der Kaffee-Bar."
+            ],
+            ""
+        )
+        .0,
+        "In der Café.\n"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}

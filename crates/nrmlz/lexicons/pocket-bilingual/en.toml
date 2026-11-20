@@ -1,8 +1,12 @@
 # Respellings for the Foxline bilingual Pocket TTS model (English sentences).
 # The model reads "Okay"/"OK" as "okah"; spelled letters "O K" were chosen by listening (2026-11-08).
+# "Mind" comes out as "mint"/"meant" even with English voices; "Myned" was heard as "mind" in 24 of 24 takes and chosen by
+# listening (2026-11-15). Also applies to English stretches inside German sentences once the front end routes them here.
 case_sensitive = false
 
 [terms]
 Okay = "O K"
 OK = "O K"
 "O.K." = "O K"
+Mind = "Myned"
+Minds = "Myneds"

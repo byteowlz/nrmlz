@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased - respelling lexicons per TTS engine, user-expandable
+
+- `--engine <name>` (config `engine`) applies an engine's respelling lexicon: the list shipped with nrmlz
+  (`pocket-bilingual`) plus the user layer `~/.config/nrmlz/lexicons/<engine>/<lang>.toml`, later wins. Any engine
+  name works (e.g. `qwen` for spqx/Qwen), so each TTS keeps its own respellings.
+- `nrmlz lexicon add/remove/list/path/engines` manage the user layer from the command line; writes are atomic and
+  only land if the file still parses. Mapping a word to itself switches a shipped entry off; shipped entries cannot be
+  removed. Overrides match case-insensitively for case-insensitive entries ("update" replaces "Update").
+- `--lexicon` is repeatable; files apply on top of the engine lists. Library: `Lexicon::merge`,
+  `nrmlz::lexicon::shipped`, `SHIPPED_ENGINES`.
+
 ## Unreleased - a.m. marker reads "ae emm"
 
 - With `letter_names`, the English a.m. marker ("A M" from "a.m."/"AM") is spoken "ae emm" instead of "A em".

@@ -11,6 +11,12 @@
       "description": "Lexicon file (.toml, .json or .tsv) with terms to replace. Empty: no lexicon.",
       "default": ""
     },
+    "engine": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9-]{0,63})?$",
+      "default": "",
+      "description": "TTS engine whose respelling lexicon to apply: the shipped list (pocket-bilingual) plus the user layer ~/.config/nrmlz/lexicons/<engine>/<lang>.toml. Empty: none."
+    },
     "profile": {
       "type": "string",
       "description": "nrmlz (default, all fixes) or reference (exactly the Articulino frontend); +fix/-fix terms allowed, e.g. reference+plain-decimal.",
@@ -28,7 +34,10 @@
     },
     "lexicon_stage": {
       "type": "string",
-      "enum": ["before", "after"],
+      "enum": [
+        "before",
+        "after"
+      ],
       "description": "Apply the lexicon before normalisation (raw text) or after it (spoken form). A stage in the lexicon file wins.",
       "default": "before"
     }

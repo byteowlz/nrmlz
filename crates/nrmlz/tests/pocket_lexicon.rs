@@ -32,6 +32,57 @@ fn german_okay_is_respelled_okeh() {
 }
 
 #[test]
+fn german_loanwords_use_listened_respellings() {
+    let lex = lexicon("de");
+    for (input, expected) in [
+        (
+            "Nach dem Meeting schicke ich dir das Update.",
+            "Nach dem Meeting schicke ich dir das Abdäht.",
+        ),
+        ("Die Updates laufen nachts.", "Die Abdähts laufen nachts."),
+        (
+            "Das Design der Website ist neu.",
+            "Das Disein der Webbseit ist neu.",
+        ),
+        (
+            "Das WLAN im Hotel ist langsam.",
+            "Das Wehlahn im Hotel ist langsam.",
+        ),
+        (
+            "Der Teenager trägt Jeans.",
+            "Der Tihnähdscha trägt Dschiens.",
+        ),
+        (
+            "Mach ein Backup vor dem Download!",
+            "Mach ein Beck-App vor dem Daunlohd!",
+        ),
+        (
+            "Ich schicke dir die Mail morgen.",
+            "Ich schicke dir die Mäil morgen.",
+        ),
+        (
+            "Hast du meine E-Mail gelesen? Zwei Mails fehlen.",
+            "Hast du meine E-Mail gelesen? Zwei Mäils fehlen.",
+        ),
+        // whole words only: compounds and verbs stay as written
+        (
+            "Die Updatepflicht gilt ab heute.",
+            "Die Updatepflicht gilt ab heute.",
+        ),
+        (
+            "Wir chatten später im Teamchat.",
+            "Wir chatten später im Teamchat.",
+        ),
+    ] {
+        assert_eq!(
+            normalize_with_lexicon(Lang::De, input, &lex),
+            expected,
+            "{input}"
+        );
+    }
+}
+
+#[test]
 fn english_okay_is_spelled_o_k() {
     let lex = lexicon("en");
     for (input, expected) in [
@@ -41,6 +92,9 @@ fn english_okay_is_spelled_o_k() {
         ("That's O.K. Let's go.", "That's O K. Let's go."),
         ("It's o.k. with me.", "It's O K with me."),
         ("The token is okayish.", "The token is okayish."),
+        ("Mind the gap.", "Myned the gap."),
+        ("I don't mind waiting.", "I don't Myned waiting."),
+        ("A reminder for open minds.", "A reminder for open Myneds."),
     ] {
         assert_eq!(
             normalize_with_lexicon(Lang::En, input, &lex),

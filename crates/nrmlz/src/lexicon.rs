@@ -290,6 +290,60 @@ impl Lexicon {
     }
 }
 
+/// Respelling lexicons shipped with nrmlz, per TTS engine and language (TOML text). Respellings are
+/// engine-specific: a spelling that fixes one model can hurt another, so each engine has its own list.
+/// Engines without a shipped list (for example `qwen`) start empty; users add entries in their own layer.
+pub const SHIPPED_ENGINES: &[(&str, &str, &str)] = &[
+    (
+        "pocket-bilingual",
+        "de",
+        include_str!("../lexicons/pocket-bilingual/de.toml"),
+    ),
+    (
+        "pocket-bilingual",
+        "en",
+        include_str!("../lexicons/pocket-bilingual/en.toml"),
+    ),
+];
+
+/// The shipped lexicon text for an engine and language, if any.
+pub fn shipped(engine: &str, lang: &str) -> Option<&'static str> {
+    SHIPPED_ENGINES
+        .iter()
+        .find(|(e, l, _)| *e == engine && *l == lang)
+        .map(|(_, _, text)| *text)
+}
+
+impl Lexicon {
+    /// Merge another lexicon into this one: its entries replace entries for the same term (layering).
+    /// Stages must agree when both are explicit.
+    pub fn merge(&mut self, other: Lexicon) -> Result<&mut Self, Error> {
+        if other.explicit_stage {
+            if self.explicit_stage && self.stage != other.stage {
+                return Err(Error::Lexicon(
+                    "lexicon layers have different stages".into(),
+                ));
+            }
+            self.set_stage(other.stage);
+        }
+        for e in other.entries {
+            // A later layer overrides an earlier entry for the same word; case-insensitive entries match
+            // regardless of case ("update" in a user layer replaces a shipped "Update").
+            let ci = !e.case_sensitive;
+            self.entries.retain(|old| {
+                let same = if ci || !old.case_sensitive {
+                    old.term.to_lowercase() == e.term.to_lowercase()
+                } else {
+                    old.term == e.term
+                };
+                !same
+            });
+            self.insert_entry(e);
+        }
+        Ok(self)
+    }
+}
+
 /// Only whitespace and closing quotes/brackets remain: the term's dot ended the text.
 pub(crate) fn text_ends(after: &str) -> bool {
     after

@@ -25,6 +25,25 @@ assert_eq!(normalize_with(Lang::De, "OK!", Profile::NRMLZ, Some(&lex)), "Okay!")
 let compatibility = Profile::NRMLZ.with_decimal_pause(true).with_respellings(true);
 ```
 
+### Respellings per TTS engine
+
+Respellings are engine-specific: a spelling that fixes one model can make another worse (the Pocket spelling
+"Abdäht" for "Update" hurts Qwen). Each engine has its own list per language, in two layers, later wins:
+
+1. shipped with nrmlz (`crates/nrmlz/lexicons/<engine>/<lang>.toml`; today `pocket-bilingual`),
+2. your own layer, `~/.config/nrmlz/lexicons/<engine>/<lang>.toml`, for any engine name (e.g. `qwen`).
+
+```bash
+nrmlz de --engine qwen "Ginee lacht."                          # apply the engine's lexicon
+nrmlz lexicon add --engine qwen --lang de Ginee Dschinie         # add or replace in your layer
+nrmlz lexicon list --engine qwen --lang de [--json]              # merged list with source (shipped/user)
+nrmlz lexicon remove --engine qwen --lang de Ginee               # remove from your layer
+nrmlz lexicon add --engine pocket-bilingual --lang de Update Update  # switch a shipped entry off
+nrmlz lexicon path --engine qwen --lang de                       # your file (plain TOML, hand edits fine)
+```
+
+The config key `engine` sets a default engine. `--lexicon` is repeatable and applies on top of the engine lists.
+
 Lexicon TOML (equivalent JSON and `term<TAB>replacement` TSV are supported):
 
 ```toml

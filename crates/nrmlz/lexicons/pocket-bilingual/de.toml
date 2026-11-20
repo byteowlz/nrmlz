@@ -1,8 +1,53 @@
 # Respellings for the Foxline bilingual Pocket TTS model (German sentences).
 # The model reads "Okay"/"OK" as "okah"; "Okeh" was chosen by listening (2026-11-08).
+# English loanwords (2026-11-12): the model reads them by German spelling rules ("Update" -> "Upp-dahte").
+# Candidates were ranked by a letter recognizer against the Qwen recordings (tts-loanword-audit/v1), then chosen by
+# listening. Plural forms follow the singular and were not measured separately. Server, Stream, Team and Job have no
+# accepted spelling yet; Jeans, Budget and Recycling are accepted but marked not perfect.
 case_sensitive = false
 
 [terms]
 Okay = "Okeh"
 OK = "Okeh"
 "O.K." = "Okeh"
+Update = "Abdäht"
+Updates = "Abdähts"
+Design = "Disein"
+Designs = "Diseins"
+Chat = "Tschätt"
+Chats = "Tschätts"
+Baby = "Behbi"
+Babys = "Behbis"
+Feedback = "Fiedbäck"
+Newsletter = "Njußletter"
+Newsletters = "Njußletters"
+Timing = "Teiming"
+Show = "Schoh"
+Shows = "Schohs"
+Fan = "Fän"
+Fans = "Fäns"
+Homepage = "Hohmpähdsch"
+Homepages = "Hohmpähdsches"
+Scanner = "Skenner"
+Scanners = "Skenners"
+Website = "Webbseit"
+Websites = "Webbseits"
+Download = "Daunlohd"
+Downloads = "Daunlohds"
+Teenager = "Tihnähdscha"
+Budget = "Büdschee"
+Budgets = "Büdschees"
+Backup = "Beck-App"
+Backups = "Beck-Apps"
+Deadline = "Dedlain"
+Deadlines = "Dedlains"
+WLAN = "Wehlahn"
+W-LAN = "Wehlahn"
+Jeans = "Dschiens"
+Recycling = "Rihßeikling"
+# "Mail" reads as "Meil" (German ei); "Mäil" chosen by listening (2026-11-15). "E-Mail" already sounds right as written and is
+# listed only so the "Mail" entry does not rewrite it (the hyphen is a word boundary; the longest term wins).
+Mail = "Mäil"
+Mails = "Mäils"
+E-Mail = "E-Mail"
+E-Mails = "E-Mails"

@@ -6,6 +6,8 @@
 //! nrmlz de --whole < answer.md             # stdin as one text (Markdown with line breaks)
 //! nrmlz de --jsonl --field text < in.jsonl # JSON lines: adds "normalized" next to the field
 //! nrmlz de --stream < tokens               # incremental: whole sentences as soon as they are complete
+//! nrmlz de --engine qwen "Ginee lacht"      # with the respelling lexicon of a TTS engine (shipped + user layer)
+//! nrmlz lexicon add --engine qwen --lang de Ginee Dschinie   # add a respelling to the user layer
 //! ```
 //!
 //! Settings come, in this order of priority, from command-line flags, a config file given with `--config`,
@@ -16,6 +18,8 @@ use std::io::{self, BufRead, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+mod engines;
+
 use clap::{Parser, Subcommand};
 use nrmlz::{Lang, Lexicon, LexiconStage, Profile};
 use serde::Deserialize;
@@ -25,6 +29,10 @@ const DEFAULT_CONFIG: &str = r#"#:schema https://raw.githubusercontent.com/byteo
 
 # Lexicon file (TOML, JSON or TSV) with terms to replace, e.g. OK = "Okay". Empty: none.
 lexicon = ""
+
+# TTS engine whose respelling lexicon to apply (shipped list + ~/.config/nrmlz/lexicons/<engine>/<lang>.toml),
+# e.g. "pocket-bilingual" or "qwen". Empty: none. Manage entries with `nrmlz lexicon add/remove/list`.
+engine = ""
 
 # Apply the lexicon "before" normalisation (on the raw text) or "after" it (on the spoken form).
 # A stage given inside the lexicon file wins over this one.
@@ -72,6 +80,53 @@ enum Command {
     Langs,
     /// Print the path of the global config file (and create it if missing)
     ConfigPath,
+    /// Respelling lexicons per TTS engine (shipped list + your own layer)
+    Lexicon {
+        #[command(subcommand)]
+        cmd: LexCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum LexCmd {
+    /// Add or replace a respelling in your layer ("Ginee" -> "Dschinie"); a word mapped to itself switches a shipped entry off
+    Add {
+        #[arg(long)]
+        engine: String,
+        #[arg(long)]
+        lang: String,
+        /// The word as written
+        term: String,
+        /// How the engine should read it
+        spoken: String,
+    },
+    /// Remove a respelling from your layer
+    Remove {
+        #[arg(long)]
+        engine: String,
+        #[arg(long)]
+        lang: String,
+        term: String,
+    },
+    /// List the merged respellings of an engine and language with their source (shipped or user)
+    List {
+        #[arg(long)]
+        engine: String,
+        #[arg(long)]
+        lang: String,
+        /// One JSON object per line: {"term", "spoken", "source"}
+        #[arg(long)]
+        json: bool,
+    },
+    /// Print the path of your layer for an engine and language
+    Path {
+        #[arg(long)]
+        engine: String,
+        #[arg(long)]
+        lang: String,
+    },
+    /// List the engines with a shipped lexicon
+    Engines,
 }
 
 #[derive(clap::Args)]
@@ -90,9 +145,12 @@ struct Run {
     /// Stream stdin: print whole sentences, normalised, as soon as they are complete
     #[arg(long, conflicts_with = "jsonl")]
     stream: bool,
-    /// Lexicon file (.toml, .json or .tsv)
+    /// Lexicon file (.toml, .json or .tsv); repeatable, later files override earlier entries
     #[arg(long)]
-    lexicon: Option<PathBuf>,
+    lexicon: Vec<PathBuf>,
+    /// TTS engine whose respelling lexicon to apply first (shipped list + your layer), e.g. pocket-bilingual or qwen
+    #[arg(long)]
+    engine: Option<String>,
     /// When to apply the lexicon: before or after normalisation
     #[arg(long)]
     lexicon_stage: Option<String>,
@@ -127,6 +185,8 @@ struct Run {
 struct Settings {
     #[serde(default)]
     lexicon: String,
+    #[serde(default)]
+    engine: String,
     #[serde(default)]
     lexicon_stage: Option<String>,
     #[serde(default)]
@@ -218,12 +278,32 @@ fn build_profile(run: &Run, settings: &Settings) -> Result<Profile, String> {
 }
 
 fn build_pipeline(lang: Lang, run: &Run, settings: &Settings) -> Result<Pipeline, String> {
-    let path = run.lexicon.clone().or_else(|| {
-        (!run.no_lexicon && !settings.lexicon.is_empty()).then(|| PathBuf::from(&settings.lexicon))
+    let lang_code = match lang {
+        Lang::De => "de",
+        Lang::En => "en",
+    };
+    let engine = run.engine.clone().or_else(|| {
+        (!run.no_lexicon && !settings.engine.is_empty()).then(|| settings.engine.clone())
     });
-    let lexicon = match path {
-        Some(p) => {
-            let mut lex = Lexicon::from_path(&p).map_err(|e| e.to_string())?;
+    let mut files = run.lexicon.clone();
+    if files.is_empty() && !run.no_lexicon && !settings.lexicon.is_empty() {
+        files.push(PathBuf::from(&settings.lexicon));
+    }
+    let mut merged: Option<Lexicon> = None;
+    if let Some(e) = &engine {
+        merged = Some(engines::load(e, lang_code)?.0);
+    }
+    for p in &files {
+        let lex = Lexicon::from_path(p).map_err(|e| e.to_string())?;
+        match merged.as_mut() {
+            Some(m) => {
+                m.merge(lex).map_err(|e| e.to_string())?;
+            }
+            None => merged = Some(lex),
+        }
+    }
+    let lexicon = match merged {
+        Some(mut lex) => {
             let stage = run.lexicon_stage.clone().or_else(|| {
                 if lex.has_explicit_stage() {
                     None
@@ -324,6 +404,54 @@ fn run_lang(lang: Lang, run: Run, settings: &Settings) -> Result<(), String> {
     out.flush().map_err(io_err)
 }
 
+fn lexicon_cmd(cmd: LexCmd) -> Result<(), String> {
+    match cmd {
+        LexCmd::Add {
+            engine,
+            lang,
+            term,
+            spoken,
+        } => {
+            let p = engines::add(&engine, &lang, &term, &spoken)?;
+            println!("{} -> {} ({})", term.trim(), spoken.trim(), p.display());
+        }
+        LexCmd::Remove { engine, lang, term } => {
+            let p = engines::remove(&engine, &lang, &term)?;
+            println!("removed {} ({})", term.trim(), p.display());
+        }
+        LexCmd::List { engine, lang, json } => {
+            for l in engines::load(&engine, &lang)?.1 {
+                if json {
+                    println!(
+                        "{}",
+                        serde_json::json!({"term": l.term, "spoken": l.spoken, "source": l.source})
+                    );
+                } else {
+                    println!("{}\t{}\t{}", l.term, l.spoken, l.source);
+                }
+            }
+        }
+        LexCmd::Path { engine, lang } => {
+            println!("{}", engines::user_path(&engine, &lang)?.display())
+        }
+        LexCmd::Engines => {
+            let mut seen: Vec<&str> = Vec::new();
+            for (e, _, _) in nrmlz::lexicon::SHIPPED_ENGINES {
+                if !seen.contains(e) {
+                    seen.push(e);
+                    let langs: Vec<&str> = nrmlz::lexicon::SHIPPED_ENGINES
+                        .iter()
+                        .filter(|(x, _, _)| x == e)
+                        .map(|(_, l, _)| *l)
+                        .collect();
+                    println!("{e}\t{}", langs.join(","));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
@@ -340,6 +468,7 @@ fn main() -> ExitCode {
             }
             None => Err("no home directory".into()),
         },
+        Command::Lexicon { cmd } => lexicon_cmd(cmd),
         Command::De(run) => {
             load_settings(cli.config.as_deref()).and_then(|s| run_lang(Lang::De, run, &s))
         }
