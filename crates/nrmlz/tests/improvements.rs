@@ -7,6 +7,35 @@ use proptest::prelude::*;
 mod common;
 
 #[test]
+fn hyphenated_phone_extension_preserves_leading_zero() {
+    for (input, expected) in [
+        (
+            "Ruf unter 642-71826354-02 an.",
+            "Ruf unter sechs vier zwei, sieben eins acht zwei sechs drei fünf vier, null zwei an.",
+        ),
+        (
+            "0642-71826354-002",
+            "null sechs vier zwei, sieben eins acht zwei sechs drei fünf vier, null null zwei.",
+        ),
+        ("642-00-02", "sechs vier zwei, null null, null zwei."),
+        (
+            "Kennung 642-07-0002",
+            "Kennung sechs vier zwei, null sieben, null null null zwei.",
+        ),
+        // Existing records, ranges and ISO dates keep their distinct readings.
+        ("7-2-1", "sieben, zwei, eins."),
+        ("8-12", "acht bis zwölf."),
+        ("2024-06-02", "zweiter Juni zweitausendvierundzwanzig."),
+    ] {
+        assert_eq!(de::normalize(input), expected, "{input}");
+    }
+    assert_eq!(
+        normalize_with(Lang::De, "Ruf unter 642-71826354-02 an.", Profile::REFERENCE, None),
+        "Ruf unter sechshundertzweiundvierzig bis einundsiebzig Millionen achthundertsechsundzwanzigtausenddreihundertvierundfünfzig bis null zwei an."
+    );
+}
+
+#[test]
 fn bare_one_articles_and_kitchen_units() {
     for (input, expected) in [
         ("Sie hat 1 Bruder.", "Sie hat einen Bruder."),

@@ -33,3 +33,14 @@ Number words
 The German number words reproduce the output of num2words 0.5.14 (LGPL-2.1),
 which the upstream frontend calls. nrmlz contains no num2words code: the
 spelling is implemented independently and checked against the library's output.
+
+---------------------------------------------------------------------------
+Dizione English compatibility work
+---------------------------------------------------------------------------
+`crates/nrmlz/src/en/dizione/`, `crates/nrmlz/src/en/dizione_numbers.rs`, and
+`crates/nrmlz/src/en/dizione_tokens.rs` contain modified Rust ports of parts
+of Dizione by Muhammed Nazeem, via tiny-voca's Apache-2.0 JavaScript port
+(normalizer source blob 4f562780abcd23fe89b32ec551329c77539957f9).
+See docs/dizione.md for the integration contract.
+https://github.com/n4ze3m/dizione
+https://github.com/n4ze3m/tiny-voca/tree/main/js/dizione

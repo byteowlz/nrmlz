@@ -10,7 +10,9 @@ use std::path::PathBuf;
 
 use nrmlz::Lexicon;
 
-pub const LANGS: &[&str] = &["de", "en"];
+pub const LANGS: &[&str] = &[
+    "de", "en", "es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR",
+];
 
 pub fn check_engine(name: &str) -> Result<(), String> {
     let ok = !name.is_empty()

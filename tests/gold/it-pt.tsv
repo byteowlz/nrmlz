@@ -1,0 +1,35 @@
+# locale (pt = both)	written	spoken	gate	rationale
+it-IT	L’acqua costa 1,50 €.	L’acqua costa un euro e cinquanta centesimi.	phony	Euro singular and exact fractional value; keep curly elision.
+it-IT	L'acqua è buona perché viene da 3 fonti.	L'acqua è buona perché viene da tre fonti.	phony	Keep straight elision and grave/acute distinctions.
+it-IT	La pèsca e la pésca, 23 parole.	La pèsca e la pésca, ventitré parole.	phony	Written open/closed contrasts and accented final numeral.
+it-IT	Ha 21, 28, 33, 108 e 180.	Ha ventuno, ventotto, trentatré, centotto e centottanta.	phony	Tens/hundreds elision and stressed compound endings.
+it-IT	Totale 23000 e 1000000000.	Totale ventitremila e un miliardo.	phony	Internal tre has no acute; Italian milliard rather than a billion loanword.
+it-IT	L’appuntamento è il 1/5/2026 alle 15:30.	L’appuntamento è il primo maggio duemilaventisei alle quindici e trenta.	phony	DMY first-of-month idiom and 24-hour clock.
+it-IT	Torno all’una, alle 02:00 o alle 21:05.	Torno all’una, alle due in punto o alle ventuno e cinque.	phony	Exact hour, clock minutes and written contraction retained.
+it-IT	Si parte a 00:05.	Si parte a mezzanotte e cinque.	phony	Midnight uses the conventional clock word.
+it-IT	Il 2028-02-29 partirà all’una.	Il ventinove febbraio duemilaventotto partirà all’una.	phony	Leap-day ISO date, grave stress and apostrophe.
+it-IT	Manca 1 h e pesa 2 kg.	Manca un'ora e pesa due chilogrammi.	phony	Italian singular hour elision and plural weight.
+it-IT	Il prezzo è EUR 1000000 e il resto è €0,01.	Il prezzo è un milione di euro e il resto è zero euro e un centesimo.	phony	Exact scale noun and exact one subunit.
+it-IT	Scende di -1.234,05 m, poi sale di +2 %.	Scende di meno milleduecentotrentaquattro virgola zero cinque metri, poi sale di più due per cento.	phony	Strict comma decimal, grouped integer and two sign words.
+it-IT	Codice 007 e valore 1 234,20 ml.	Codice zero zero sette e valore milleduecentotrentaquattro virgola due zero millilitri.	phony	Padded standalone integer and narrow no-break-space grouping.
+it-IT	Prezzo $20, MXN 10, EUR 5,005 e R$ 12.	Prezzo $20, MXN 10, EUR 5,005 e R$ 12.	text	Unknown currency and overprecise minor units are not guessed.
+pt-PT	A garrafa d’água custa 1,50 €.	A garrafa d’água custa um euro e cinquenta cêntimos.	phony	European EUR minor unit and curly apostrophe.
+pt-BR	A garrafa d'água custa R$1,50.	A garrafa d'água custa um real e cinquenta centavos.	phony	Brazilian currency and straight apostrophe.
+pt-PT	O total é 16, 17, 19 e 1.000.000.000.	O total é dezasseis, dezassete, dezanove e mil milhões.	phony	European teens and long-scale billion reading.
+pt-BR	O total é 16, 17, 19 e 1.000.000.000.	O total é dezesseis, dezessete, dezenove e um bilhão.	phony	Brazilian teens and short-scale billion reading.
+pt-PT	Andei 2 km e percorri 80 km/h.	Andei dois quilómetros e percorri oitenta quilómetros por hora.	phony	European lexical stress in written unit forms.
+pt-BR	Andei 2 km e percorri 80 km/h.	Andei dois quilômetros e percorri oitenta quilômetros por hora.	phony	Brazilian circumflex distinguishes written unit forms.
+pt	A avó e o avô fizeram 3 pães e vão pôr o pão na mesa.	A avó e o avô fizeram três pães e vão pôr o pão na mesa.	phony	Keep acute, circumflex and nasal marks; retain morphology in prose.
+pt	A sessão começa em 1/3/2026 às 02:05.	A sessão começa em primeiro de março de dois mil e vinte e seis às duas horas e cinco.	phony	Brazil and Portugal share DMY; clock hours use feminine agreement.
+pt	Chego em 2028-02-29 às 21:00.	Chego em vinte e nove de fevereiro de dois mil e vinte e oito às vinte e uma horas em ponto.	phony	ISO leap day and feminine compound hour.
+pt	Durou 202 h e depois só 1 h.	Durou duzentas e duas horas e depois só uma hora.	phony	Feminine hundreds, terminal two and singular hour.
+pt	O volume é 2,05 L e a taxa é −0,25 %.	O volume é dois vírgula zero cinco litros e a taxa é menos zero vírgula dois cinco por cento.	phony	Keep fractional zeros and speak literal percent and Unicode minus.
+pt	O preço foi BRL 1.234,01.	O preço foi mil duzentos e trinta e quatro reais e um centavo.	phony	Exact Brazilian real amount in either locale, not a separator override.
+pt	Foram EUR 1000000 e 0,01 R$.	Foram um milhão de euros e zero reais e um centavo.	phony	Scale-noun agreement and suffix reais marker.
+pt	O código é 007, e a parte 1 234,50 g.	O código é zero zero sete, e a parte mil duzentos e trinta e quatro vírgula cinco zero gramas.	phony	Padded ID, no-break grouping, plural typed decimal.
+pt	Restam $20, USD 5, EUR 01 e BRL 0,008.	Restam $20, USD 5, EUR 01 e BRL 0,008.	text	Ambiguous, unsupported, padded and overprecise amounts stay literal.
+*	29/02/1900, 13/13/2026, 2026-05 e 2/3.	29/02/1900, 13/13/2026, 2026-05 e 2/3.	text	Invalid and partial dates and slash forms remain literal.
+*	24:00, 15:60, 1:05 p.m., 01:00:00 e 03:42 UTC.	24:00, 15:60, 1:05 p.m., 01:00:00 e 03:42 UTC.	text	Clock field validation and unsupported time suffixes.
+*	1,234.05; 1 234; EUR ,50; .5; 5 kg/m; AB-007.	1,234.05; 1 234; EUR ,50; .5; 5 kg/m; AB-007.	text	No foreign separator fallback or partial expansion of tokens.
+*	https://example.test/?x=45 e mail+1@example.test.	https://example.test/?x=45 e mail+1@example.test.	text	Keep common URLs and email literal, without pretending to verbalize them.
+*	1.000.000.000.000 e 6 - 9.	1.000.000.000.000 e 6 - 9.	text	Bounded cardinals and preserved ranges.

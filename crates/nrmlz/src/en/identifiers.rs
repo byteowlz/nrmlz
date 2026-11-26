@@ -14,6 +14,9 @@ static VERSION: LazyRe = re!(
     r"\b(v|version)\.?[ \t]*([0-9]+(?:\.[0-9]+)+)(?:[+-]([A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*))?(?!\w|\.[0-9])",
     "i"
 );
+static SUFFIX_CODE: LazyRe = re!(r"(?<![\w.,/+\-])([0-9]+)([A-Z])(?![\w/-]|\.[0-9])");
+static RTX: LazyRe = re!(r"\bRTX[ \t]+([0-9]{4})(?![\w.-][0-9]|\w)");
+static RETIREMENT: LazyRe = re!(r"(?<![\w.])401(?:\([kK]\)|[kK])(?!\w)");
 static PRODUCT: LazyRe = re!(
     r"(?<![\w./-])(?=[A-Za-z0-9-]*[0-9])[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*(?![\w/-]|\.[0-9])"
 );
@@ -106,5 +109,15 @@ pub(super) fn versions(t: &mut Text) -> R<()> {
 }
 
 pub(super) fn products(t: &mut Text) -> R<()> {
+    t.apply(&RETIREMENT, |_| "four oh one K".to_owned())?;
+    t.apply(&RTX, |m| {
+        format!(
+            "R T X {}",
+            super::dizione_numbers::pairs(crate::pystr::small_int(m.g(1)) as u16)
+        )
+    })?;
+    t.apply(&SUFFIX_CODE, |m| {
+        format!("{} {}", sequence_component(m.g(1)), m.g(2))
+    })?;
     t.apply(&PRODUCT, |m| code_words(m.all(), false))
 }

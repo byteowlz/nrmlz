@@ -81,6 +81,70 @@ fn english_and_reference_profiles() {
 }
 
 #[test]
+fn romance_cli_routes_explicit_locales() {
+    let (langs, ok) = nrmlz(&["langs"], "");
+    assert!(ok);
+    for tag in ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"] {
+        assert!(langs
+            .lines()
+            .any(|line| line.starts_with(&format!("{tag}\t"))));
+        assert!(!nrmlz(&[tag, "--stream"], "5").1);
+    }
+    for tag in ["es", "it", "pt"] {
+        assert!(!nrmlz(&[tag], "5").1);
+    }
+
+    for (args, input, expected) in [
+        (
+            &["es-ES", "Hay 1.234 m."][..],
+            "",
+            "Hay mil doscientos treinta y cuatro metros.\n",
+        ),
+        (
+            &["es-mx"][..],
+            "Hay 1.234 m.\n",
+            "Hay uno punto dos tres cuatro metros.\n",
+        ),
+        (
+            &["es-ES", "--whole"][..],
+            "¡Pagá 2 €!\n\n¿Sí?",
+            "¡Pagá dos euros!\n\n¿Sí?\n",
+        ),
+        (
+            &["it-IT", "L’acqua costa 1,50 €."][..],
+            "",
+            "L’acqua costa un euro e cinquanta centesimi.\n",
+        ),
+        (
+            &["pt-pt", "--whole"][..],
+            "São 16.\n\nHá 2 km.",
+            "São dezasseis.\n\nHá dois quilómetros.\n",
+        ),
+    ] {
+        assert_eq!(nrmlz(args, input), (expected.into(), true), "{args:?}");
+    }
+    for (tag, input, expected) in [
+        (
+            "es-AR",
+            "¡Pagá 5,50 ARS!",
+            "¡Pagá cinco pesos argentinos con cincuenta centavos!",
+        ),
+        (
+            "pt-BR",
+            "São 16 e 2 km.",
+            "São dezesseis e dois quilômetros.",
+        ),
+    ] {
+        let row = serde_json::json!({"text":input,"id":7}).to_string();
+        let (out, ok) = nrmlz(&[tag, "--jsonl"], &row);
+        assert!(ok);
+        let row: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(row["normalized"], expected);
+        assert_eq!(row["id"], 7);
+    }
+}
+
+#[test]
 fn lexicon_file_and_stage() {
     let dir = std::env::temp_dir().join(format!("nrmlz-lex-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();

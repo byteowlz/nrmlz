@@ -1,0 +1,40 @@
+# locale	written	spoken	gate	rationale
+*	¡Llevá 2 pingüinos mañana, che! ¿Sí?	¡Llevá dos pingüinos mañana, che! ¿Sí?	phony	Keep voseo stress, ü, ñ, accents and all four Spanish question/exclamation marks.
+*	El papá llegó a la cena con 16 llaves.	El papá llegó a la cena con dieciséis llaves.	phony	Keep lexical stress; expand with written numeric stress; leave regional sounds to Phony.
+*	El público publicó 23 avisos y 26 cartas.	El público publicó veintitrés avisos y veintiséis cartas.	phony	The two written stress patterns and the accented twenties survive.
+*	El código es 007.	El código es cero cero siete.	phony	Every leading zero survives in an isolated integer.
+*	Vendió 21000 entradas.	Vendió veintiún mil entradas.	phony	Apocope before mil, independent of the following noun.
+*	El total es 1000000000.	El total es mil millones.	phony	Spanish long scale, not un billón.
+*	Había 100 y después 101.	Había cien y después ciento uno.	phony	Cien exactly, ciento in a compound.
+es-ES	Costó 1.234,05 €.	Costó mil doscientos treinta y cuatro euros con cinco céntimos.	phony	Spain punctuation and exact EUR minor amount.
+es-MX	Pagó MXN 1,234.05.	Pagó mil doscientos treinta y cuatro pesos mexicanos con cinco centavos.	phony	Explicit Mexican pesos and Mexican separators.
+es-AR	¡Pagá 21,50 ARS!	¡Pagá veintiún pesos argentinos con cincuenta centavos!	phony	Apocope and decimal comma, keep Argentine voseo.
+es-MX	Mide 1.023 m.	Mide uno punto cero dos tres metros.	phony	A single dot with three following digits is decimal in Mexico, even before a unit.
+es-AR	Vendió 1.023 kg.	Vendió mil veintitrés kilogramos.	phony	The same shape is a valid grouping in Argentina.
+es-ES	El precio es 1.023.	El precio es mil veintitrés.	phony	The same shape is a valid grouping in Spain.
+es-MX	Es -0.05 %.	Es menos cero punto cero cinco por ciento.	phony	Signed decimal percent; zero in the fractional field is audible.
+es-ES	Es −0,05 %.	Es menos cero coma cero cinco por ciento.	phony	Unicode minus accepted inside a Spanish decimal percentage.
+*	Mide 31 km y dura 201 h.	Mide treinta y un kilómetros y dura doscientas una horas.	phony	Masculine apocope, feminine hundreds and final one for horas.
+*	Pesa 1 kg y faltan 21 h.	Pesa un kilogramo y faltan veintiuna horas.	phony	Singular typed unit and feminine veintiuna.
+*	Van 90 km/h y afuera hay 1 °C.	Van noventa kilómetros por hora y afuera hay un grado Celsius.	phony	Compound speed and singular temperature.
+*	Cuesta EUR 1000000.	Cuesta un millón de euros.	phony	Exact scale noun takes de.
+*	La entrada es el 4/5/2026 a la 01:05.	La entrada es el cuatro de mayo de dos mil veintiséis a la una y cinco.	phony	All three locales use DMY and preserve surrounding words.
+*	El vuelo sale a la 01:05 y llega a las 21:00.	El vuelo sale a la una y cinco y llega a las veintiuna en punto.	phony	Feminine hour words and exact hour.
+*	La próxima cita es el 2028-02-29 a las 15:30.	La próxima cita es el veintinueve de febrero de dos mil veintiocho a las quince y treinta.	phony	Full ISO leap day and 24-hour clock.
+es-MX	El correo salió el 12/11/2026.	El correo salió el doce de noviembre de dos mil veintiséis.	phony	Mexico also uses day-month-year, not the US month-day convention.
+es-ES	Necesita 1 234,50 ml.	Necesita mil doscientos treinta y cuatro coma cinco cero mililitros.	phony	Narrow no-break space groups exact triples and fractional zero survives.
+*	Zona 3, salida 7.	Zona tres, salida siete.	phony	A comma followed by a space stays punctuation.
+*	Cuesta 20 USD.	Cuesta veinte dólares estadounidenses.	phony	An explicit foreign currency does not take the local currency name.
+*	Pagó $20 o 20 $.	Pagó $20 o 20 $.	text	Bare dollar symbol may mean several currencies, including outside Mexico and Argentina.
+*	£20, CAD 12 y EUR 01.	£20, CAD 12 y EUR 01.	text	Known unsupported currencies and possibly padded amounts are not guessed.
+es-ES	Pagó MXN 1,234.05.	Pagó MXN 1,234.05.	text	Currency does not override the locale-selected separator grammar.
+es-MX	Pagó 1.234,05 €.	Pagó 1.234,05 €.	text	No fallback to a different locale’s mixed separators.
+*	El 29/02/2027, 13/13/2026 y 1900-02-29.	El 29/02/2027, 13/13/2026 y 1900-02-29.	text	Calendar validation covers bad months and century non-leap years.
+*	Las 24:00, 10:60, 01:00:00 y 8:15 p. m.	Las 24:00, 10:60, 01:00:00 y 8:15 p. m.	text	Out-of-range fields, seconds and meridiems are outside the supported clock grammar.
+*	Marcas 5/6, 2026-03, 12-456-07, A-007, 8..11 y 1.º.	Marcas 5/6, 2026-03, 12-456-07, A-007, 8..11 y 1.º.	text	Do not read pieces of partial dates, uncertain ranges, codes, or ordinals.
+*	La ruta es https://ejemplo.test/?id=42 y correo+7@ejemplo.test.	La ruta es https://ejemplo.test/?id=42 y correo+7@ejemplo.test.	text	URLs and addresses are not partially normalized.
+*	Valor ,5; € ,50; y 12 R$.	Valor ,5; € ,50; y 12 R$.	text	Shared token boundaries preserve incomplete decimals and known unsupported currencies whole.
+*	Valor 1 234 y 1000000000000.	Valor 1 234 y 1000000000000.	text	Plain spaces are ambiguous and the initial cardinal range ends below one billón.
+*	Anotó 3 / 5, 8 - 12 y 15:30 UTC.	Anotó 3 / 5, 8 - 12 y 15:30 UTC.	text	Spaced slash expressions, ranges and clocks with a zone stay literal.
+*	El formato era 2026-05-04T14:50 y el valor 5 kg/m.	El formato era 2026-05-04T14:50 y el valor 5 kg/m.	text	Do not normalize fragments of timestamps or compound units.
+*	«O’Connor», l'amic, cañón y pingüino.	«O’Connor», l'amic, cañón y pingüino.	text	Plain normalization preserves apostrophes and other typography, even if downstream rejects some.

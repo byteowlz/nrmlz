@@ -1,10 +1,12 @@
 // Smoke test of the WebAssembly build under bun or Node: `bun crates/nrmlz-wasm/js/smoke.mjs`.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { checkRomance } from "./romance.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const pkg = join(here, "..", "pkg");
+const pkg = resolve(process.env.NRMLZ_NODE_PKG ?? join(here, "..", "pkg"));
+const webPkg = resolve(process.env.NRMLZ_WEB_PKG ?? join(here, "..", "pkg-web"));
 const { normalize, normalizeWith, warmUp, version, Lexicon, Stream } = await import(join(pkg, "nrmlz_wasm.js"));
 
 let failed = 0;
@@ -16,6 +18,45 @@ function eq(got, want, what) {
     console.log(`ok   ${what}`);
   }
 }
+
+// Literal decomposed input: no browser-side Unicode preprocessing masks Rust regressions.
+function canonicalChecks(api, target) {
+  for (const [nfc, nfd] of [
+    ["fünf", "fu\u0308nf"],
+    ["Wörter", "Wo\u0308rter"],
+    ["Grüße für Schüler.", "Gru\u0308ße fu\u0308r Schu\u0308ler."],
+    ["Wertschöpfung [en]five books[/en].", "Wertscho\u0308pfung [en]five books[/en]."],
+  ]) {
+    eq(api.normalize("de", nfd), api.normalize("de", nfc), `${target} canonical: ${nfc}`);
+  }
+  eq(api.normalizeWith("de", "fu\u0308nf", "reference"), "fu\u0308enn eff.", `${target} reference uncomposed`);
+  const canonicalLex = api.Lexicon.fromJson('{"terms":{"Wörter":"Gru\\u0308ße 7"}}');
+  for (const stage of ["before", "after"]) {
+    canonicalLex.setStage(stage);
+    eq(canonicalLex.normalize("de", "Wo\u0308rter!"), "Gru\u0308ße 7!", `${target} canonical lexicon ${stage}, final bytes`);
+  }
+  const stream = new api.Stream();
+  let out = "";
+  for (const ch of "Gru\u0308ße fu\u0308r Schu\u0308ler.") out += stream.push(ch);
+  out += stream.flush();
+  eq(out, "Grüße für Schüler.", `${target} canonical stream across combining marks`);
+}
+function phoneGroupChecks(api, target) {
+  for (const [input, expected] of [
+    ["Ruf unter 642-71826354-02 an.", "Ruf unter sechs vier zwei, sieben eins acht zwei sechs drei fünf vier, null zwei an."],
+    ["0642-71826354-002", "null sechs vier zwei, sieben eins acht zwei sechs drei fünf vier, null null zwei."],
+    ["642-00-02", "sechs vier zwei, null null, null zwei."],
+    ["Kennung 642-07-0002", "Kennung sechs vier zwei, null sieben, null null null zwei."],
+    ["7-2-1", "sieben, zwei, eins."],
+    ["8-12", "acht bis zwölf."],
+    ["2024-06-02", "zweiter Juni zweitausendvierundzwanzig."],
+  ]) eq(api.normalize("de", input), expected, `${target} hyphen groups: ${input}`);
+  eq(api.normalizeWith("de", "Ruf unter 642-71826354-02 an.", "reference"),
+    "Ruf unter sechshundertzweiundvierzig bis einundsiebzig Millionen achthundertsechsundzwanzigtausenddreihundertvierundfünfzig bis null zwei an.",
+    `${target} frozen hyphen groups`);
+}
+canonicalChecks({ normalize, normalizeWith, Lexicon, Stream }, "nodejs");
+phoneGroupChecks({ normalize, normalizeWith }, "nodejs");
 
 let t = performance.now();
 warmUp();
@@ -61,13 +102,18 @@ if (failed) {
 }
 
 // The browser build (pkg-web, --target web) loads from bytes too.
-const web = await import(join(here, "..", "pkg-web", "nrmlz_wasm.js"));
-web.initSync({ module: readFileSync(join(here, "..", "pkg-web", "nrmlz_wasm_bg.wasm")) });
+const web = await import(join(webPkg, "nrmlz_wasm.js"));
+web.initSync({ module: readFileSync(join(webPkg, "nrmlz_wasm_bg.wasm")) });
 if (web.normalize("de", "am 3. Mai") !== "am dritten Mai.") {
   console.error("FAIL web build");
   process.exit(1);
 }
 console.log("ok   web build (initSync)");
+canonicalChecks(web, "web");
+phoneGroupChecks(web, "web");
+await checkRomance({ normalize, normalizeWith, Lexicon }, "nodejs");
+await checkRomance(web, "web");
+if (failed) process.exit(1);
 // All committed, independently authored gold cases through the web bindings as well.
 let gold = 0;
 for (const lang of ["de", "en"]) {

@@ -291,6 +291,16 @@
    "ounces",
    0
   ],
+  "tbsp": [
+   "tablespoon",
+   "tablespoons",
+   1
+  ],
+  "tsp": [
+   "teaspoon",
+   "teaspoons",
+   1
+  ],
   "st": [
    "stone",
    "stone",
@@ -400,6 +410,11 @@
    "mile per hour",
    "miles per hour",
    0
+  ],
+  "m.p.h.": [
+   "mile per hour",
+   "miles per hour",
+   1
   ],
   "m/s": [
    "meter per second",
@@ -539,7 +554,7 @@
   "V": [
    "volt",
    "volts",
-   1
+   0
   ],
   "kV": [
    "kilovolt",

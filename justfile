@@ -59,17 +59,17 @@ expected:
 
 wasm_opt := "bunx --package binaryen@132.0.0 wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue --strip-debug --strip-producers"
 
-# WebAssembly package (Node/bun in pkg/, browsers in pkg-web/), size-optimised, and its smoke test
-wasm:
+# WebAssembly packages and smoke tests; pass separate Node/web output dirs to leave live packages alone
+wasm node_pkg="crates/nrmlz-wasm/pkg" web_pkg="crates/nrmlz-wasm/pkg-web":
     cargo build --target wasm32-unknown-unknown --profile wasm-release -p nrmlz-wasm
-    wasm-bindgen --target nodejs --out-dir crates/nrmlz-wasm/pkg target/wasm32-unknown-unknown/wasm-release/nrmlz_wasm.wasm
-    wasm-bindgen --target web --out-dir crates/nrmlz-wasm/pkg-web target/wasm32-unknown-unknown/wasm-release/nrmlz_wasm.wasm
-    {{wasm_opt}} crates/nrmlz-wasm/pkg/nrmlz_wasm_bg.wasm -o crates/nrmlz-wasm/pkg/nrmlz_wasm_bg.wasm
-    {{wasm_opt}} crates/nrmlz-wasm/pkg-web/nrmlz_wasm_bg.wasm -o crates/nrmlz-wasm/pkg-web/nrmlz_wasm_bg.wasm
-    @wc -c < crates/nrmlz-wasm/pkg/nrmlz_wasm_bg.wasm | awk '{printf "wasm: %d bytes\n", $1}'
-    @gzip -9 -c crates/nrmlz-wasm/pkg/nrmlz_wasm_bg.wasm | wc -c | awk '{printf "gzip -9: %d bytes\n", $1}'
-    bun crates/nrmlz-wasm/js/smoke.mjs
-    node crates/nrmlz-wasm/js/smoke.mjs
+    wasm-bindgen --target nodejs --out-dir "{{node_pkg}}" "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/wasm-release/nrmlz_wasm.wasm"
+    wasm-bindgen --target web --out-dir "{{web_pkg}}" "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/wasm-release/nrmlz_wasm.wasm"
+    {{wasm_opt}} "{{node_pkg}}/nrmlz_wasm_bg.wasm" -o "{{node_pkg}}/nrmlz_wasm_bg.wasm"
+    {{wasm_opt}} "{{web_pkg}}/nrmlz_wasm_bg.wasm" -o "{{web_pkg}}/nrmlz_wasm_bg.wasm"
+    @wc -c < "{{node_pkg}}/nrmlz_wasm_bg.wasm" | awk '{printf "wasm: %d bytes\n", $1}'
+    @gzip -9 -c "{{node_pkg}}/nrmlz_wasm_bg.wasm" | wc -c | awk '{printf "gzip -9: %d bytes\n", $1}'
+    NRMLZ_NODE_PKG="{{node_pkg}}" NRMLZ_WEB_PKG="{{web_pkg}}" bun crates/nrmlz-wasm/js/smoke.mjs
+    NRMLZ_NODE_PKG="{{node_pkg}}" NRMLZ_WEB_PKG="{{web_pkg}}" node crates/nrmlz-wasm/js/smoke.mjs
 
 # throughput, overall and per stage
 bench *files:

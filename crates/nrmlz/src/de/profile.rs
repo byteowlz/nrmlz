@@ -86,6 +86,8 @@ pub enum Fix {
     /// after it, takes that reading: "Telefonnummer 46255577782" digit by digit, "... 46255577782 Stück" as an
     /// amount. Without a cue the existing long-number fallback stays.
     NumberContext = 27,
+    /// Compose canonically equivalent German input before lexicon and rule processing (NFC, not NFKC).
+    CanonicalUnicode = 28,
 }
 
 impl Fix {
@@ -118,6 +120,7 @@ impl Fix {
         Fix::KitchenUnits,
         Fix::BareOneArticle,
         Fix::NumberContext,
+        Fix::CanonicalUnicode,
     ];
 
     pub fn name(self) -> &'static str {
@@ -150,6 +153,7 @@ impl Fix {
             Fix::KitchenUnits => "kitchen-units",
             Fix::BareOneArticle => "bare-one-article",
             Fix::NumberContext => "number-context",
+            Fix::CanonicalUnicode => "canonical-unicode",
         }
     }
 
@@ -195,6 +199,7 @@ impl Fix {
             Fix::NumberContext => {
                 "phone/identifier cues read long integers digit by digit, amount cues as amounts"
             }
+            Fix::CanonicalUnicode => "German input composed to NFC before lexicon and rules",
         }
     }
 

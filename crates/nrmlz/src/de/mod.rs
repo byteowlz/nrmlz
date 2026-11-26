@@ -59,11 +59,23 @@ pub fn try_normalize(text: &str) -> Result<String, Error> {
 
 /// [`try_normalize`] with a chosen profile; [`Profile::REFERENCE`] is byte-identical to the Python frontend.
 pub fn try_normalize_with(text: &str, p: Profile) -> Result<String, Error> {
+    let canonical = canonical_input(text, p);
+    let text = canonical.as_ref();
     if p.has(Fix::CodeSwitching) && text.contains('[') {
         let (protected, spans) = spans::protect(text)?;
         return normalize_stages(&protected, p).map(|out| spans.restore(&out));
     }
     normalize_stages(text, p)
+}
+
+// Shared with the lexicon entry point: compose input only, never final user replacements.
+pub(crate) fn canonical_input(text: &str, p: Profile) -> std::borrow::Cow<'_, str> {
+    use unicode_normalization::{is_nfc, UnicodeNormalization};
+    if p.has(Fix::CanonicalUnicode) && !is_nfc(text) {
+        std::borrow::Cow::Owned(text.nfc().collect())
+    } else {
+        std::borrow::Cow::Borrowed(text)
+    }
 }
 
 fn normalize_stages(text: &str, p: Profile) -> Result<String, Error> {
@@ -115,6 +127,19 @@ pub fn warm_up() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn canonical_input_is_nfc_not_compatibility_folding() {
+        let p = Profile::NRMLZ;
+        assert_eq!(canonical_input("Cafe\u{301}", p), "Café");
+        // Canonical ordering, including a combining mark without a precomposed form.
+        assert_eq!(canonical_input("a\u{301}\u{323}", p), "ạ\u{301}");
+        assert_eq!(canonical_input("① ﬁ ²", p), "① ﬁ ²");
+        assert_eq!(
+            canonical_input("fu\u{308}nf", Profile::REFERENCE),
+            "fu\u{308}nf"
+        );
+    }
 
     #[test]
     fn docstring_examples() {

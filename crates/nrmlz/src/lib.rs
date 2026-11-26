@@ -6,6 +6,7 @@
 //! German ([`normalize_de`]) improves on the Articulino frontend (Apache-2.0), preserving exact Python behavior
 //! in [`Profile::REFERENCE`]. English ([`normalize_en`]) uses US conventions. A [`Lexicon`] supplies final user
 //! replacements; explicit [en]...[/en] spans inside default German use English readings and retain their tags.
+//! Spanish, Italian and Portuguese use explicit regional tags and do not change dialect or pronunciation.
 //!
 //! ```
 //! assert_eq!(
@@ -17,15 +18,18 @@
 pub mod de;
 pub mod en;
 pub mod es;
+mod it;
 pub mod lexicon;
 pub mod num;
 mod protected;
+pub mod pt;
 mod pyre;
 #[cfg(feature = "coverage")]
 pub use pyre::coverage;
 mod pystr;
 mod pytables;
 mod reading;
+mod romance;
 pub mod speech;
 
 pub use de::{Fix, Profile};
@@ -37,6 +41,24 @@ pub use speech::SpeechStyle;
 pub enum Lang {
     De,
     En,
+    Es(es::Locale),
+    /// Standard Italian (`it-IT`).
+    It,
+    Pt(pt::Locale),
+}
+
+impl Lang {
+    /// Canonical language or locale identifier.
+    pub const fn tag(self) -> &'static str {
+        match self {
+            Self::De => "de",
+            Self::En => "en",
+            Self::Es(locale) => locale.tag(),
+            Self::It => "it-IT",
+            Self::Pt(pt::Locale::Pt) => "pt-PT",
+            Self::Pt(pt::Locale::Br) => "pt-BR",
+        }
+    }
 }
 
 impl std::str::FromStr for Lang {
@@ -45,6 +67,12 @@ impl std::str::FromStr for Lang {
         match s.to_ascii_lowercase().as_str() {
             "de" | "de-de" | "de_de" | "german" | "deutsch" => Ok(Lang::De),
             "en" | "en-us" | "en_us" | "english" => Ok(Lang::En),
+            "es-es" | "es_es" => Ok(Lang::Es(es::Locale::Es)),
+            "es-mx" | "es_mx" => Ok(Lang::Es(es::Locale::Mx)),
+            "es-ar" | "es_ar" => Ok(Lang::Es(es::Locale::Ar)),
+            "it-it" | "it_it" => Ok(Lang::It),
+            "pt-pt" | "pt_pt" => Ok(Lang::Pt(pt::Locale::Pt)),
+            "pt-br" | "pt_br" => Ok(Lang::Pt(pt::Locale::Br)),
             _ => Err(Error::UnknownLanguage(s.to_string())),
         }
     }
@@ -68,7 +96,10 @@ impl std::fmt::Display for Error {
         match self {
             Error::NumberTooLarge => write!(f, "number too large to spell out (10^606 or more)"),
             Error::Regex(e) => write!(f, "regex engine: {e}"),
-            Error::UnknownLanguage(l) => write!(f, "unknown language {l:?} (supported: de, en)"),
+            Error::UnknownLanguage(l) => write!(
+                f,
+                "unknown language {l:?} (supported: de, en, es-ES, es-MX, es-AR, it-IT, pt-PT, pt-BR)"
+            ),
             Error::Lexicon(e) => write!(f, "lexicon: {e}"),
             Error::UnknownProfile(e) => write!(f, "profile: {e}"),
         }
@@ -126,20 +157,32 @@ pub fn normalize_styled(
     lexicon: Option<&Lexicon>,
     style: SpeechStyle,
 ) -> String {
+    // Canonical composition precedes lexical matching; final replacements remain byte-for-byte user text.
+    let canonical = match lang {
+        Lang::De => de::canonical_input(text, profile),
+        Lang::En => std::borrow::Cow::Borrowed(text),
+        Lang::Es(_) | Lang::It | Lang::Pt(_) => romance::canonical_input(text),
+    };
+    let text = canonical.as_ref();
     // A speech front-end is the main consumer: fold typography the models cannot tokenise
     // unless the caller explicitly asked for the frozen reference profile, whose whole point is
     // byte identity with the Articulino frontend.
     let fold = profile != Profile::REFERENCE;
+    let de_rules = |s: &str| de::normalize_with(s, profile);
     let run = |t: &str| {
-        let prepared = if fold { tts_safe(t) } else { t.to_string() };
-        let lang_rules = |s: &str| match lang {
-            Lang::De => de::normalize_with(s, profile),
-            Lang::En => en::normalize(s),
+        use speech::StyledLang;
+        let (style_lang, rules): (StyledLang, &dyn Fn(&str) -> String) = match lang {
+            Lang::Es(locale) => return romance::normalize(&locale, t),
+            Lang::It => return romance::normalize(&it::Italian, t),
+            Lang::Pt(locale) => return romance::normalize(&locale, t),
+            Lang::De => (StyledLang::De, &de_rules),
+            Lang::En => (StyledLang::En, &en::normalize),
         };
+        let prepared = if fold { tts_safe(t) } else { t.to_string() };
         let out = if style.is_plain() {
-            lang_rules(&prepared)
+            rules(&prepared)
         } else {
-            styled(lang, &prepared, style, lang_rules)
+            styled(style_lang, &prepared, style, rules)
         };
         // Rules can reintroduce typography from lexicon entries; fold again to be safe.
         if fold {
@@ -155,7 +198,7 @@ pub fn normalize_styled(
     // abbreviation rule; German capitalises nouns, so only the end of the text is unambiguous there.
     let dot_ends_sentence: &dyn Fn(&str) -> bool = match lang {
         Lang::En => &en::dot_ends_sentence,
-        Lang::De => &lexicon::text_ends,
+        _ => &lexicon::text_ends,
     };
     match lexicon.stage() {
         LexiconStage::Before => {
@@ -170,7 +213,12 @@ pub fn normalize_styled(
     }
 }
 
-fn styled(lang: Lang, text: &str, style: SpeechStyle, rules: impl Fn(&str) -> String) -> String {
+fn styled(
+    lang: speech::StyledLang,
+    text: &str,
+    style: SpeechStyle,
+    rules: impl Fn(&str) -> String,
+) -> String {
     let mut protected = protected::ProtectedText::new(text);
     let mut input = text.to_string();
     if style.phone_chunks {

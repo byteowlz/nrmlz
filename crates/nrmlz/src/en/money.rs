@@ -184,7 +184,7 @@ static RANGE_SUFFIX: LazyLock<Re> = LazyLock::new(|| {
 });
 static PREFIX: LazyLock<Re> = LazyLock::new(|| {
     Re::new(&format!(
-        r"(?<![\w$€£.,])([+-]?)({})[ \t]*([+-]?(?:{UNSIGNED}))(?:[ \t]+(thousand|million|billion|trillion)\b)?(?!\w|,[0-9]|\.[0-9])",
+        r"(?<![\w$€£.,])([+-]?)({})[ \t]*([+-]?(?:{UNSIGNED}))(?:[ \t]+(thousand|million|billion|trillion)\b)?(?!\w|,[0-9]|\.[0-9])(?:/(day|week|month|year|hour|minute)(?!\w))?",
         alternatives()
     ))
 });
@@ -252,10 +252,38 @@ fn amount(raw: &str, code: &str, scale: Option<&str>) -> Option<String> {
 
 fn prefix(m: &Match<'_>) -> String {
     let raw = format!("{}{}", m.g(1), m.g(3));
-    amount(&raw, m.g(2), m.get(4)).unwrap_or_else(|| m.all().to_owned())
+    let Some(mut spoken) = amount(&raw, m.g(2), m.get(4)) else {
+        return m.all().to_owned();
+    };
+    if let Some(period) = m.get(5) {
+        spoken.push_str(&format!(" per {period}"));
+    }
+    spoken
 }
 
+static CENTS: crate::pyre::LazyRe = crate::pyre::re!(r"(?<![\w.])([0-9]+)\s?¢(?!\w)");
+static PENCE: crate::pyre::LazyRe = crate::pyre::re!(r"(?<![\w.])([0-9]+)p(?![\w.][0-9]|\w)");
+
 pub(super) fn apply(t: &mut Text) -> R<()> {
+    t.recognize(&PENCE, |m| {
+        let cue = m
+            .before()
+            .split_whitespace()
+            .next_back()
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        matches!(
+            cue.as_str(),
+            "cost" | "costs" | "paid" | "pay" | "priced" | "price" | "charge" | "charges" | "for"
+        )
+        .then(|| {
+            let reading = super::integer(m.g(1));
+            format!(
+                "{reading} {}",
+                if reading == "one" { "penny" } else { "pence" }
+            )
+        })
+    })?;
     t.apply(&RANGE_PREFIX, |m| {
         let left = format!("{}{}", m.g(1), m.g(3));
         let a = amount(&left, m.g(2), m.get(6));
@@ -268,6 +296,13 @@ pub(super) fn apply(t: &mut Text) -> R<()> {
         let b = amount(m.g(2), m.g(4), m.get(3));
         a.zip(b)
             .map_or_else(|| m.all().to_owned(), |(a, b)| format!("{a} to {b}"))
+    })?;
+    t.apply(&CENTS, |m| {
+        let reading = integer(m.g(1));
+        format!(
+            "{reading} {}",
+            if reading == "one" { "cent" } else { "cents" }
+        )
     })?;
     t.apply(&PREFIX, prefix)?;
     t.apply(&SUFFIX, |m| {

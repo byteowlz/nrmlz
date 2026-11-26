@@ -76,6 +76,24 @@ enum Command {
     De(Run),
     /// Normalise English text (US conventions)
     En(Run),
+    /// Normalise Spanish text (Spain conventions)
+    #[command(name = "es-ES", alias = "es-es")]
+    EsEs(Run),
+    /// Normalise Spanish text (Mexico conventions)
+    #[command(name = "es-MX", alias = "es-mx")]
+    EsMx(Run),
+    /// Normalise Spanish text (Argentina conventions)
+    #[command(name = "es-AR", alias = "es-ar")]
+    EsAr(Run),
+    /// Normalise Standard Italian text
+    #[command(name = "it-IT", alias = "it-it")]
+    ItIt(Run),
+    /// Normalise European Portuguese text
+    #[command(name = "pt-PT", alias = "pt-pt")]
+    PtPt(Run),
+    /// Normalise Brazilian Portuguese text
+    #[command(name = "pt-BR", alias = "pt-br")]
+    PtBr(Run),
     /// List the supported languages
     Langs,
     /// Print the path of the global config file (and create it if missing)
@@ -278,10 +296,7 @@ fn build_profile(run: &Run, settings: &Settings) -> Result<Profile, String> {
 }
 
 fn build_pipeline(lang: Lang, run: &Run, settings: &Settings) -> Result<Pipeline, String> {
-    let lang_code = match lang {
-        Lang::De => "de",
-        Lang::En => "en",
-    };
+    let lang_code = lang.tag();
     let engine = run.engine.clone().or_else(|| {
         (!run.no_lexicon && !settings.engine.is_empty()).then(|| settings.engine.clone())
     });
@@ -453,11 +468,15 @@ fn lexicon_cmd(cmd: LexCmd) -> Result<(), String> {
 }
 
 fn main() -> ExitCode {
+    use nrmlz::es::Locale;
+
     let cli = Cli::parse();
+    let normalize =
+        |lang, run| load_settings(cli.config.as_deref()).and_then(|s| run_lang(lang, run, &s));
     let result = match cli.command {
         Command::Langs => {
             println!(
-                "de\tGerman (nrmlz or frozen reference profile)\nen\tEnglish (US conventions)"
+                "de\tGerman (nrmlz or frozen reference profile)\nen\tEnglish (US conventions)\nes-ES\tSpanish (Spain)\nes-MX\tSpanish (Mexico)\nes-AR\tSpanish (Argentina)\nit-IT\tItalian (Italy)\npt-PT\tPortuguese (Portugal)\npt-BR\tPortuguese (Brazil)"
             );
             Ok(())
         }
@@ -469,12 +488,14 @@ fn main() -> ExitCode {
             None => Err("no home directory".into()),
         },
         Command::Lexicon { cmd } => lexicon_cmd(cmd),
-        Command::De(run) => {
-            load_settings(cli.config.as_deref()).and_then(|s| run_lang(Lang::De, run, &s))
-        }
-        Command::En(run) => {
-            load_settings(cli.config.as_deref()).and_then(|s| run_lang(Lang::En, run, &s))
-        }
+        Command::De(run) => normalize(Lang::De, run),
+        Command::En(run) => normalize(Lang::En, run),
+        Command::EsEs(run) => normalize(Lang::Es(Locale::Es), run),
+        Command::EsMx(run) => normalize(Lang::Es(Locale::Mx), run),
+        Command::EsAr(run) => normalize(Lang::Es(Locale::Ar), run),
+        Command::ItIt(run) => normalize(Lang::It, run),
+        Command::PtPt(run) => normalize(Lang::Pt(nrmlz::pt::Locale::Pt), run),
+        Command::PtBr(run) => normalize(Lang::Pt(nrmlz::pt::Locale::Br), run),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

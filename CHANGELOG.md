@@ -1,5 +1,43 @@
 # Changelog
 
+## Unreleased - English reading improvements and opt-in Dizione compatibility
+
+- Improve contextual readings of numbers, years, phone numbers and codes, dates and clocks, money,
+  unit abbreviations, scores, and ratios. Preserve leading zeros in identifiers and sentence punctuation.
+- Expose an opt-in [Dizione compatibility layer](docs/dizione.md) in Rust and WASM. The extra rewrite
+  and typed-token stage is separate from ordinary English normalization and ships no model assets.
+
+## Unreleased - Standard Italian and both Portuguese locales
+
+- Add `it-IT`, `pt-PT`, and `pt-BR` in Rust, CLI and WASM. Portuguese profiles differ in number
+  and unit wording, not just the label. Preserve accents, apostrophes, and regional spelling.
+- Share the Romance recognizer for bounded cardinals, decimals, calendar dates, times, and selected
+  exact currencies and measures. Keep incomplete decimal and unsupported recognized currency forms literal.
+- Extend the isolated WASM smoke gate to test actual matching Phony Kokoro handoffs in all six locales.
+
+## Unreleased - first regional Spanish normalization slice
+
+- Rust, CLI and WASM accept explicit `es-ES`, `es-MX`, and `es-AR`; no generic Spanish fallback.
+- Read localized cardinals/decimals, full DMY/ISO dates, 24-hour times, and selected currencies and units.
+  Preserve written accents, ñ, ü, inverted punctuation, and dialect forms. Bare `$` stays literal.
+- Shared fixtures exercise actual Node and web bindings and an opt-in handoff to matching Phony profiles.
+  `just wasm` accepts separate output paths for testing without replacing live packages.
+
+## Unreleased - leading zeros in hyphenated phone/code groups
+
+- Default German identifier-chain handling retains leading zeros in short groups, including phone extensions.
+  Long groups already read digit by digit; short groups without leading zeros retain their existing readings.
+- ISO dates retain precedence and two-group ranges are unchanged. Frozen `reference` stays byte-identical.
+- Native and Node/web-WASM regressions cover final, intermediate, zero-only and multiple-leading-zero groups.
+
+## Unreleased - canonical German Unicode input
+
+- Compose German default input to NFC in Rust before lexicon, speech-style, language-span and rule processing.
+  Decomposed umlauts now read like composed ones in native and WASM, including streamed combining marks.
+- `canonical-unicode` is a named profile fix; frozen `reference` remains exact. This is canonical composition,
+  not compatibility folding, transliteration or pronunciation respelling. Explicit lexicon output stays final.
+- Adds native and Node/browser-binding regressions; WASM grows from 1,343,384 to 1,468,000 bytes.
+
 ## Unreleased - respelling lexicons per TTS engine, user-expandable
 
 - `--engine <name>` (config `engine`) applies an engine's respelling lexicon: the list shipped with nrmlz

@@ -144,7 +144,8 @@ pub fn identifiers(text: &str, p: Profile) -> R<String> {
             .all()
             .split('-')
             .map(|g| {
-                if g.chars().count() >= 3 {
+                // Short phone extensions and code groups still carry significant zeros.
+                if g.chars().count() >= 3 || g.starts_with('0') {
                     Ok(digit_words(g))
                 } else {
                     cardinal_str(g)

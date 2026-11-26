@@ -1,7 +1,7 @@
 //! Table-driven abbreviations, deliberate initialisms and symbol names. No word respelling heuristics.
 use std::sync::LazyLock;
 
-use super::{escape, tables, terminal_dot, Text};
+use super::{escape, tables, terminal_dot, terminal_dot_with_tail, Text};
 use crate::pyre::{re, LazyRe, Re, R};
 
 type Rule = (Re, &'static str);
@@ -33,6 +33,7 @@ static SYMBOLS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         .map(|(k, v)| (Re::new(&escape(k)), v))
         .collect()
 });
+static PLUS_GRADE: LazyRe = re!(r"(?<!\w)([A-DF])\+(?![\w+])");
 static PLUS: LazyRe = re!(r"(?<![\w+])\+(?![\w+])");
 static MINUS_SYMBOL: LazyRe = re!(r"−");
 static COMPARISON: LazyRe = re!(r"[<>]");
@@ -40,7 +41,14 @@ static CAPITALS: LazyRe = re!(r"(?<!\w)([A-Z]{2,})(s?)(?!\w)");
 
 pub(super) fn apply(t: &mut Text) -> R<()> {
     for (re, value) in NUMBER.iter() {
-        t.apply(re, |_| format!("{value} "))?;
+        t.apply(re, |m| {
+            if m.before().trim().is_empty() && m.all().starts_with(|c: char| c.is_ascii_uppercase())
+            {
+                format!("{}{} ", value[..1].to_ascii_uppercase(), &value[1..])
+            } else {
+                format!("{value} ")
+            }
+        })?;
     }
     for (re, value) in NAMES.iter() {
         t.apply(re, |m| {
@@ -59,7 +67,9 @@ pub(super) fn apply(t: &mut Text) -> R<()> {
         })?;
     }
     for (re, value) in PLAIN.iter() {
-        t.apply(re, |m| format!("{value}{}", terminal_dot(m)))?;
+        t.apply_with_tail(re, |m, tail| {
+            format!("{value}{}", terminal_dot_with_tail(m, tail))
+        })?;
     }
     Ok(())
 }
@@ -86,6 +96,7 @@ pub(super) fn symbols(t: &mut Text) -> R<()> {
     for (re, value) in SYMBOLS.iter() {
         t.apply(re, |_| format!(" {value} "))?;
     }
+    t.apply(&PLUS_GRADE, |m| format!("{} plus", m.g(1)))?;
     t.apply(&PLUS, |_| " plus ".to_owned())?;
     t.apply(&MINUS_SYMBOL, |_| " minus ".to_owned())?;
     t.apply(&COMPARISON, |m| {

@@ -3,6 +3,9 @@
 mod abbreviations;
 mod clinical;
 mod dates;
+pub mod dizione;
+pub mod dizione_numbers;
+pub mod dizione_tokens;
 mod fractions;
 mod identifiers;
 mod markup;
@@ -46,10 +49,24 @@ impl Text {
         self.recognize(re, |m| Some(render(m)))
     }
 
-    /// A rejected candidate stays raw, including its context, for subsequent recognizers.
+    /// Read across already protected spans when deciding whether a written period is terminal.
+    fn apply_with_tail(&mut self, re: &Re, render: impl Fn(&Match<'_>, &str) -> String) -> R<()> {
+        self.recognize_with_tail(re, true, |m, tail| Some(render(m, tail)))
+    }
+
+    /// A rejected candidate stays raw for subsequent recognizers.
     fn recognize(&mut self, re: &Re, render: impl Fn(&Match<'_>) -> Option<String>) -> R<()> {
+        self.recognize_with_tail(re, false, |m, _| render(m))
+    }
+
+    fn recognize_with_tail(
+        &mut self,
+        re: &Re,
+        context: bool,
+        render: impl Fn(&Match<'_>, &str) -> Option<String>,
+    ) -> R<()> {
         let mut out = Vec::new();
-        for span in &self.0 {
+        for (index, span) in self.0.iter().enumerate() {
             if span.final_ {
                 out.push(Span {
                     text: span.text.clone(),
@@ -59,7 +76,17 @@ impl Text {
             }
             let mut last = 0;
             for m in re.find_iter(&span.text)? {
-                let Some(rendered) = render(&m) else { continue };
+                let tail = if context && index + 1 < self.0.len() {
+                    let rest: String = std::iter::once(m.after())
+                        .chain(self.0[index + 1..].iter().map(|s| s.text.as_str()))
+                        .collect();
+                    std::borrow::Cow::Owned(rest)
+                } else {
+                    std::borrow::Cow::Borrowed(m.after())
+                };
+                let Some(rendered) = render(&m, &tail) else {
+                    continue;
+                };
                 if m.start() > last {
                     out.push(Span {
                         text: span.text[last..m.start()].to_owned(),
@@ -144,7 +171,11 @@ fn plain_number(s: &str) -> String {
 
 /// A consumed abbreviation dot also serves as sentence punctuation at the end of a sentence.
 fn terminal_dot(m: &Match<'_>) -> &'static str {
-    if m.all().ends_with('.') && dot_ends_sentence(m.after()) {
+    terminal_dot_with_tail(m, m.after())
+}
+
+fn terminal_dot_with_tail(m: &Match<'_>, after: &str) -> &'static str {
+    if m.all().ends_with('.') && dot_ends_sentence(after) {
         "."
     } else {
         ""
@@ -155,8 +186,9 @@ fn terminal_dot(m: &Match<'_>) -> &'static str {
 /// conventionally starts one. Deliberately conservative ("Dr. Smith" stays one sentence).
 pub(crate) fn dot_ends_sentence(after: &str) -> bool {
     let after = after.trim_start();
-    after.is_empty()
-        || after.split_whitespace().next().is_some_and(|w| {
+    let continuation = after.trim_start_matches(['\"', '\'', ')', ']', '}']);
+    continuation.trim().is_empty()
+        || continuation.split_whitespace().next().is_some_and(|w| {
             matches!(
                 w,
                 "The"
@@ -171,6 +203,10 @@ pub(crate) fn dot_ends_sentence(after: &str) -> bool {
                     | "You"
                     | "However"
                     | "Then"
+                    | "Do"
+                    | "Don't"
+                    | "Don’t"
+                    | "Please"
                     | "Let's"
                     | "Let’s"
             )
@@ -214,10 +250,12 @@ pub fn try_normalize(text: &str) -> Result<String, crate::Error> {
     network::apply(&mut t)?;
     identifiers::versions(&mut t)?;
     clinical::apply(&mut t)?;
+    numbers::scores_and_ratios(&mut t)?;
     fractions::apply(&mut t)?;
     dates::apply(&mut t)?;
     numbers::phones(&mut t)?;
     money::apply(&mut t)?;
+    numbers::compound_figures(&mut t)?;
     units::apply(&mut t)?;
     numbers::clocks(&mut t)?;
     abbreviations::apply(&mut t)?;

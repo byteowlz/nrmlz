@@ -1,6 +1,7 @@
 # nrmlz
 
-Rust text normalisation for TTS: German and English, native and WebAssembly. Output is spoken words, not phonemes.
+Rust text normalisation for TTS: German, English, and explicit Spanish, Italian and Portuguese locales.
+Native and WebAssembly output spoken words, not phonemes.
 
 ```text
 Dichte in kg/m³. Der Preis pro m² steigt. Das wiegt 3,5 kg.
@@ -11,6 +12,8 @@ Dichte in Kilogramm pro Kubikmeter. Der Preis pro Quadratmeter steigt. Das wiegt
 
 - **`nrmlz` (default):** improvements over Articulino, documented by deviation class.
 - **`reference`:** the frozen Articulino German frontend, byte-identical to the pinned Python version.
+- German default input is composed to Unicode NFC before lexicon/rules, so decomposed umlauts read identically.
+  Use NFC lexicon keys; final replacement bytes are unchanged. `reference` keeps the original input form.
 - Decimal pause comma and built-in pronunciation respellings are **opt-in**, not defaults.
 - Explicit user lexicon replacements are final in the default profile: `OK = "Okay"` stays `Okay`, even with
   built-in respellings enabled. Case-sensitive word boundaries, longest match, no recursive replacement.
@@ -55,7 +58,13 @@ OK = "Okay"
 English uses US number words, short scale, exact decimal money, 12/24-hour times, unambiguous named/ISO/US dates,
 units, phones, abbreviations, e-mail/URLs, ranges and symbols. Ambiguous or invalid structured dates are preserved,
 not guessed. Balanced `[en]...[/en]` spans inside German use English readings and keep their tags for TTS routing.
-Spanish is a documented skeleton only; `es` returns an unsupported-language error.
+The [opt-in Dizione compatibility layer](docs/dizione.md) exposes a typed handoff to compatible English phonemic readers.
+
+Spanish requires `es-ES`, `es-MX`, or `es-AR`: locale-specific separators, cardinals, full dates, 24-hour
+times, and selected currencies and units. Written accents and regional vocabulary stay intact. Bare `es`
+is rejected. See the [Spanish input contract](docs/spanish-plan.md) for formats, limits and Phony handoff.
+The [Italian and Portuguese input contract](docs/italian-portuguese.md) covers `it-IT`, `pt-PT`, and `pt-BR`
+and keeps Portuguese word choices region-specific (`dezasseis` / `dezesseis`).
 
 ## Command line
 
@@ -63,6 +72,9 @@ Spanish is a documented skeleton only; `es` returns an unsupported-language erro
 just install
 nrmlz de "Preis pro m²: 24,99 €."
 nrmlz en 'On March 14, 2026 at 3:30 p.m. it costs $24.99.'
+nrmlz es-AR '¡Pagá 21,50 ARS!'
+nrmlz it-IT 'L’acqua costa 1,50 €.'
+nrmlz pt-BR 'A garrafa d’água custa R$1,50.'
 nrmlz de --profile reference "3,5 kg."
 nrmlz de --decimal-pause --respellings "Okay, 3,5 kg."
 nrmlz de --lexicon terms.toml "OK!"
@@ -79,11 +91,14 @@ Configuration priority: flags > `--config FILE` > `NRMLZ_*` environment > `./nrm
 ## WebAssembly
 
 `just wasm` produces `crates/nrmlz-wasm/pkg` (Node/bun) and `pkg-web` (browser bindings).
+Use `just wasm target/local/node target/local/web` to test without overwriting either package.
 
 ```js
 import init, { normalize, normalizeWith, Lexicon, Stream } from "./pkg-web/nrmlz_wasm.js";
 await init();
 normalize("en", "It weighs 3 kg.");
+normalize("es-MX", "Pagó 1.50 MXN.");
+normalize("pt-PT", "São 16.");
 normalizeWith("de", "3,5 kg.", "reference");
 const lex = Lexicon.fromJson('{"terms":{"OK":"Okay"}}');
 lex.normalize("de", "OK!");
@@ -97,10 +112,10 @@ const s = new Stream(); s.push("Am 3. Mai. "); s.flush();
 | Frozen German reference | **15,694/15,694 identical**, including second pass and 7-character streaming; includes 180 new gold inputs |
 | Independent gold | German **180/180**; English **270/270** |
 | Browser-binding gold under bun and Node | **450/450 passing cases** |
-| Default-profile deviations | All attributed to 28 named classes; no unexplained differences |
+| Default-profile deviations | All attributed to 29 named classes; no unexplained differences |
 | Native throughput | German about **0.10 ms/text** on rule/stress inputs; English **0.24 ms/text** on gold inputs |
 | WASM throughput | German **0.10–0.11 ms/text**, English **0.34–0.40 ms/text** on gold inputs; warm-up about 106 ms |
-| WASM size, both languages | **1,343,386 B**, **526,877 B gzip**, **396,152 B brotli** |
+| WASM size, DE/EN snapshot before Spanish | **1,468,000 B**, **588,882 B gzip** (NFC-enabled build; brotli not measured) |
 | Native sizes | Rust library archive 4.62 MB (not including dependencies); smallest linked program 2.62 MB stripped; CLI 3.33 MB stripped |
 
 ### External quality evaluation
@@ -148,5 +163,5 @@ just wasm         # wasm-bindgen + pinned binaryen optimisation, bun/Node/web ch
 ```
 
 Apache-2.0. German reference rules/data: Copyright 2026 eigenhand, Articulino revision
-`a760ce8d513534111c7679751869fa4c45ef0e54`. English is independently authored, with a pinned NeMo vocabulary
-cross-check. See [NOTICE](NOTICE).
+`a760ce8d513534111c7679751869fa4c45ef0e54`. The default English frontend is independently authored, with a
+pinned NeMo vocabulary cross-check. The optional Dizione port has separate attribution in [NOTICE](NOTICE).

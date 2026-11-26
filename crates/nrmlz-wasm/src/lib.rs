@@ -7,6 +7,8 @@
 //! lex.normalize("de", "OK, 5 km/h");
 //! ```
 
+mod dizione;
+
 use wasm_bindgen::prelude::*;
 
 fn lang(l: &str) -> Result<nrmlz::Lang, JsError> {
@@ -14,14 +16,14 @@ fn lang(l: &str) -> Result<nrmlz::Lang, JsError> {
         .map_err(|e| JsError::new(&e.to_string()))
 }
 
-/// Normalise `text` in `lang` ("de" or "en"), using the nrmlz profile.
+/// Normalise `text` in `lang` using the nrmlz profile (DE, EN, or an explicit ES, IT, PT locale).
 #[wasm_bindgen]
 pub fn normalize(lang_code: &str, text: &str) -> Result<String, JsError> {
     Ok(nrmlz::normalize(lang(lang_code)?, text))
 }
 
 /// Normalise with explicit German compatibility options. English uses its own US conventions; the profile
-/// affects shared lexicon precedence but does not emulate an English Articulino frontend.
+/// affects shared lexicon precedence but does not emulate an Articulino frontend in other languages.
 #[wasm_bindgen(js_name = normalizeWith)]
 pub fn normalize_with(
     lang_code: &str,
@@ -47,6 +49,7 @@ pub fn normalize_with(
 pub fn warm_up() {
     nrmlz::de::warm_up();
     nrmlz::en::warm_up();
+    nrmlz::es::warm_up();
 }
 
 /// Library version.

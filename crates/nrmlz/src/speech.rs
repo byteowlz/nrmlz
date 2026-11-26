@@ -12,7 +12,12 @@
 
 use crate::protected::ProtectedText;
 use crate::pyre::{re, LazyRe, R};
-use crate::Lang;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum StyledLang {
+    De,
+    En,
+}
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SpeechStyle {
@@ -64,34 +69,34 @@ pub(crate) fn en_letter(c: char) -> Option<&'static str> {
 
 /// Spoken names for a run of letters. English: "A" stays only as the first letter of a run (after another
 /// letter it reads as the article, tuner run 2), "I" stays only on its own (the pronoun).
-fn letters(lang: Lang, s: &str) -> String {
+fn letters(lang: StyledLang, s: &str) -> String {
     let run: Vec<char> = s.chars().filter(|c| !c.is_whitespace()).collect();
     run.iter()
         .enumerate()
         .filter_map(|(i, &c)| match (lang, c) {
-            (Lang::En, 'A') if i > 0 => Some("ay"),
-            (Lang::En, 'I') if run.len() > 1 => Some("eye"),
-            (Lang::En, _) => en_letter(c),
-            (Lang::De, _) => crate::de::letter_name(c),
+            (StyledLang::En, 'A') if i > 0 => Some("ay"),
+            (StyledLang::En, 'I') if run.len() > 1 => Some("eye"),
+            (StyledLang::En, _) => en_letter(c),
+            (StyledLang::De, _) => crate::de::letter_name(c),
         })
         .collect::<Vec<_>>()
         .join(" ")
 }
 
-fn small(lang: Lang, n: u64) -> String {
+fn small(lang: StyledLang, n: u64) -> String {
     match lang {
-        Lang::En => crate::num::en::cardinal(n),
-        Lang::De => crate::de::cardinal(n),
+        StyledLang::En => crate::num::en::cardinal(n),
+        StyledLang::De => crate::de::cardinal(n),
     }
 }
 
-fn digit_words(lang: Lang, s: &str) -> String {
+fn digit_words(lang: StyledLang, s: &str) -> String {
     s.chars()
         .filter_map(|c| c.to_digit(10))
         .map(|d| match (lang, d) {
-            (Lang::En, _) => crate::num::en::cardinal(d as u64),
-            (Lang::De, 1) => "eins".to_string(),
-            (Lang::De, _) => crate::de::cardinal(d as u64),
+            (StyledLang::En, _) => crate::num::en::cardinal(d as u64),
+            (StyledLang::De, 1) => "eins".to_string(),
+            (StyledLang::De, _) => crate::de::cardinal(d as u64),
         })
         .collect::<Vec<_>>()
         .join(" ")
@@ -99,7 +104,7 @@ fn digit_words(lang: Lang, s: &str) -> String {
 
 /// Digit pairs from the right end: "4471" -> "44 71", "482" -> "4 82"; a pair with a leading zero is read
 /// digit by digit ("07" -> "zero seven" / "null sieben").
-fn pairs(lang: Lang, s: &str) -> String {
+fn pairs(lang: StyledLang, s: &str) -> String {
     let (head, rest) = s.split_at(s.len() % 2);
     let mut out = Vec::new();
     if !head.is_empty() {
@@ -120,8 +125,12 @@ static CODE: LazyRe = re!(r"(?<![\w-])([A-Z]{1,3})-?([0-9]{3,})(?![\w-])");
 static FLIGHT: LazyRe = re!(r"\b([Ff]light)([ \t]+)([A-Z]{2})[ \t]?([0-9]{1,4})\b");
 
 /// Replace codes with their final spoken form, protected from the normaliser.
-pub(crate) fn protect_codes(lang: Lang, text: &str, protected: &mut ProtectedText) -> R<String> {
-    let text = if lang == Lang::En {
+pub(crate) fn protect_codes(
+    lang: StyledLang,
+    text: &str,
+    protected: &mut ProtectedText,
+) -> R<String> {
+    let text = if lang == StyledLang::En {
         FLIGHT.sub_fn(text, |m| {
             let spoken = format!("{} {}", letters(lang, m.g(3)), pairs(lang, m.g(4)));
             Ok(format!("{}{}{}", m.g(1), m.g(2), protected.insert(spoken)))
@@ -131,8 +140,8 @@ pub(crate) fn protect_codes(lang: Lang, text: &str, protected: &mut ProtectedTex
     };
     CODE.sub_fn(&text, |m| {
         let spoken = match lang {
-            Lang::En => format!("{} {}", letters(lang, m.g(1)), digit_words(lang, m.g(2))),
-            Lang::De => format!("{}, {}", letters(lang, m.g(1)), pairs(lang, m.g(2))),
+            StyledLang::En => format!("{} {}", letters(lang, m.g(1)), digit_words(lang, m.g(2))),
+            StyledLang::De => format!("{}, {}", letters(lang, m.g(1)), pairs(lang, m.g(2))),
         };
         Ok(protected.insert(spoken))
     })
@@ -172,7 +181,7 @@ fn phone_groups(groups: &[&str]) -> Vec<String> {
 
 /// One sentence per group: the first group ends the running sentence, later groups start new ones, and the
 /// last group takes a comma when the sentence goes on ("..., before Friday.").
-fn phone_sentences(lang: Lang, groups: &[String], after: &str) -> String {
+fn phone_sentences(lang: StyledLang, groups: &[String], after: &str) -> String {
     let words: Vec<String> = groups.iter().map(|g| digit_words(lang, g)).collect();
     let mut out = String::new();
     for (i, w) in words.iter().enumerate() {
@@ -195,18 +204,22 @@ fn phone_sentences(lang: Lang, groups: &[String], after: &str) -> String {
     out
 }
 
-pub(crate) fn protect_phones(lang: Lang, text: &str, protected: &mut ProtectedText) -> R<String> {
+pub(crate) fn protect_phones(
+    lang: StyledLang,
+    text: &str,
+    protected: &mut ProtectedText,
+) -> R<String> {
     let text = SPACED_DIGITS.sub_fn(text, |m| {
         let digits: String = m.all().chars().filter(char::is_ascii_digit).collect();
         let groups = phone_groups(&[&digits]);
         Ok(protected.insert(phone_sentences(lang, &groups, m.after())))
     })?;
     match lang {
-        Lang::En => EN_PHONE.sub_fn(&text, |m| {
+        StyledLang::En => EN_PHONE.sub_fn(&text, |m| {
             let groups = phone_groups(&[m.g(1), m.g(2), m.g(3)]);
             Ok(protected.insert(phone_sentences(lang, &groups, m.after())))
         }),
-        Lang::De => DE_PHONE.sub_fn(&text, |m| {
+        StyledLang::De => DE_PHONE.sub_fn(&text, |m| {
             let total: usize = m.all().chars().filter(char::is_ascii_digit).count();
             if !(8..=14).contains(&total) {
                 return Ok(m.all().to_string());
@@ -224,8 +237,8 @@ static CAPITAL_RUN: LazyRe = re!(r"(?<![\w'â€™.-])([A-Z](?:[ \t][A-Z])*)(?![\w'â
 /// English spoken letter names for standalone capitals left by normalisation ("Q X", "A M", "Plan B").
 /// The clock markers read "ae emm" (a.m.; owner choice, tuner run 7: 88% vs 83% for "A em") and "pe em"
 /// (p.m.; owner choice, tuner run 6: 100% like "pee em"); lone letters elsewhere keep their names.
-pub(crate) fn letter_names(lang: Lang, text: &str) -> R<String> {
-    if lang != Lang::En {
+pub(crate) fn letter_names(lang: StyledLang, text: &str) -> R<String> {
+    if lang != StyledLang::En {
         return Ok(text.to_string());
     }
     CAPITAL_RUN.sub_fn(text, |m| {
@@ -241,7 +254,7 @@ pub(crate) fn letter_names(lang: Lang, text: &str) -> R<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{normalize_styled, Profile};
+    use crate::{normalize_styled, Lang, Profile};
 
     fn en(text: &str, style: SpeechStyle) -> String {
         normalize_styled(Lang::En, text, Profile::NRMLZ, None, style)
@@ -372,9 +385,12 @@ mod tests {
 
     #[test]
     fn pairs_from_the_right() {
-        assert_eq!(pairs(Lang::En, "482"), "four eighty-two");
-        assert_eq!(pairs(Lang::En, "1207"), "twelve zero seven");
-        assert_eq!(pairs(Lang::De, "4471"), "vierundvierzig einundsiebzig");
-        assert_eq!(pairs(Lang::De, "101"), "eins null eins");
+        assert_eq!(pairs(StyledLang::En, "482"), "four eighty-two");
+        assert_eq!(pairs(StyledLang::En, "1207"), "twelve zero seven");
+        assert_eq!(
+            pairs(StyledLang::De, "4471"),
+            "vierundvierzig einundsiebzig"
+        );
+        assert_eq!(pairs(StyledLang::De, "101"), "eins null eins");
     }
 }
