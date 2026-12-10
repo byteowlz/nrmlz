@@ -1,0 +1,9 @@
+# locale	written	spoken	gate	rationale
+es-ES	Dosis: 0,025 µg/kg/min.	Dosis: cero coma cero dos cinco microgramos por kilogramo por minuto.	phony	Read exactly the two denominators without a conversion.
+es-MX	Dosis: 0.125 mg/kg/h.	Dosis: cero punto uno dos cinco miligramos por kilogramo por hora.	phony	The locale determines the decimal, not the unit.
+es-AR	Dosis: 1 UI/kg/h.	Dosis: una unidad internacional por kilogramo por hora.	phony	Singular mass-independent unit and explicit time denominator.
+it-IT	Dose: 0,05 mg/kg/h.	Dose: zero virgola zero cinque milligrammi per chilogrammo per ora.	phony	Italian dose, weight and time remain distinct.
+pt-PT	Dose: 1 UI/kg/min.	Dose: uma unidade internacional por quilograma por minuto.	phony	Feminine agreement and complete unit.
+pt-BR	Dose: 0,05 mg/kg/min.	Dose: zero vírgula zero cinco miligramas por quilograma por minuto.	phony	Keep decimal precision and complete unit.
+*	10 mg/kg/h/Tag; 0,05 mg/kg/.	10 mg/kg/h/Tag; 0,05 mg/kg/.	text	Unknown extra or empty denominator is preserved, not repaired.
+*	Test: 1 234 mg/kg/min.	Test: 1 234 mg/kg/min.	text	Ordinary spaces are not a locale grouping policy.

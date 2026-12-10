@@ -50,7 +50,7 @@ pub(super) fn lookup(key: &str) -> Option<(&'static str, &'static str, bool)> {
         .map(|u| (u.1, u.2, u.3))
 }
 
-fn is_one(number: &str) -> bool {
+pub(super) fn is_one(number: &str) -> bool {
     let n = number.trim_start_matches(['-', '+']).replace(',', "");
     let (whole, frac) = n.split_once('.').unwrap_or((&n, ""));
     whole.parse::<u64>().ok() == Some(1) && frac.chars().all(|c| c == '0')

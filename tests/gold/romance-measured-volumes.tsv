@@ -1,0 +1,8 @@
+# locale	written	spoken	gate	rationale
+es-ES	La etiqueta indica 10 mg/5 mL.	La etiqueta indica diez miligramos por cinco mililitros.	phony	Preserve both amounts and noun agreement.
+es-MX	Límite: <=0.50 mcg / 2.5 mL.	Límite: menor o igual que cero punto cinco cero microgramos por dos punto cinco mililitros.	phony	Mexican decimal convention on both sides.
+es-AR	La etiqueta indica 1 UI/1 ml.	La etiqueta indica una unidad internacional por un mililitro.	phony	Feminine numerator and masculine denominator.
+it-IT	L'etichetta indica 1 UI/2,5 mL.	L'etichetta indica un'unità internazionale per due virgola cinque millilitri.	phony	Elision and decimal agreement survive.
+pt-PT	O rótulo indica 1 UI/1 mL.	O rótulo indica uma unidade internacional por um mililitro.	phony	The written one remains present even when it could be implied.
+pt-BR	O rótulo indica 10 mg/5 mL.	O rótulo indica dez miligramas por cinco mililitros.	phony	Do not divide a strength by its volume.
+*	Nota: 5 mg/00 mL; 5 mg/0 mL; 5 mg/2 mL/min.	Nota: 5 mg/00 mL; 5 mg/0 mL; 5 mg/2 mL/min.	text	Padded and zero volumes or extra time denominators are not scalar concentrations.

@@ -13,7 +13,7 @@ pub(super) const SPELL: char = '\u{e000}';
 pub(super) const END: char = '\u{e001}';
 pub(super) const INLINE: char = '\u{e003}';
 pub(super) const INLINE_BASE: u32 = 0xe100;
-const MARKS: &str = ",.?!;:\"'()—…";
+const MARKS: &str = ",.?!;:\"'()—…/";
 type Words = LazyLock<HashSet<&'static str>>;
 static INITIALISMS: Words = LazyLock::new(|| {
     "US IT AI ID UN EU UK LA AD BC AM PM OS PE PA MA LED SAT RIP ER"
@@ -109,8 +109,11 @@ impl Token {
     fn is_mark(&self) -> bool {
         matches!(self, Self::Mark { .. })
     }
+    fn opaque_separator(&self) -> bool {
+        matches!(self, Self::Mark { mark } if mark == "/")
+    }
     fn hard_boundary(&self) -> bool {
-        matches!(self, Self::Mark {mark} if !matches!(mark.as_str(), "\"" | "'" | "(" | ")"))
+        matches!(self, Self::Mark {mark} if !matches!(mark.as_str(), "\"" | "'" | "(" | ")" | "/"))
     }
 }
 
@@ -372,6 +375,16 @@ impl Tokenizer {
         inline: &[(String, Phones)],
         is_word: impl Fn(&str) -> bool,
     ) -> crate::pyre::R<Vec<Token>> {
+        self.tokenize_with_slashes(text, inline, &[], is_word)
+    }
+
+    pub(super) fn tokenize_with_slashes(
+        &self,
+        text: &str,
+        inline: &[(String, Phones)],
+        slash_offsets: &[usize],
+        is_word: impl Fn(&str) -> bool,
+    ) -> crate::pyre::R<Vec<Token>> {
         let runs = RUNS.find_iter(text)?;
         let all_caps = runs.len() >= 3
             && runs.iter().filter(|m| upper(m.all())).count() as f64 >= 0.6 * runs.len() as f64;
@@ -381,7 +394,11 @@ impl Tokenizer {
         let mut fresh = true;
         let mut short = vec![];
         let mut replies = vec![];
+        let mut slashes = slash_offsets.iter().copied().peekable();
         for m in STREAM.find_iter(text)? {
+            while slashes.next_if(|&offset| offset < m.start()).is_some() {
+                out.push(Token::mark('/'));
+            }
             let before = m.before().chars().next_back().unwrap_or(' ');
             let after = m.after();
             let mut added = if let Some(spelled) = m.get(1) {
@@ -446,7 +463,12 @@ impl Tokenizer {
                     .map(|word| Word::new(word, number))
                     .collect()
             } else if m.get(5).is_some() {
-                attach = out.last().is_some_and(|token| !token.is_mark())
+                // A surviving slash records a written gap for downstream phrase lookup.
+                // Ignore it for the pre-existing phoneme attachment rules.
+                attach = out
+                    .iter()
+                    .rfind(|token| !token.opaque_separator())
+                    .is_some_and(|token| !token.is_mark())
                     && !is_space(before)
                     && after.starts_with(is_alnum);
                 continue;

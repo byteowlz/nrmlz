@@ -60,6 +60,23 @@ static SPACED_DOTS: LazyRe =
     re!(r"(?<![\w.])(?:[A-Z]\.(?: [A-Z]\.)+|[Ee]\. g\.|[Ii]\. e\.)"; needs &[". "]);
 static ABBREVIATION: LazyRe = re!(r"\b([A-Za-z]{1,6})\b(\.?)(?![A-Za-z'’])");
 static WORD_SLASH: LazyRe = re!(r"(?<=[A-Za-z])/(?=[A-Za-z])"; needs &["/"]);
+
+/// Retain the old rewrite's spaces while exposing their origin to the typed handoff.
+pub(super) fn separate_word_slashes(text: String) -> R<(String, Vec<usize>)> {
+    let offsets: Vec<_> = WORD_SLASH
+        .find_iter(&text)?
+        .iter()
+        .map(Match::start)
+        .collect();
+    let mut rewritten = text.into_bytes();
+    for &offset in &offsets {
+        rewritten[offset] = b' ';
+    }
+    Ok((
+        String::from_utf8(rewritten).expect("only ASCII slash bytes were replaced"),
+        offsets,
+    ))
+}
 static INEQUALITY: LazyRe =
     re!(&format!(r"(?<=\d){IS}?\s?[<>]\s?(?=\d)|(?<=\s)[<>](?=\s)"); needs &["<",">"]);
 static SYMBOL_WORD: LazyRe = re!(&format!(r"[{SYMBOLS}]"));
@@ -319,7 +336,6 @@ impl State<'_> {
         } else {
             text
         };
-        let text = WORD_SLASH.sub_lit(&text, " ")?;
         let text = INEQUALITY.sub_fn(&text, |m| {
             Ok(compared(
                 m,

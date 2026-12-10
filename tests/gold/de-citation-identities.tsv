@@ -1,0 +1,10 @@
+# class	input	expected	justification
+legal	Vgl. Aktenzeichen 1 BvR 009/04.	Vgl. Aktenzeichen eins B v R null null neun Strich null vier.	The long label uses the same docket grammar, preserving both padded groups.
+legal	Az. XV ZB 007/03.	Aktenzeichen fünfzehn Z B null null sieben Strich null drei.	A valid Roman chamber and a two-digit year suffix remain separate.
+legal	Siehe Az. 01 C 004/07.	Siehe Aktenzeichen null eins C null null vier Strich null sieben.	A recognized civil docket includes the division, register mark and both numeric fields intact.
+legal	Das Register nennt Az. 1 BvR 007/03/009.	Das Register nennt Az. 1 BvR 007/03/009.	An extra component cannot be discarded or partially rewritten.
+legal	Unklar bleibt Az. 01 XYZ 004/07.	Unklar bleibt Az. 01 XYZ 004/07.	Unknown register marks are not assigned a meaning by the number normalizer.
+legal	Siehe §§ 002a–004b BGB.	Siehe Paragrafen null null zwei a bis null null vier b beh geh beh.	A plural scope and two section identifiers, each with a suffix and padding.
+legal	Siehe §§ 020 - 022 BGB.	Siehe Paragrafen null zwei null bis null zwei zwei beh geh beh.	A spaced section range retains both endpoint identities.
+legal	Siehe §§ 14/2–16/3 BGB.	Siehe §§ 14/2-16/3 beh geh beh.	An unfamiliar slash-form endpoint stays literal after normal punctuation folding.
+legal	Die Werte 020–022 stehen in einer Tabelle.	Die Werte null zwei null, null zwei zwei stehen in einer Tabelle.	An unlabeled range retains the pre-existing generic reading, not the legal grammar.

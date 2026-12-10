@@ -317,10 +317,13 @@ impl Compatibility {
             day_first: false,
             dated: false,
         };
-        let rewritten = state.rewrite(&normalized)?;
-        let tokens = self
-            .tokenizer
-            .tokenize_rewritten(&rewritten, &state.inline, &is_word)?;
+        let (rewritten, slash_offsets) = signs::separate_word_slashes(state.rewrite(&normalized)?)?;
+        let tokens = self.tokenizer.tokenize_with_slashes(
+            &rewritten,
+            &state.inline,
+            &slash_offsets,
+            &is_word,
+        )?;
         Ok(Prepared {
             normalized,
             rewritten,

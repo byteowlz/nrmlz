@@ -1,13 +1,26 @@
 //! Conservative US street/unit components, not general address or locale inference.
-use super::{identifiers::code_words, terminal_dot, Text};
+use super::{
+    identifiers::{code_words, separated_code},
+    terminal_dot, Text,
+};
+use crate::id_tokens::{COMPACT, END};
+use crate::pyre::Re;
 use crate::pyre::{re, LazyRe, R};
+use std::sync::LazyLock;
 
 static STREET: LazyRe = re!(
     r"(?<!\w)([0-9]{1,6}[A-Z]?)[ \t]+(?:(NE|NW|SE|SW|N|S|E|W)\.?[ \t]+)?((?:[A-Z][A-Za-z'’-]*[ \t]+){1,5})(Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Boulevard|Blvd\.?|Lane|Ln\.?|Drive|Dr\.?|Court|Ct\.?|Way)(?!\w)"
 );
-static UNIT: LazyRe = re!(
-    r"\b(?i:(apartment|apt\.?|suite|ste\.?|room|floor|building|bldg\.?|unit))([ \t]+#?[ \t]*|[ \t]*#[ \t]*)(?=[A-Z0-9-]*[0-9])([A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\w-])"
-);
+static UNIT: LazyRe = LazyLock::new(|| {
+    Re::new(&format!(
+        r"\b(?i:(apartment|apt\.?|suite|ste\.?|room|floor|building|bldg\.?|unit))([ \t]+#?[ \t]*|[ \t]*#[ \t]*)(?=[\w./:_-]*[0-9])({COMPACT}){END}"
+    ))
+});
+static BOX: LazyRe = LazyLock::new(|| {
+    Re::new(&format!(
+        r"\b(?i:(P\.?[ \t]*O\.?[ \t]+Box|Post[ \t]+Office[ \t]+Box))([ \t]+#?[ \t]*|[ \t]*#[ \t]*)(?=[0-9])({COMPACT}){END}"
+    ))
+});
 
 fn direction(s: &str) -> &'static str {
     const WORDS: &[(&str, &str)] = &[
@@ -52,6 +65,18 @@ pub(super) fn apply(t: &mut Text) -> R<()> {
             terminal_dot(m)
         )
     })?;
+    t.apply(&BOX, |m| {
+        let value = m.g(3);
+        if !value.bytes().all(|b| b.is_ascii_digit()) {
+            return m.all().into();
+        }
+        let name = if m.g(1).to_ascii_lowercase().starts_with("post") {
+            "Post Office Box"
+        } else {
+            "P O Box"
+        };
+        format!("{name} {}", code_words(value, true))
+    })?;
     t.apply(&UNIT, |m| {
         let name = match m.g(1).trim_end_matches('.').to_ascii_lowercase().as_str() {
             "apt" => "Apartment",
@@ -59,6 +84,7 @@ pub(super) fn apply(t: &mut Text) -> R<()> {
             "bldg" => "Building",
             _ => m.g(1),
         };
-        format!("{name} {}", code_words(m.g(3), false))
+        separated_code(m.g(3), false)
+            .map_or_else(|| m.all().into(), |code| format!("{name} {code}"))
     })
 }

@@ -1,0 +1,9 @@
+# class	input	expected	justification
+medical	The chart lists blood pressure 120/080 mmHg.	The chart lists blood pressure one hundred twenty over zero eight zero millimeters of mercury.	The written zero is retained, independently of clinical measurement validity.
+medical	Blood pressure 120/80/70 mmHg.	Blood pressure 120/80/70 mmHg.	Do not select a prefix of a three-field clinical candidate.
+medical	Read 120/80/70 mmHg.	Read 120/80/70 mmHg.	Even an uncued pressure-unit triple cannot be partially rendered.
+medical	Blood pressure 120/80 psi.	Blood pressure 120/80 psi.	An unsupported adjacent pressure unit stays literal with the pair.
+medical	BP: 120/80 mmHg/a1.	BP: 120/80 mmHg/a1.	An unsupported compound unit is preserved with the pair, not cut after mmHg.
+medical	BP: 120/80.	B P: one hundred twenty over eighty.	Cued pair without explicit units does not acquire a default unit.
+medical	The fraction is 118/76 mmHg.	The fraction is one hundred eighteen seventy-sixths millimeters of mercury.	Explicit math stays on the ordinary fraction path.
+medical	The chart says 0.05 mg/kg.	The chart says zero point zero five milligrams per kilogram.	Match the existing exact dose-rate output without conversion.

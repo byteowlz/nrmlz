@@ -428,6 +428,7 @@ name = "nrmlz"
 version = "0.2.4"
 dependencies = [
  "fancy-regex",
+ "nrmlz-prosody",
  "proptest",
  "regex",
  "regex-automata",
@@ -449,6 +450,13 @@ dependencies = [
  "serde",
  "serde_json",
  "toml 0.9.12+spec-1.1.0",
+]
+
+[[package]]
+name = "nrmlz-prosody"
+version = "0.2.4"
+dependencies = [
+ "wasm-bindgen",
 ]
 
 [[package]]

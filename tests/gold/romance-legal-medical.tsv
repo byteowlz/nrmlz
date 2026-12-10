@@ -1,0 +1,50 @@
+# locale	written	spoken	gate	rationale
+es-ES	Véase el art. 14, apdo. 2, núm. 1.	Véase el artículo catorce, apartado dos, número uno.	phony	Spain's artículo/apartado/número chain, without a pause at the abbreviation dots.
+es-ES	La ficha cita al TC y al BOE.	La ficha cita al Tribunal Constitucional y al Boletín Oficial del Estado.	phony	The citation cue licenses the Spanish court/publication expansions.
+es-ES	La nota clínica indica 0,25 µg por v.o.	La nota clínica indica cero coma dos cinco microgramos por vía oral.	phony	Written decimal and route are distinct fields; no dose conversion.
+es-ES	La pauta ficticia dice 2x/día.	La pauta ficticia dice dos veces al día.	phony	Expand only the explicit frequency, without inferring timing.
+es-ES	El informe anota 120 mmHg.	El informe anota ciento veinte milímetros de mercurio.	phony	Expand the whole pressure unit, not just the first m.
+es-ES	Art. moderno y la marca TC.	Art. moderno y la marca TC.	text	No numbered article or legal cue; do not guess the mark or the label.
+es-ES	La vía de la ficha no consta: 0,05.	La vía de la ficha no consta: cero coma cero cinco.	phony	An untyped decimal does not gain a unit or route.
+es-MX	Se cita el art. 4, inc. 2, de la CPEUM.	Se cita el artículo cuatro, inciso dos, de la Constitución Política de los Estados Unidos Mexicanos.	phony	Mexican constitutional acronym and explicit inciso.
+es-MX	La ficha cita a la SCJN y al DOF.	La ficha cita a la Suprema Corte de Justicia de la Nación y al Diario Oficial de la Federación.	phony	Mexican court and official publication; not the Argentine court.
+es-MX	El registro clínico indica 0.05 mg por vía i.v.	El registro clínico indica cero punto cero cinco miligramos por vía intravenosa.	phony	Written Mexico decimal and explicit route; do not duplicate vía.
+es-MX	La pauta ficticia dice 3x/día.	La pauta ficticia dice tres veces al día.	phony	Explicit frequency; no inferred spacing between doses.
+es-MX	El laboratorio anotó 90 mg/dL.	El laboratorio anotó noventa miligramos por decilitro.	phony	Do not lose or invert the concentration denominator.
+es-MX	El código SCJN es una etiqueta.	El código SCJN es una etiqueta.	text	An opaque label does not expand as a court name.
+es-MX	La ficha tiene ruta desconocida y 0.5.	La ficha tiene ruta desconocida y cero punto cinco.	phony	Preserve unknown route without supplying medical details.
+es-AR	Se cita el art. 9, inc. 1, del CCyC.	Se cita el artículo nueve, inciso uno, del Código Civil y Comercial.	phony	Argentine civil code and local subdivision label.
+es-AR	El informe cita a la CSJN.	El informe cita a la Corte Suprema de Justicia de la Nación.	phony	Keep the Argentine court name and its word order.
+es-AR	La nota clínica marca 0,05 mg por vía s.c.	La nota clínica marca cero coma cero cinco miligramos por vía subcutánea.	phony	Keep the leading and fractional zero; expand only the explicit route.
+es-AR	La frecuencia escrita es 2x/día.	La frecuencia escrita es dos veces al día.	phony	Verbalize the whole frequency marker as written.
+es-AR	El registro de laboratorio indica 100 UI.	El registro de laboratorio indica cien unidades internacionales.	phony	Do not confuse international units with a weight or volume.
+es-AR	En el ejemplo, la etiqueta CSJN queda sola.	En el ejemplo, la etiqueta CSJN queda sola.	text	No court or citation cue.
+es-AR	La vía no está indicada: 0,05.	La vía no está indicada: cero coma cero cinco.	phony	Keep existing stress and add no route.
+it-IT	Si cita l’art. 3, comma 2, della Cost.	Si cita l’articolo tre, comma due, della Costituzione.	phony	Italian constitutional reference; preserve the written elision.
+it-IT	Riferimento: art. 2043 c.c., Cass., n. 12.	Riferimento: articolo duemilaquarantatré codice civile, Corte di cassazione, numero dodici.	phony	Numbered legal context distinguishes c.c. from nonlegal uses.
+it-IT	Nella scheda clinica è scritto 0,05 µg per via e.v.	Nella scheda clinica è scritto zero virgola zero cinque microgrammi per via endovenosa.	phony	Keep written accent and decimal zeros; do not duplicate via.
+it-IT	La frequenza riportata è 2x/die.	La frequenza riportata è due volte al giorno.	phony	Read only the explicit frequency.
+it-IT	Il laboratorio riporta 90 mg/dL e 120 mmHg.	Il laboratorio riporta novanta milligrammi per decilitro e centoventi millimetri di mercurio.	phony	Preserve both complete medical compound units.
+it-IT	La sigla c.c. è un’etichetta.	La sigla c.c. è un’etichetta.	text	No legal cue; do not decide whether c.c. denotes a code or another abbreviation.
+it-IT	Non è indicata una via per 0,5.	Non è indicata una via per zero virgola cinque.	phony	No inference of missing unit or route.
+pt-PT	Cita-se o art. 13, n.º 2, da CRP.	Cita-se o artigo treze, número dois, da Constituição da República Portuguesa.	phony	Portugal's numbered subdivision and constitution name.
+pt-PT	A decisão cita o STJ.	A decisão cita o Supremo Tribunal de Justiça.	phony	Portugal's STJ is the Supremo Tribunal, not Brazil's Superior Tribunal.
+pt-PT	A ficha clínica indica 0,05 µg por via i.v.	A ficha clínica indica zero vírgula zero cinco microgramas por via intravenosa.	phony	Keep zeros and do not duplicate via.
+pt-PT	O esquema fictício diz 2x/dia.	O esquema fictício diz duas vezes por dia.	phony	The feminine count agrees with vezes; regional por dia wording.
+pt-PT	O laboratório anotou 90 mg/dL e 100 UI.	O laboratório anotou noventa miligramas por decilitro e cem unidades internacionais.	phony	Preserve exact concentration and international-unit values.
+pt-PT	A sigla STJ é apenas uma etiqueta.	A sigla STJ é apenas uma etiqueta.	text	Opaque label does not expand to a court name.
+pt-PT	A via não foi indicada: 0,05.	A via não foi indicada: zero vírgula zero cinco.	phony	Keep accents and do not add a unit or route.
+pt-BR	Cita o art. 5º, § 2º, da CF.	Cita o artigo quinto, parágrafo segundo, da Constituição Federal.	phony	Brazilian ordinal article and paragraph plus national statute abbreviation.
+pt-BR	A decisão cita o STJ e o STF.	A decisão cita o Superior Tribunal de Justiça e o Supremo Tribunal Federal.	phony	Brazilian court names; the shared STJ abbreviation does not alias Portugal.
+pt-BR	Na ficha clínica consta 0,05 µg por via s.c.	Na ficha clínica consta zero vírgula zero cinco microgramas por via subcutânea.	phony	Keep the decimal zeros, explicit route and lexical accent.
+pt-BR	O esquema fictício diz 2x/dia.	O esquema fictício diz duas vezes ao dia.	phony	Explicit daily frequency with feminine agreement and Brazilian wording.
+pt-BR	O prontuário anota 90 mg/dL e 120 mmHg.	O prontuário anota noventa miligramas por decilitro e cento e vinte milímetros de mercúrio.	phony	Complete concentration and pressure units; no conversion.
+pt-BR	A sigla STJ é apenas uma etiqueta.	A sigla STJ é apenas uma etiqueta.	text	A standalone label is not a court reference.
+pt-BR	A via não foi indicada: 0,05.	A via não foi indicada: zero vírgula zero cinco.	phony	Keep existing accents and do not add missing meaning.
+pt-PT	Cita-se o art. 13.º-A, n.º 02.	Cita-se o artigo décimo terceiro A, número zero dois.	phony	Read the explicit ordinal and the single article letter; do not strip subdivision padding.
+pt-PT	Veja o art. 1.º-B.	Veja o artigo primeiro B.	text	Keep the suffix letter; the pinned Phony reader rejects isolated B (no vowel nucleus).
+pt-BR	Cita o art. 5º-A e o § 2º.	Cita o artigo quinto A e o parágrafo segundo.	phony	Preserve the amendment letter and the separate paragraph.
+pt-BR	Veja o art. 13-A.	Veja o artigo treze A.	phony	A cardinal article with a letter does not acquire an ordinal marker.
+pt	Compare art. 01.º-A e art. 5.º-AA.	Compare art. 01.º-A e art. 5.º-AA.	text	No partial article reading for a padded ordinal or an unsupported multi-letter extension.
+pt	Compare art. 3.º-A/02 e art. 5.º-A.02.	Compare art. 3.º-A/02 e art. 5.º-A.02.	text	Attached path and dotted subfields stay literal as complete identifiers.
+pt	O campo indica 3.º-A.	O campo indica 3.º-A.	text	Without an article label the opaque code is not a citation.

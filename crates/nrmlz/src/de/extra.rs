@@ -33,7 +33,7 @@ fn digit_words(s: &str) -> String {
 }
 
 /// Letters by their German names, digits one by one ("DE89" -> "deh eh acht neun").
-fn spell_code(s: &str) -> String {
+pub(super) fn spell_code(s: &str) -> String {
     let mut out: Vec<String> = Vec::new();
     for c in s.chars() {
         if let Some(d) = crate::pystr::decimal_value(c) {
@@ -303,7 +303,7 @@ const NOT_NAMES: &[&str] = &[
     "Kapitel",
 ];
 
-fn roman_value(s: &str) -> Option<u64> {
+pub(super) fn roman_value(s: &str) -> Option<u64> {
     if s.is_empty() || !ROMAN_VALID.is_match(s).ok()? {
         return None;
     }

@@ -1,0 +1,9 @@
+# class	input	expected	justification
+medical	Befund: Blutdruck 120/80 mmHg.	Befund: Blutdruck einhundertzwanzig zu achtzig Millimeter Quecksilbersäule.	The explicit pressure label keeps systolic and diastolic fields distinct.
+medical	Der Blutdruck lag bei 120 / 080 mmHg.	Der Blutdruck lag bei einhundertzwanzig zu null acht null Millimeter Quecksilbersäule.	A padded measurement field is read digitwise rather than dropping a written zero.
+medical	Blutdruck: 120/80/70 mmHg.	Blutdruck: 120/80/70 mmHg.	Do not choose two out of three pressure fields.
+medical	Blutdruck 120/80 psi.	Blutdruck 120/80 psi.	Preserve an unsupported pressure unit without adding, removing or converting a unit.
+medical	BLUTDRUCK: 120/80 kPa.	BLUTDRUCK: einhundertzwanzig zu achtzig Kilopascal.	Case-insensitive cue and explicit alternate unit; no unit conversion or value validation.
+medical	Blutdruck 120//80 mmHg.	Blutdruck 120//80 mmHg.	An empty field is not silently discarded.
+medical	Blutdruck 120/80.	Blutdruck einhundertzwanzig zu achtzig.	No units invented when the field omits one.
+medical	Der Testwert ist 0,001 mg/kg.	Der Testwert ist null Komma null null eins Milligramm pro Kilogramm.	Existing exact German rate behavior remains unchanged.

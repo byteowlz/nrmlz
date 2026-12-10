@@ -1,0 +1,5 @@
+# class	written	spoken	rationale
+medical	The label says 10 mg/5 mL.	The label says ten milligrams per five milliliters.	Read the two values as supplied, not two milligrams per milliliter.
+medical	Threshold: <=0.50 mcg / 2.5 mL.	Threshold: is less than or equal to zero point five zero micrograms per two point five milliliters.	Both decimal quantities and the comparison are explicit.
+medical	The label says 1 IU/1 mL.	The label says one international unit per one milliliter.	Do not omit the explicit denominator one.
+medical	Field: 5 mg/00 mL; 5 mg/0 mL; 5 mg/2 mL/min.	Field: 5 mg/00 mL; 5 mg/0 mL; 5 mg/2 mL/min.	Do not speak a supported prefix of an ambiguous or extended ratio.

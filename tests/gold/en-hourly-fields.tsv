@@ -1,0 +1,17 @@
+# class	input	expected	rationale
+medical	Frequency: q6–8h PRN.	Frequency: every six to eight hours as needed.	Read both written endpoints and the explicit qualifier.
+medical	Frequency: q1h.	Frequency: every one hour.	Do not omit the explicit one or pluralize hour.
+medical	Frequency: q12h.	Frequency: every twelve hours.	Do not infer times of day or doses per day.
+medical	FREQUENCY: Q4-6H.	FREQUENCY: every four to six hours.	Allow uppercase schedule notation and a hyphenated interval.
+medical	Route: IV; Frequency: q8h PRN.	Route: intravenously; Frequency: every eight hours as needed.	Semicolon delimits independently labelled fields.
+medical	Frequency: q6h. Page 2.	Frequency: every six hours. Page two.	The next sentence is not part of the schedule.
+medical	Frequency: q08h.	Frequency: q08h.	A padded interval is not a quantity in this grammar.
+medical	Frequency: q0h.	Frequency: q0h.	Do not assign a schedule to zero.
+medical	Frequency: q8-6h PRN.	Frequency: q8-6h PRN.	Do not reorder endpoints.
+medical	Frequency: q1.5h PRN.	Frequency: q1.5h PRN.	Do not rewrite a supported-looking tail of a fractional interval.
+medical	Frequency: q6h/q8h.	Frequency: q6h/q8h.	Never interpret a slash as a choice or conjunction.
+medical	Frequency: q4h x3.	Frequency: q4h x3.	An unqualified trailing multiplier has no reviewed reading.
+medical	Frequency: q6-8 PRN.	Frequency: q6-8 PRN.	Do not supply the missing hour unit.
+medical	Frequency: q2h PRN/STAT.	Frequency: q2h PRN/STAT.	An extended qualifier is unsupported.
+control	Sampling frequency: q6h.	Sampling frequency: Q six H.	Do not infer a clinical reading from an embedded prose label.
+control	Frequency: 60 Hz.	Frequency: sixty hertz.	A physical frequency still takes the existing unit rule.

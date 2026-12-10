@@ -1,0 +1,18 @@
+{"id":"markdown","text":"## Einkauf\n- Äpfel kaufen\n- Brot holen","normalized":"Einkauf. Äpfel kaufen. Brot holen.","cues":[["."],["."],["."]]}
+{"id":"markdown-flattened","text":"## Einkauf - Äpfel kaufen - Brot holen","normalized":"Einkauf - Äpfel kaufen - Brot holen.","cues":[["."]]}
+{"id":"plain-lines","text":"Einkauf\nÄpfel kaufen\nBrot holen","normalized":"Einkauf. Äpfel kaufen. Brot holen.","cues":[["."],["."],["."]]}
+{"id":"colon-lines","text":"Einkauf:\nÄpfel kaufen\nBrot holen","normalized":"Einkauf. Äpfel kaufen. Brot holen.","cues":[["."],["."],["."]]}
+{"id":"semicolon","text":"Wir kaufen Äpfel; danach holen wir Brot.","normalized":"Wir kaufen Äpfel; danach holen wir Brot.","cues":[[";","."]]}
+{"id":"colon","text":"Der Plan lautet: Wir holen Brot.","normalized":"Der Plan lautet: Wir holen Brot.","cues":[[":","."]]}
+{"id":"comma","text":"Wir kaufen Äpfel, danach holen wir Brot.","normalized":"Wir kaufen Äpfel, danach holen wir Brot.","cues":[[",","."]]}
+{"id":"parenthetical","text":"Die Lieferung kommt (wenn alles klappt) am Montag.","normalized":"Die Lieferung kommt (wenn alles klappt) am Montag.","cues":[["."]]}
+{"id":"parenthetical-comma","text":"Die Lieferung kommt, wenn alles klappt, am Montag.","normalized":"Die Lieferung kommt, wenn alles klappt, am Montag.","cues":[[",",",","."]]}
+{"id":"slash-spaced","text":"Kurze Pause / dann geht es weiter.","normalized":"Kurze Pause dann geht es weiter.","cues":[["."]]}
+{"id":"slash-tight","text":"Die Datei steht unter Hilfe/Kontakt.","normalized":"Die Datei steht unter Hilfe Kontakt.","cues":[["."]]}
+{"id":"dash","text":"Wir kaufen Äpfel – danach holen wir Brot.","normalized":"Wir kaufen Äpfel, danach holen wir Brot.","cues":[[",","."]]}
+{"id":"legal","text":"Siehe § 12 Abs. 2 Nr. 3 BGB und Az. 1 BvR 009/04.","normalized":"Siehe Paragraf zwölf Absatz zwei Nummer drei beh geh beh und Aktenzeichen eins B v R null null neun Strich null vier.","cues":[["."]]}
+{"id":"date-clock","text":"Am 25. Juli 2024 um 12:30 Uhr.","normalized":"Am fünfundzwanzigsten Juli zweitausendvierundzwanzig um zwölf Uhr dreißig.","cues":[["."]]}
+{"id":"route","text":"Die Strecke Berlin–Hamburg dauert länger.","normalized":"Die Strecke Berlin-Hamburg dauert länger.","cues":[["."]]}
+{"id":"units","text":"Die Notiz listet 0,05 mg/kg/h; der Testwert ist 1/2.","normalized":"Die Notiz listet null Komma null fünf Milligramm pro Kilogramm pro Stunde; der Testwert ist ein halb.","cues":[[";","."]]}
+{"id":"url","text":"Öffne https://example.com/a/b?x=3 und lies weiter.","normalized":"Öffne example Punkt komm Schrägstrich ah Schrägstrich beh und lies weiter.","cues":[["."]]}
+{"id":"math","text":"Die Rechnung lautet (2 + 3) / 5.","normalized":"Die Rechnung lautet (zwei plus drei) / fünf.","cues":[["."]]}

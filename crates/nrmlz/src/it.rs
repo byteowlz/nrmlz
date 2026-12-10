@@ -110,8 +110,8 @@ fn cardinal(n: u64) -> Option<String> {
 }
 
 fn nominal(n: u64, noun: Noun) -> Option<String> {
-    if n == 1 && noun.0 == "ora" {
-        return Some("un'ora".into());
+    if n == 1 && (noun.0 == "ora" || noun.0.starts_with("unità ")) {
+        return Some(format!("un'{}", noun.0));
     }
     let head = if n == 1 { "un".into() } else { cardinal(n)? };
     Some(amount::with_noun(n, &head, noun, " di "))
@@ -127,6 +127,18 @@ fn unit(mark: &str) -> Option<Noun> {
         "kg" => ("chilogrammo", "chilogrammi"),
         "g" => ("grammo", "grammi"),
         "mg" => ("milligrammo", "milligrammi"),
+        "µg" | "μg" | "mcg" => ("microgrammo", "microgrammi"),
+        "mg/kg" => ("milligrammo per chilogrammo", "milligrammi per chilogrammo"),
+        "µg/kg" | "μg/kg" | "mcg/kg" => {
+            ("microgrammo per chilogrammo", "microgrammi per chilogrammo")
+        }
+        "UI/kg" => (
+            "unità internazionale per chilogrammo",
+            "unità internazionali per chilogrammo",
+        ),
+        "mg/dL" | "mg/dl" => ("milligrammo per decilitro", "milligrammi per decilitro"),
+        "mmHg" => ("millimetro di mercurio", "millimetri di mercurio"),
+        "UI" => ("unità internazionale", "unità internazionali"),
         "l" | "L" => ("litro", "litri"),
         "ml" | "mL" => ("millilitro", "millilitri"),
         "h" => ("ora", "ore"),
@@ -139,6 +151,9 @@ fn unit(mark: &str) -> Option<Noun> {
 }
 
 impl Rules for Italian {
+    fn domain_locale(&self) -> crate::romance::domain::Locale {
+        crate::romance::domain::Locale::It
+    }
     fn cardinal(&self, n: u64) -> Option<String> {
         cardinal(n)
     }

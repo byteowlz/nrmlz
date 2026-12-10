@@ -1,0 +1,31 @@
+# class	input	expected	justification
+legal	See s. 4 of the Act.	See section four of the Act.	Expand singular section in citation context.
+legal	See ss. 4 and 5 of the Act.	See sections four and five of the Act.	Plural section; both cited numbers must remain.
+legal	The search lasted 4 s.	The search lasted four seconds.	The same letter remains a time unit in a quantity, not a section.
+legal	See para. 7 and Art. 2 of the treaty.	See paragraph seven and Article two of the treaty.	Expand paragraph and article as separate citation subdivisions.
+legal	Under Sec. 7, file a copy.	Under section seven, file a copy.	Section abbreviation within a citation, preserving the following comma.
+legal	See 17 U.S.C. § 107.	See seventeen U S C section one hundred seven.	Keep title and section distinct; the sign is singular and not German Paragraf.
+legal	The index lists 42 U.S.C. § 1983.	The index lists forty-two U S C section one thousand nine hundred eighty-three.	A section identifier can use a cardinal; do not infer a calendar year from this context.
+legal	The note cites 29 U.S.C. § 201 et seq. for background.	The note cites twenty-nine U S C section two hundred one and following for background.	Use the English spoken expansion, with no mid-sentence period.
+legal	The index says sections 201 et seq.	The index says sections two hundred one and following.	Isolate sentence-final et seq. from the statute initialism.
+legal	The index lists 29 U.S.C. § 201 et seq.	The index lists twenty-nine U S C section two hundred one and following.	The abbreviation's last dot remains a sentence boundary when final.
+legal	Refer to 40 CFR § 60.2.	Refer to forty C F R section sixty point two.	The dotted provision identifier is not a sentence split.
+legal	The figure uses v. as a label.	The figure uses v. as a label.	No case caption context; do not infer versus, volume or volts.
+legal	The request mentions s. without a number.	The request mentions s. without a number.	No citation or unit cue; keep this abbreviation literal.
+legal	Read Brown v. Board of Education.	Read Brown versus Board of Education.	Use a US case-name reading for v., not the unit volt.
+legal	The parties are Example Inc. and Sample Ltd.	The parties are Example Incorporated and Sample Limited.	Synthetic party names; expand company suffixes and keep the final dot.
+medical	The sample contains 400 mg and 2 mL.	The sample contains four hundred milligrams and two milliliters.	Mass and volume control in US English.
+medical	The synthetic record shows 0.5 mcg.	The synthetic record shows zero point five micrograms.	Preserve leading zero; mcg is a microgram, not a milligram.
+medical	The example label lists 100 IU.	The example label lists one hundred international units.	Expand explicit IU as a unit without converting it to mass.
+medical	The example chart says b.i.d. next to the entry.	The example chart says twice daily next to the entry.	Choose the documented frequency reading, not individual dotted letters.
+medical	The example chart says t.i.d., q.i.d., and PRN.	The example chart says three times daily, four times daily, and as needed.	Keep two schedule frequencies and the separate as-needed cue distinct.
+medical	The example fields contain q.d. and PRN.	The example fields contain daily and as needed.	Read the two distinct meanings of legacy chart notation; not prescribing guidance.
+medical	The transcription ends with PRN.	The transcription ends with as needed.	The reading uses English words rather than expanding into Latin.
+medical	The synthetic record says s/p surgery and r/o infection.	The synthetic record says status post surgery and rule out infection.	History is not a confirmed new finding; keep the two chart statuses distinct.
+medical	The synthetic header says Hx of asthma and Dx pending.	The synthetic header says history of asthma and diagnosis pending.	Expand only within a clinical-header context.
+medical	The reading is 120 mmHg.	The reading is one hundred twenty millimeters of mercury.	A pressure unit is not split into millimeters plus letters.
+medical	The reported value is 90 mg/dL.	The reported value is ninety milligrams per deciliter.	Preserve concentration denominator and do not read a slash as a separate unit.
+medical	The example blood pressure is 120/80 mmHg.	The example blood pressure is one hundred twenty over eighty millimeters of mercury.	Clinical context determines a pressure pair, not a fraction.
+medical	The synthetic route field lists p.o., i.v., and s.c.	The synthetic route field lists by mouth, intravenously, and subcutaneously.	Expand only the documented route tokens, not arbitrary dotted initials.
+medical	The form has a blank route and an entry of 2.	The form has a blank route and an entry of two.	The numeral is audible but no route, dosage unit or frequency is inferred.
+medical	The report lists CRP and A1C.	The report lists C R P and A one C.	Do not drop the internal digit in the lab label or turn it into a suffix ordinal.

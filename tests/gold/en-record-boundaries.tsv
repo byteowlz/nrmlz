@@ -1,0 +1,25 @@
+# class	input	expected	justification
+record	MRN 0001/002.	M R N zero zero zero one slash zero zero two.	The explicit medical field retains both padded components and the slash.
+record	Patient ID AB_0007.	Patient I D A B underscore zero zero zero seven.	Keep a labeled identifier distinct from an arithmetic or quantity expression.
+record	Member ID 0001:002.	Member I D zero zero zero one colon zero zero two.	The colon is an identifier separator, not a time or ratio.
+record	The claim number was 001/02.	The claim number was zero zero one slash zero two.	The linked field remains an identity rather than a fraction.
+record	Passport number AB/0007.	Passport number AB/0007.	Keep unfamiliar passport punctuation literal rather than guessing a new document format.
+record	The internal ID is 0001/002.	The internal I D is zero zero zero one slash zero zero two.	The explicit generic ID does not hand its suffix back to quantities.
+record	ZIP code 00001/002.	ZIP code 00001/002.	Unknown postal-code punctuation cannot be partially rendered.
+record	MRN 0001//002.	MRN 0001//002.	Do not select a prefix of a malformed identifier or silently delete a separator.
+record	The card number is 0000 0001 0002 0003.	The card number is zero zero zero zero zero zero zero one zero zero zero two zero zero zero three.	The copula does not prevent recognition of all four groups.
+record	The card number was 0000 0001 0002 0003.	The card number was zero zero zero zero zero zero zero one zero zero zero two zero zero zero three.	The past tense preserves the same complete grouped field.
+record	Card number 0000-0000-0000-0001/02.	Card number 0000-0000-0000-0001/02.	The slash extension is unsupported, so the valid-looking card prefix must not be consumed.
+record	Card number 0000 0001 0002 0003 0042.	Card number 0000 0001 0002 0003 0042.	An extra digit group does not collapse into an unrelated number.
+record	SSN 000 00 0001 11.	SSN 000 00 0001 11.	A fourth group is outside the written format; keep it all literal.
+record	SSN 001-00-0001/02.	SSN 001-00-0001/02.	A slash extension is not a valid SSN field to be partly verbalized.
+record	IBAN DE00 0000 0000 0000 0000 01 0077.	IBAN DE00 0000 0000 0000 0000 01 0077.	A canonical-looking grouped prefix does not validate the extra group.
+record	IBAN DE00 0000 0000 0000 0000 01 is printed.	I B A N D E zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero one is printed.	Do not consume the next prose word while checking a known written group shape.
+record	SWIFT BIC EXAMDE00XXX/008.	SWIFT BIC EXAMDE00XXX/008.	Guard the whole technical code including an unsupported slash extension.
+record	The SWIFT firmware is ready.	The SWIFT firmware is ready.	A lookalike lower-case word after a non-bank use stays ordinary.
+postal	Apartment 004B/02.	Apartment zero zero four B slash zero two.	Read the compound postal field and keep the digits of its second component.
+postal	Apt. #004-B/02.	Apartment zero zero four B slash zero two.	Preserve the slash while keeping the existing hyphen-group and label conventions.
+postal	PO Box 0047.	P O Box zero zero four seven.	An explicitly labeled box number is a postal identity, not a count.
+postal	P.O. Box 0047.	P O Box zero zero four seven.	The written abbreviation dots are not sentence boundaries.
+postal	There are 4 boxes and room for 8 books.	There are four boxes and room for eight books.	Ordinary quantities are not postal or room identifiers.
+record	The routing number is 000012340 and 42 payments follow.	The routing number is zero zero zero zero one two three four zero and forty-two payments follow.	A following prose number is not part of this compact financial record.

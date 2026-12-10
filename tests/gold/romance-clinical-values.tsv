@@ -1,0 +1,16 @@
+# locale	written	spoken	gate	rationale
+es-ES	El informe anota presión arterial 120/80 mmHg.	El informe anota presión arterial ciento veinte sobre ochenta milímetros de mercurio.	phony	Explicitly cued pair, not a division.
+es-ES	La ficha registra 0,025 µg/kg.	La ficha registra cero coma cero dos cinco microgramos por kilogramo.	phony	Keep the decimal precision and the weight denominator.
+es-MX	La ficha registra 0.125 mg/kg.	La ficha registra cero punto uno dos cinco miligramos por kilogramo.	phony	The Mexican input uses decimal point; the unit is not reduced to mg.
+es-MX	La ficha registra 100 UI/kg.	La ficha registra cien unidades internacionales por kilogramo.	phony	International units are not converted to mass.
+es-MX	Presión arterial 120/080/070 mmHg.	Presión arterial 120/080/070 mmHg.	text	An unsupported pressure tuple stays literal.
+es-MX	La ficha registra 0.5 mg/dl.	La ficha registra cero punto cinco miligramos por decilitro.	phony	Accepted lowercase-l variant of the complete denominator.
+es-AR	El registro dice tensión arterial 120/80.	El registro dice tensión arterial ciento veinte sobre ochenta.	phony	No pressure unit is inferred if missing.
+es-AR	La ficha registra 0,125 mg/kg.	La ficha registra cero coma uno dos cinco miligramos por kilogramo.	phony	Retain the Argentine comma convention before an explicit rate.
+it-IT	La pressione arteriosa è 120/80 mmHg.	La pressione arteriosa è centoventi su ottanta millimetri di mercurio.	phony	Scope the Italian pair to explicit pressure context.
+it-IT	La scheda indica 0,025 µg/kg.	La scheda indica zero virgola zero due cinque microgrammi per chilogrammo.	phony	Retain precision and read the complete unit.
+pt-PT	A pressão arterial foi 120/080 mmHg.	A pressão arterial foi cento e vinte por zero oito zero milímetros de mercúrio.	phony	The pressure separator and every written leading zero are audible.
+pt-PT	A ficha indica 0,025 µg/kg.	A ficha indica zero vírgula zero dois cinco microgramas por quilograma.	phony	Read the complete compound unit.
+pt-BR	A pressão arterial ficou em 120/80 mmHg.	A pressão arterial ficou em cento e vinte por oitenta milímetros de mercúrio.	phony	Brazilian example with a different linking phrase.
+pt-BR	A ficha indica 100 UI/kg.	A ficha indica cem unidades internacionais por quilograma.	phony	Read the same written semantic unit without country or concentration inference.
+*	120/80/70 mmHg; 0,25 mg/kg/dia.	120/80/70 mmHg; 0,25 mg/kg/dia.	text	An uncued tuple and unsupported chained dose unit must not be partially changed.

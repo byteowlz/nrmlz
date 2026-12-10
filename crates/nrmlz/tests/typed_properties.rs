@@ -59,8 +59,53 @@ proptest! {
     }
 
     #[test]
+    fn record_separators_and_extension_boundaries(a in "0[0-9]{2,6}", b in "0[0-9]{1,6}", sep in prop_oneof![Just('/'), Just(':'), Just('_')]) {
+        let marker = match sep { '/' => "slash", ':' => "colon", _ => "underscore" };
+        let (left, right) = (nrmlz::num::en::digits(&a), nrmlz::num::en::digits(&b));
+        prop_assert_eq!(
+            normalize(Lang::En, &format!("Patient ID {a}{sep}{b}.")),
+            format!("Patient I D {left} {marker} {right}.")
+        );
+        let malformed = format!("Patient ID {a}{sep}{sep}{b}.");
+        prop_assert_eq!(normalize(Lang::En, &malformed), malformed);
+    }
+
+    #[test]
     fn blood_pressure_keeps_two_values(a in 0u64..1000, b in 0u64..1000) {
         prop_assert_eq!(normalize(Lang::En, &format!("BP {a}/{b}.")), format!("B P {} over {}.", nrmlz::num::en::cardinal(a), nrmlz::num::en::cardinal(b)));
+    }
+
+    #[test]
+    fn hourly_fields_keep_both_endpoints(start in 1u64..99, width in 1u64..99) {
+        let end = (start + width).min(99);
+        let written = format!("Frequency: q{start}–{end}h PRN.");
+        let (a, b) = (nrmlz::num::en::cardinal(start), nrmlz::num::en::cardinal(end));
+        prop_assert_eq!(normalize(Lang::En, &written), format!("Frequency: every {a} to {b} hours as needed."));
+        for unsupported in [format!("Frequency: q0{start}–{end}h."), format!("Frequency: q{end}–{start}h.")] {
+            // The English default profile folds en dashes before all typed recognizers.
+            prop_assert_eq!(nrmlz::en::normalize(&unsupported), unsupported.as_str());
+            prop_assert_eq!(normalize(Lang::En, &unsupported), nrmlz::tts_safe(&unsupported));
+        }
+    }
+
+    #[test]
+    fn measured_concentration_keeps_both_amounts(mass in 1u32..1000, volume in 1u32..1000) {
+        let written = format!("{mass} mg/{volume} mL");
+        let numerator = normalize(Lang::En, &format!("{mass} mg"));
+        let denominator = normalize(Lang::En, &format!("{volume} mL"));
+        prop_assert_eq!(normalize(Lang::En, &written), format!("{numerator} per {denominator}"));
+        let padded = format!("{mass} mg/0{volume} mL");
+        prop_assert_eq!(normalize(Lang::En, &padded), padded);
+    }
+
+    #[test]
+    fn rejects_complete_out_of_range_endpoints(port in 65_536u32..1_000_000, width in 129u16..1000) {
+        let endpoint = format!("Connect [2001:db8::42]:{port}.");
+        prop_assert_eq!(normalize(Lang::En, &endpoint), endpoint);
+        prop_assert_eq!(
+            normalize(Lang::En, &format!("IPv6 2001:db8::100/{width}.")),
+            format!("I P version six 2001:db8::100/{width}.")
+        );
     }
 
     #[test]

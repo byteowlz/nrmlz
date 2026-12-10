@@ -255,7 +255,10 @@ fn date_ending(before: &str, p: Profile) -> R<&'static str> {
     if let Some(e) = ORDINAL_WORDS.get(w) {
         return Ok(e);
     }
-    if ORDINAL_TEN.contains(&w) || DATE_PREPOSITIONS.contains(&w) {
+    if ORDINAL_TEN.contains(&w)
+        || DATE_PREPOSITIONS.contains(&w)
+        || (p.has(Fix::DomainReadings) && w == "vom")
+    {
         return Ok("n");
     }
     if ORDINAL_TE.contains(&w) {

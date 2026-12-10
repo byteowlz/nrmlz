@@ -19,6 +19,7 @@ coverage = []
 verify-native = []
 
 [dependencies]
+nrmlz-prosody = { path = "../nrmlz-prosody" }
 fancy-regex.workspace = true
 regex-syntax.workspace = true
 regex-automata.workspace = true

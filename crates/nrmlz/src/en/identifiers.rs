@@ -1,15 +1,21 @@
 //! Structured identities before generic quantities: never drop a zero or read a serial as a range.
 use super::{integer, sequence_component, tables, words, Text};
-use crate::pyre::{re, LazyRe, R};
+use crate::id_tokens::{COMPACT, END};
+use crate::pyre::{re, LazyRe, Re, R};
 
 static ISBN: LazyRe = re!(
     r"\bISBN(?:-(10|13))?([ \t]*:?[ \t]*)((?:[0-9][ -]?){12}[0-9]|(?:[0-9][ -]?){9}[0-9Xx])(?![\w-]|[ \t]+[0-9])",
     "i"
 );
-static CODE: LazyRe = re!(
-    r"\b(PIN|ZIP(?:[ \t]+code)?|postal[ \t]+code|serial(?:[ \t]+(?:number|no\.?))?|license[ \t]+plate|VIN|part[ \t]+(?:number|code)|product[ \t]+code|ID|identifier|SKU)(?=[ \t:#0-9])([ \t]*(?::|#)?[ \t]*(?:(?:is|was)[ \t]+)?)(?=[A-Z0-9-]*[0-9])([A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\w-])",
-    "i"
-);
+static CODE: LazyRe = std::sync::LazyLock::new(|| {
+    let labels = r"PIN|ZIP(?:[ \t]+code)?|postal[ \t]+code|serial(?:[ \t]+(?:number|no\.?))?|license[ \t]+plate|VIN|part[ \t]+(?:number|code)|product[ \t]+code|ID|identifier|SKU";
+    Re::with_flags(
+        &format!(
+            r"\b({labels})(?=[ \t:#0-9])([ \t]*(?::|#)?[ \t]*(?:(?:is|was)[ \t]+)?)(?=[\w./:_-]*[0-9])({COMPACT}){END}"
+        ),
+        "i",
+    )
+});
 static VERSION: LazyRe = re!(
     r"\b(v|version)\.?[ \t]*([0-9]+(?:\.[0-9]+)+)(?:[+-]([A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*))?(?!\w|\.[0-9])",
     "i"
@@ -67,6 +73,19 @@ pub(super) fn code_words(s: &str, digitwise: bool) -> String {
     out.join(" ")
 }
 
+pub(super) fn separated_code(value: &str, digitwise: bool) -> Option<String> {
+    crate::id_tokens::separated_words(
+        value,
+        |part| code_words(part, digitwise),
+        |delimiter| match delimiter {
+            '/' => "slash",
+            ':' => "colon",
+            '_' => "underscore",
+            _ => "", // legacy hyphens and dots group the spelled digits
+        },
+    )
+}
+
 pub(super) fn explicit(t: &mut Text) -> R<()> {
     t.apply(&ISBN, |m| {
         let kind = m
@@ -77,13 +96,25 @@ pub(super) fn explicit(t: &mut Text) -> R<()> {
         format!("I S B N{kind}{colon} {}", code_words(m.g(3), true))
     })?;
     t.apply(&CODE, |m| {
-        let label = match m.g(1).to_ascii_uppercase().as_str() {
+        let key = m.g(1).to_ascii_uppercase();
+        let value = m.g(3);
+        if (matches!(key.as_str(), "PIN" | "ZIP" | "VIN")
+            || key.starts_with("ZIP ")
+            || key.starts_with("POSTAL "))
+            && value.contains(['/', ':', '_', '.'])
+        {
+            return m.all().into();
+        }
+        let label = match key.as_str() {
             "ID" => "I D",
             "VIN" => "V I N",
             "SKU" => "S K U",
             _ => m.g(1),
         };
-        format!("{label}{} {}", m.g(2).trim_end(), code_words(m.g(3), true))
+        separated_code(value, true).map_or_else(
+            || m.all().into(),
+            |words| format!("{label}{} {words}", m.g(2).trim_end()),
+        )
     })
 }
 

@@ -90,6 +90,37 @@ fn written_a_codes_and_grades_spell_the_letter() {
 }
 
 #[test]
+fn prepare_keeps_opaque_slashes_in_tokens_but_not_in_joined_word_rewrite() {
+    let rules = compatibility();
+    let read = |text| rules.prepare(text, |_| true, |_| None).unwrap();
+    let literal = read("per os");
+    for (input, rewritten) in [("per/os", "per os"), ("per / os", "per / os")] {
+        let prepared = read(input);
+        assert_eq!(prepared.normalized, input);
+        assert_eq!(prepared.rewritten, rewritten);
+        assert_eq!(
+            prepared.tokens,
+            [
+                literal.tokens[0].clone(),
+                Token::Mark { mark: "/".into() },
+                literal.tokens[1].clone()
+            ]
+        );
+    }
+    let hyphenated = read("one/-two");
+    assert!(
+        matches!(&hyphenated.tokens[..], [Token::Word(_), Token::Mark { mark }, Token::Word(w)]
+        if mark == "/" && w.attach && w.hyphen)
+    );
+    let expanded = read("A ticket w/o a date.");
+    assert!(expanded.rewritten.contains("without"));
+    assert!(expanded
+        .tokens
+        .into_iter()
+        .all(|token| !matches!(token, Token::Mark { mark } if mark == "/")));
+}
+
+#[test]
 fn can_prepare_from_the_default_nrmlz_stage_without_a_model() {
     let rules = compatibility();
     let actual = rules

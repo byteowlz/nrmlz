@@ -64,7 +64,7 @@ pub enum Fix {
     NoLeftovers = 18,
     /// More abbreviations (Abs., Art., St., Fr. before a name, Hbf., S. 12, ...), in data/de/abbreviations-nrmlz.json.
     MoreAbbreviations = 19,
-    /// Mixed-case initialisms spelled like upper-case ones: "pH" -> "peh hah", "mRNA" -> "emm err enn ah".
+    /// Mixed-case initialisms (pH, mRNA, AwSV) and caps codes with non-word edges are spelled.
     Initialisms = 20,
     /// No space at the start or end of the output (reference: " Pi ist ..." for "π ist ...").
     TidySpaces = 21,
@@ -88,6 +88,12 @@ pub enum Fix {
     NumberContext = 27,
     /// Compose canonically equivalent German input before lexicon and rule processing (NFC, not NFKC).
     CanonicalUnicode = 28,
+    /// Typed legal citations and clinical shorthand before generic number rules.
+    DomainReadings = 29,
+    /// Explicit, complete bank and application record identities.
+    StructuredRecords = 30,
+    /// A typographic dash between prose clauses is a pause, not a lexical hyphen.
+    ProseDashes = 31,
 }
 
 impl Fix {
@@ -121,6 +127,9 @@ impl Fix {
         Fix::BareOneArticle,
         Fix::NumberContext,
         Fix::CanonicalUnicode,
+        Fix::DomainReadings,
+        Fix::StructuredRecords,
+        Fix::ProseDashes,
     ];
 
     pub fn name(self) -> &'static str {
@@ -154,6 +163,9 @@ impl Fix {
             Fix::BareOneArticle => "bare-one-article",
             Fix::NumberContext => "number-context",
             Fix::CanonicalUnicode => "canonical-unicode",
+            Fix::DomainReadings => "domain-readings",
+            Fix::StructuredRecords => "structured-records",
+            Fix::ProseDashes => "prose-dashes",
         }
     }
 
@@ -187,11 +199,13 @@ impl Fix {
             }
             Fix::NoLeftovers => "no digits or unreadable symbols left",
             Fix::MoreAbbreviations => "abbreviations missing from the reference table",
-            Fix::Initialisms => "mixed-case initialisms (pH, mRNA) spelled",
+            Fix::Initialisms => "mixed-case initials and caps codes with non-word edges spelled",
             Fix::TidySpaces => "no space at the start or end of the output",
             Fix::CodeSwitching => "explicit English spans normalised in English, tags retained",
             Fix::DottedClocks => "13.15 Uhr as a clock time, not a decimal before Uhr",
-            Fix::LetterCodes => "flight/record letter codes spelled, digits read one by one",
+            Fix::LetterCodes => {
+                "flight and dotted letter codes; numeric reading follows the written shape"
+            }
             Fix::KitchenUnits => "kitchen units (EL, TL, Prise) with the article of a bare 1",
             Fix::BareOneArticle => {
                 "bare 1 before a known common noun takes ein/eine/einen/einem/einer"
@@ -200,6 +214,9 @@ impl Fix {
                 "phone/identifier cues read long integers digit by digit, amount cues as amounts"
             }
             Fix::CanonicalUnicode => "German input composed to NFC before lexicon and rules",
+            Fix::DomainReadings => "typed legal citations and clinical shorthand",
+            Fix::StructuredRecords => "complete explicit bank and application record identifiers",
+            Fix::ProseDashes => "comma prosody for prose en/em dashes",
         }
     }
 

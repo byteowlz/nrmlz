@@ -1,0 +1,32 @@
+# locale	written	spoken	gate	rationale
+es-ES	Véase la Ley 39/2015.	Véase la Ley treinta y nueve barra dos mil quince.	phony	Read the explicit numbered law and four-digit year, not a calendar date.
+es-ES	Se cita el Real Decreto 007/2024.	Se cita el Real Decreto cero cero siete barra dos mil veinticuatro.	phony	Keep all three written digits in the instrument number.
+es-ES	El campo dice Ley 004/24 y Ley 7/2024-A.	El campo dice Ley 004/24 y Ley 7/2024-A.	text	Do not infer a century or detach a lettered extension.
+es-AR	Véase el Decreto 70/2023 y la Ley 27.123.	Véase el Decreto setenta barra dos mil veintitrés y la Ley veintisiete mil ciento veintitrés.	phony	A numbered decree with a year is distinct from an unmodified grouped law number.
+es-AR	El registro dice Decreto 007/2024/03.	El registro dice Decreto 007/2024/03.	text	An extra slash component makes the complete candidate unsupported.
+es-MX	Se cita la NOM-035-STPS-2018.	Se cita la norma oficial mexicana cero tres cinco ese te pe ese dos mil dieciocho.	phony	Read the complete explicit NOM key, including its padded three-digit sequence and agency letters.
+es-MX	El campo dice NOM-035-STPS-18 y NOM-035-STPS-2018/02.	El campo dice NOM-035-STPS-18 y NOM-035-STPS-2018/02.	text	Do not guess a short year or normalize only the supported prefix.
+es-ES	El campo dice NOM-035-STPS-2018.	El campo dice NOM-035-STPS-2018.	text	Do not apply the Mexican key reader in another jurisdiction.
+it-IT	Si cita la legge n. 241/1990.	Si cita la legge numero duecentoquarantuno del millenovecentonovanta.	phony	A legislative number and year, not a fraction or subdivision.
+it-IT	Il decreto legislativo n. 007/2024 è citato.	Il decreto legislativo numero zero zero sette del duemilaventiquattro è citato.	phony	Preserve padding and surrounding accented words.
+it-IT	Il campo riporta legge n. 4/24 e legge n. 2/2024/1.	Il campo riporta legge n. 4/24 e legge n. 2/2024/1.	text	No rewriting of short years or a partial date-like instrument.
+pt-PT	Cita-se a Lei n.º 7/2009.	Cita-se a Lei número sete barra dois mil e nove.	phony	Preserve the labelled number and year and remove the abbreviation dot.
+pt-PT	O Decreto-Lei n.º 007/2024 é citado.	O Decreto-Lei número zero zero sete barra dois mil e vinte e quatro é citado.	phony	Do not truncate the number of the decree-law.
+pt-BR	Cita a Lei nº 8.080/1990.	Cita a Lei número oito mil e oitenta barra mil novecentos e noventa.	phony	Brazilian grouping is part of the law number, not a decimal point.
+pt-BR	O Decreto nº 007/2024 é citado.	O Decreto número zero zero sete barra dois mil e vinte e quatro é citado.	phony	Keep the written three-digit identity.
+pt	O campo diz Lei n.º 007/24 e Lei n.º 5/2024/02.	O campo diz Lei n.º 007/24 e Lei n.º 5/2024/02.	text	Do not assign a century or speak a prefix from a longer identifier.
+es-ES	Véase Ley 007/2024(3) y Ley 007/2024#05.	Véase Ley 007/2024(3) y Ley 007/2024#05.	text	Do not select a valid law prefix from an attached record locator.
+es-MX	Lea NOM-035-STPS-2018#05.	Lea NOM-035-STPS-2018#05.	text	The fragment is not a second unrelated quantity.
+es-ES	Consulte https://example.test/Ley/39/2015 y la Ley 39/2015.	Consulte https://example.test/Ley/39/2015 y la Ley treinta y nueve barra dos mil quince.	text	Keep the URL opaque while reading the separate explicit law.
+es-ES	Véase Ley 39/2024+02 y Ley 7/2024 / 003.	Véase Ley 39/2024+02 y Ley 7/2024 / 003.	text	An appended plus locator or spaced extra slash component invalidates the complete field.
+es-MX	Lea NOM-035-STPS-2018?rev=02 y NOM-035-STPS-2018 / 03.	Lea NOM-035-STPS-2018?rev=02 y NOM-035-STPS-2018 / 03.	text	Never read a NOM prefix of an extended reference.
+es-AR	Véase Decreto 70/2023@v02; Decreto 70/2023.	Véase Decreto 70/2023@v02; Decreto setenta barra dos mil veintitrés.	text	A malformed reference does not disable a subsequent independent one.
+it-IT	Si cita la legge n. 241/1990+02.	Si cita la legge n. 241/1990+02.	text	The whole Italian identifier including the extension remains literal.
+pt-PT	Cita-se a Lei n.º 7/2009 / 002.	Cita-se a Lei n.º 7/2009 / 002.	text	The padded trailing locator is not a standalone quantity.
+pt-BR	Cita a Lei nº 8.080/1990#v2+01.	Cita a Lei nº 8.080/1990#v2+01.	text	Preserve the complete extended Brazilian number, grouping and version.
+es-ES	¿Ley 39/2015? Se citan 2 normas.	¿Ley treinta y nueve barra dos mil quince? Se citan dos normas.	phony	Real terminal question punctuation is not a query extension.
+es-MX	¿NOM-035-STPS-2018? Hay 2 citas.	¿norma oficial mexicana cero tres cinco ese te pe ese dos mil dieciocho? Hay dos citas.	phony	A question mark before a sentence break still ends the instrument.
+es-ES	Lea la Ley 39/2015 / Ley 7/2009.	Lea la Ley treinta y nueve barra dos mil quince / Ley siete barra dos mil nueve.	text	A spaced slash separates independently labelled instruments. It has no reviewed spoken connective; the pinned Spanish reader rejects the remaining slash.
+es-ES	Lea la Ley 39/2015: hay 2 citas.	Lea la Ley treinta y nueve barra dos mil quince: hay dos citas.	phony	A colon followed by prose punctuation space ends the citation.
+es-ES	Lea la Ley 39/2015:02.	Lea la Ley 39/2015:02.	text	An attached colon locator remains part of the unrecognized identifier.
+*	ID: REF-007/2024.	ID: REF-007/2024.	text	An untyped opaque identifier is not a law or decree.

@@ -1,0 +1,8 @@
+# class	written	spoken	rationale
+legal	Siehe BGBl. 2024 I Nr. 007.	Siehe Bundesgesetzblatt zweitausendvierundzwanzig Teil eins Nummer null null sieben.	An issue number is not a page or a date; keep its padding.
+legal	Die Fundstelle lautet BGBl. II S. 012.	Die Fundstelle lautet Bundesgesetzblatt Teil zwei Seite null eins zwei.	Read the supplied part and printed page; do not invent the year.
+legal	Siehe BGBl. 1998 I S. 123.	Siehe Bundesgesetzblatt neunzehnhundertachtundneunzig Teil eins Seite einhundertdreiundzwanzig.	An explicitly written older year has its German year reading.
+legal	Vgl. BGBl. 2023 II Nr. 8 und BGBl. I S. 10.	Vergleiche Bundesgesetzblatt zweitausenddreiundzwanzig Teil zwei Nummer acht und Bundesgesetzblatt Teil eins Seite zehn.	Distinct references keep their own part and number labels.
+legal	Das Feld lautet BGBl. 2024 III Nr. 007.	Das Feld lautet BGBl. 2024 III Nr. 007.	Unimplemented part shape stays literal; this is not a claim that the publication does not exist.
+legal	Das Feld lautet BGBl. 0204 II Nr. 007/03.	Das Feld lautet BGBl. 0204 II Nr. 007/03.	No partial interpretation of malformed year and extended number.
+legal	Im Feld steht BGBl. II S. 007-A.	Im Feld steht BGBl. II S. 007-A.	Do not select a valid page prefix from an unsupported lettered identifier.

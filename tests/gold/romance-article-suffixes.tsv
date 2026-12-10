@@ -1,0 +1,15 @@
+# locale	written	spoken	gate	rationale
+it-IT	Si cita l’art. 2043-bis, comma 2-ter.	Si cita l’articolo duemilaquarantatré bis, comma due ter.	phony	Read the entire suffixed article and subdivision without changing their order.
+it-IT	Vedi l'art. 007-ter e l’art. 9-quater.	Vedi l'articolo zero zero sette ter e l’articolo nove quater.	phony	Padded components remain digits and both apostrophe styles survive.
+it-IT	Si cita l'art. 12-quinquies.	Si cita l'articolo dodici quinquies.	phony	The single attested Latin suffix is lexical, not a subtraction operator.
+it-IT	Si cita l’art. 12-bis/02 e l’art. 9-bis-X.	Si cita l’art. 12-bis/02 e l’art. 9-bis-X.	text	Do not verbalize a supported prefix of a longer record.
+it-IT	Il campo riporta 12-bis e comma 2-ter.	Il campo riporta 12-bis e comma 2-ter.	text	Isolated codes and a comma outside legal context do not select a citation.
+it-IT	Si cita l'art. 12-B e l'art. 3-bis2.	Si cita l'art. 12-B e l'art. 3-bis2.	text	A foreign letter convention and an extended suffix stay literal.
+es-MX	Se cita el art. 4-B y el art. 7-A.	Se cita el artículo cuatro be y el artículo siete a.	phony	Read uppercase letter identifiers using Spanish letter names; no section is inferred.
+es-MX	Véase el art. 007-C, inc. 2.	Véase el artículo cero cero siete ce, inciso dos.	phony	Retain padding in the article number, then read the separate subdivision.
+es-MX	El art. 12-Ñ figura en el texto.	El artículo doce eñe figura en el texto.	phony	The Spanish letter ñ is a distinct identifier, not n.
+es-MX	Compare art. 4-B/02, art. 4-B:02, art. 4-BB y art. 8-b.	Compare art. 4-B/02, art. 4-B:02, art. 4-BB y art. 8-b.	text	Unknown shapes remain literal rather than reading a valid prefix.
+es-MX	El campo indica 7-A; inc. 4-B no es un artículo.	El campo indica 7-A; inc. 4-B no es un artículo.	text	Only an article label supplies this interpretation.
+es-ES	El campo dice art. 4-B.	El campo dice art. 4-B.	text	Do not extend the Mexican lettered-article policy to Spain.
+es-AR	El campo dice art. 4-B.	El campo dice art. 4-B.	text	Do not extend the Mexican lettered-article policy to Argentina.
+pt	O campo diz art. 2-bis.	O campo diz art. 2-bis.	text	Do not apply the Italian Latin suffix grammar to Portuguese.

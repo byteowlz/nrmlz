@@ -1,0 +1,11 @@
+# locale	written	spoken	gate	rationale
+es-ES	Vía: IV.	Vía: intravenosa.	phony	Do not add a second vía to the explicit field.
+es-MX	Vía: VO; Vía: IM.	Vía: oral; Vía: intramuscular.	phony	Read two separate values, not a combination.
+es-AR	Vía: S. C.	Vía: subcutánea.	phony	Preserve lexical stress and sentence punctuation.
+it-IT	Via: EV; Via: VO.	Via: endovenosa; Via: orale.	phony	Use the local EV notation; do not infer another route.
+pt-PT	Via: IV; Via: VO.	Via: intravenosa; Via: oral.	phony	The supplied field label is not repeated.
+pt-BR	Via: S. C.	Via: subcutânea.	phony	Retain the circumflex in the Portuguese reading.
+es-ES	Vía: IV / IM.	Vía: IV / IM.	text	Do not interpret the slash as or.
+it-IT	Via: EV/IM.	Via: EV/IM.	text	Remain opaque when two route codes occupy one field.
+pt	Via: IV / IM.	Via: IV / IM.	text	No route is selected from a compound.
+*	Modelo IV.	Modelo IV.	text	Bare IV does not stand for a route.

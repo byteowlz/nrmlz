@@ -24,6 +24,20 @@ difftest *args:
 deviations *args:
     cargo run --release -p difftest -- --deviations {{args}}
 
+# local-only legal/medical handoffs on explicit pinned nrmlz/Phony builds; --help for required paths
+[positional-arguments]
+domain-handoff *args:
+    @bun tools/domain-handoff/verify.mjs "$@"
+
+# negative controls for fixture selection and reader output; no models required
+domain-handoff-test:
+    bun test tools/domain-handoff/verify.test.mjs
+
+# real Chrome/Phony/Kale punctuation-plan audit on local files
+[positional-arguments]
+pause-audit *args:
+    @bun tools/domain-handoff/pause-audit.mjs "$@"
+
 # independent hand-written quality gold, scoped properties, and CLI tests
 quality:
     cargo test --release -p nrmlz --test gold --test improvements

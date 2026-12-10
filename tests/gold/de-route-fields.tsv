@@ -1,0 +1,6 @@
+# class	written	spoken	rationale
+medical	Applikationsweg: IV.	Applikationsweg: intravenös.	An explicit labelled field supplies the route class.
+medical	Applikationsweg: P. O.	Applikationsweg: per os.	Letter case and horizontal space after the internal dot do not alter the value.
+medical	Applikationsweg: SC; Applikationsweg: IM.	Applikationsweg: subkutan; Applikationsweg: intramuskulär.	The semicolon starts a distinct typed field.
+medical	Applikationsweg: IV/IM.	Applikationsweg: IV/IM.	Do not choose or synthesize a route from a compound.
+medical	Kapitel IV ist unverändert.	Kapitel vier ist unverändert.	The existing German Roman numeral rule remains independent.

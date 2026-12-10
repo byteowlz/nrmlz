@@ -293,6 +293,13 @@ static UPPERCASE_ABBR: LazyRe = re!(r"(?<![\wÀ-ɏ])([A-ZÄÖÜ]{2,6})(s?)(?![\w
 static ROMAN: LazyRe = re!(r"\A[IVX]+\Z");
 // Fix::Initialisms: a lower-case letter, then upper-case ones (pH, mRNA, eID)
 static MIXED_INITIALISM: LazyRe = re!(r"(?<![\wÀ-ɏ'’-])[a-z][A-ZÄÖÜ]{1,4}(?![\wÀ-ɏ'’-])");
+// New code readings run while address and numeric boundaries are still visible. Do not select a
+// suffix of a host, path, mail address or hyphenated identity, or a supported numeric prefix.
+static CODE_SHAPE: LazyRe = re!(
+    r"(?<![\w'’./:@#%=&+?-])([A-ZÄÖÜ]{4,10})(s?)(?![\w'’/:@#%=&+-]|\.[\w])|(?<![\w'’./:@#%=&+?-])([A-ZÄÖÜ][a-z][A-ZÄÖÜ]{1,4})(?![\w'’/:@#%=&+-]|\.[\w])"
+);
+static DOTTED_CODE: LazyRe = re!(r"(?<![\w'’./:@#%=&+?-])([A-ZÄÖÜ](?:\.[A-ZÄÖÜ]){1,3})([0-9]{1,6})(?![\w'’/:@#+-]|[.,][\w])"; needs &["."]);
+static CALENDAR_WEEK: LazyRe = re!(r"(?<![\w'’./:@#%=&+?-])KW[ \t]*(5[0-3]|[1-4][0-9]|[1-9])(?![\w'’/:@#+–—-]|[.,][\w]|[ \t]*[/–—-])"; needs &["KW"]);
 static WORD_BEFORE: LazyRe = re!(r"([A-Za-zÄÖÜäöüß]+)[ \t]+$");
 static WORD_AFTER: LazyRe = re!(r"[ \t]+([A-Za-zÄÖÜäöüß]+)");
 
@@ -303,6 +310,70 @@ fn has_vowel(w: &str) -> bool {
 fn spelled(word: &str, plural: &str) -> String {
     let names: Vec<&str> = word.chars().filter_map(letter_of_upper).collect();
     names.join(" ") + plural
+}
+
+// Negative evidence only: two initial stops or a terminal stop + M are high-confidence
+// non-word edges for these short codes, apart from known word-like forms. Do not try to
+// pronounce arbitrary clusters or classify ordinary foreign names as German syllables.
+fn nonword_edge(w: &str) -> bool {
+    let stop = |b| matches!(b, b'B' | b'D' | b'G' | b'K' | b'P' | b'T');
+    let bytes = w.as_bytes();
+    (stop(bytes[0]) && stop(bytes[1])) || (bytes.ends_with(b"M") && stop(bytes[bytes.len() - 2]))
+}
+
+fn spell_code_shape(m: &Match<'_>) -> R<String> {
+    if let Some(mixed) = m.get(3) {
+        // The case in GeV, MiB, etc. is part of the unit symbol, not code evidence.
+        return Ok(if super::units::TABLE.contains_key(mixed) {
+            mixed.to_owned()
+        } else {
+            spelled(mixed, "")
+        });
+    }
+    let word = m.g(1);
+    Ok(
+        if has_vowel(word)
+            && nonword_edge(word)
+            && !ACRONYM_WORDS.contains_key(word)
+            && !RESPELLINGS.contains(&word)
+            && !super::units::TABLE.contains_key(word)
+        {
+            spelled(word, m.g(2))
+        } else {
+            m.all().to_owned()
+        },
+    )
+}
+
+pub(crate) fn read_code_shapes(text: &str, profile: Profile) -> R<String> {
+    let mut out = if profile.has(Fix::Initialisms) {
+        CODE_SHAPE.sub_fn(text, spell_code_shape)?
+    } else {
+        text.to_owned()
+    };
+    if profile.has(Fix::LetterCodes) {
+        out = DOTTED_CODE.sub_fn(&out, |m| {
+            let letters = m
+                .g(1)
+                .split('.')
+                .map(|c| spelled(c, ""))
+                .collect::<Vec<_>>();
+            Ok(format!(
+                "{} {}",
+                letters.join(" Punkt "),
+                super::domain::docket_number(m.g(2))?
+            ))
+        })?;
+    }
+    if profile.has(Fix::MoreAbbreviations) {
+        out = CALENDAR_WEEK.sub_fn(&out, |m| {
+            Ok(format!(
+                "Kalenderwoche {}",
+                super::numbers::cardinal_str(m.g(1))?
+            ))
+        })?;
+    }
+    Ok(out)
 }
 
 /// A neighbour word also in capitals ("BITTE SOFORT MELDEN") means these are words - but only if one of them

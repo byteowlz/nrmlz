@@ -1,0 +1,5 @@
+# class	written	spoken	rationale
+medical	Lab threshold: <0.50 mg/dL.	Lab threshold: is less than zero point five zero milligrams per deciliter.	Retain the existing strict reading and precision.
+medical	Lab threshold: ≥1 IU/ml.	Lab threshold: is greater than or equal to one international unit per milliliter.	Inclusive comparison is not rounded or inverted.
+medical	Threshold: <=2 mcg/mL; >3 mg/dL.	Threshold: is less than or equal to two micrograms per milliliter; is greater than three milligrams per deciliter.	ASCII inclusive notation and two independent values.
+medical	Field: <<0.50 mg/mL; >=0,50 mg/mL.	Field: <<0.50 mg/mL; >=0,50 mg/mL.	Keep invalid comparison/value intact.

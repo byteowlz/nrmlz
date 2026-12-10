@@ -1,0 +1,8 @@
+# class	input	expected	justification
+medical	Dose: 0.05 mg/kg/h.	Dose: zero point zero five milligrams per kilogram per hour.	Read the two denominators without changing the dose.
+medical	Dose: 1.05 µg/kg/min.	Dose: one point zero five micrograms per kilogram per minute.	Preserve written decimal zero and the microgram prefix.
+medical	Entry: 1 IU/kg/min.	Entry: one international unit per kilogram per minute.	Singular international unit, not a mass or a generic count.
+medical	The note lists .005 mg/kg/min.	The note lists zero point zero zero five milligrams per kilogram per minute.	Preserve a leading-decimal value exactly.
+medical	The note lists 0.05 mg/kg/h/day.	The note lists 0.05 mg/kg/h/day.	An unsupported chain stays literal in full.
+medical	The note lists 0,05 mg/kg/min.	The note lists 0,05 mg/kg/min.	Do not choose a value for an invalid English grouping or decimal format.
+medical	The note lists 1 234 mg/kg/min.	The note lists 1 234 mg/kg/min.	An unsupported space-grouped dose remains one literal candidate.

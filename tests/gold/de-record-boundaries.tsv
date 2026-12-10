@@ -1,0 +1,16 @@
+# class	input	expected	justification
+record	Patienten-ID 0001/002.	Patienten I D null null null eins Schrägstrich null null zwei.	Read both padded components and the literal separator, not a division.
+record	Die Versichertennummer lautet AB_0007.	Die Versichertennummer lautet ah beh Unterstrich null null null sieben.	An explicitly labeled value retains its letters, punctuation and zeros.
+record	Fallnummer: 0001:002.	Fallnummer: null null null eins Doppelpunkt null null zwei.	The colon is an identifier separator rather than a score or clock.
+record	Rechnungsnummer 001/02.	Rechnungsnummer null null eins Schrägstrich null zwei.	Keep both components without turning them into a quotient.
+record	Rechnungsnummer 00421.	Rechnungsnummer null null vier zwei eins.	Existing plain digitwise identifier behavior is unchanged.
+record	Der Eintrag lautet Patienten-ID 001//02.	Der Eintrag lautet Patienten-ID 001//02.	A missing component is not repaired or partially verbalized.
+record	Ausweisnummer AB/0007.	Ausweisnummer AB/0007.	Unsupported document punctuation remains literal rather than being reinterpreted.
+record	Die BIC lautet EXAMDE00XXX.	Die BIC lautet eh iks ah emm deh eh null null iks iks iks.	The synthetic bank-code example preserves its zeros and letters.
+record	Das BIC software Paket bleibt gleich.	Das beh ih zeh software Paket bleibt gleich.	Ordinary lowercase prose after the acronym is not treated as banking syntax; the baseline letter-name reading remains.
+record	BIC EXAMDE00XXX/008.	BIC EXAMDE00XXX/008.	An extension cannot be silently dropped from a bank code.
+record	IBAN DE00 0000 0000 0000 0000 01.	IBAN deh eh null null, null null null null, null null null null, null null null null, null null null null, null eins.	A structurally valid synthetic IBAN keeps every group; no checksum or account claim.
+record	IBAN DE00 0000 0000 0000 0000 01 0077.	IBAN DE00 0000 0000 0000 0000 01 0077.	Overlong grouped bank fields are preserved whole.
+record	Die IBAN lautet DE00000000000000000001 und steht hier.	Die IBAN lautet deh eh null null, null null null null, null null null null, null null null null, null null null null, null eins und steht hier.	Compact account formatting stops before ordinary following prose.
+record	Der Beutel enthält 4 Karten.	Der Beutel enthält vier Karten.	Ordinary quantities are not identifiers.
+record	Die Rechnung enthält 3 Positionen.	Die Rechnung enthält drei Positionen.	The label must be explicit, not a lookalike noun.

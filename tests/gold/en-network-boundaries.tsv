@@ -1,0 +1,15 @@
+# class	input	expected	justification
+network	Connect [2001:db8::42]:655360.	Connect [2001:db8::42]:655360.	Do not select a five-digit prefix from an invalid port or reinterpret the bracketed address.
+network	IPv6 [2001:db8::42]:655360.	I P version six [2001:db8::42]:655360.	The explicit technical label can be spoken while the invalid endpoint remains whole.
+network	IP address [2001:db8::42]/129.	I P address [2001:db8::42]/129.	An unsupported slash suffix is not a second unrelated quantity.
+network	Host ::ffff:192.0.2.1.	Host double colon F F F F colon one nine two dot zero dot two dot one.	Recognize the complete embedded IPv4 spelling rather than consuming an IPv6 prefix.
+network	Host 2001:db8::1/129.	Host 2001:db8::1/129.	The unmistakable compressed address stays literal when its prefix width is invalid.
+network	MAC 0200.5E10.0007.	M A C zero two zero zero dot five E one zero dot zero zero zero seven.	Dotted MAC grouping is recognized only with the explicit label.
+network	MAC02:00:5E:10:00:07.	M A C zero two colon zero zero colon five E colon one zero colon zero zero colon zero seven.	A compact MAC label does not strand any groups.
+network	IPv4 192.0.2.1:000047.	I P version four one hundred ninety-two dot zero dot two dot one port zero zero zero zero four seven.	A padded port with an in-range numerical value retains every digit.
+network	MAC 02:00:5E:10:00:07:00.	M A C 02:00:5E:10:00:07:00.	Unsupported extra MAC group remains literal.
+network	UUID 00000000-0000-0000-0000-000000000042/001.	U U I D 00000000-0000-0000-0000-000000000042/001.	An unsupported UUID extension stays with its parent token.
+network	Clock 02:00:07.	Clock two o'clock and seven seconds.	Three clock fields do not become an IPv6 literal.
+network	Version 1.2.3.4.	Version one point two point three point four.	An explicit version cue takes precedence over an IPv4-shaped value.
+network	Deliver to 192.0.2.1:999999.	Deliver to 192.0.2.1:999999.	A standalone endpoint beyond the supported port range stays literal.
+network	The MAC is fast.	The MAC is fast.	The label alone does not turn the following prose into a code.

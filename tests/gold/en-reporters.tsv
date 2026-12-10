@@ -1,0 +1,12 @@
+# class	written	spoken	rationale
+legal	The citation is 410 U.S. 113, 120.	The citation is volume four hundred ten United States Reports page one hundred thirteen, pinpoint page one hundred twenty.	The U.S. reporter is not a statute and the last page identifies a pinpoint.
+legal	The example cites 012 F.3d 004, 007–009.	The example cites volume zero one two Federal Reporter third series page zero zero four, pinpoint pages zero zero seven to zero zero nine.	Preserve every written zero, series and range.
+legal	The opinion cites 17 F. Supp. 2d 001.	The opinion cites volume seventeen Federal Supplement second series page zero zero one.	Distinguish the district court reporter.
+legal	The citation is 7 F.4th 40.	The citation is volume seven Federal Reporter fourth series page forty.	No pinpoint page is supplied.
+legal	The opinion cites 7 F.2d 40, 42, 44–45.	The opinion cites volume seven Federal Reporter second series page forty, pinpoint page forty-two, pinpoint pages forty-four to forty-five.	Comma separated pinpoints keep their order and separate ranges.
+legal	The citation is 007 F.3d 004/02.	The citation is 007 F.3d 004/02.	No partial page reading.
+legal	The citation is 007 F.5th 004, 009.	The citation is 007 F.5th 004, 009.	An unrecognized series is not rewritten into a known one.
+legal	The citation is 007 F.3d 004, 003–004–005.	The citation is 007 F.3d 004, 003-004-005.	Keep every malformed component unspoken; the public default English profile folds both en dashes to ASCII before recognition.
+legal	The citation is 007 F.3d 004, 008 - 010.	The citation is volume zero zero seven Federal Reporter third series page zero zero four, pinpoint pages zero zero eight to zero one zero.	Spaced range boundaries belong to the same pinpoint.
+legal	The opinion cites 007 F.3d 004, 008 - 009 - 010.	The opinion cites 007 F.3d 004, 008 - 009 - 010.	Do not detach a third range endpoint when the separators are spaced.
+legal	We counted 3 U.S. teams and 12 guests.	We counted three U S teams and twelve guests.	A country abbreviation followed by prose is not a case reporter.

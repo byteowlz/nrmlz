@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased - German prose dashes
+
+The default German speech profile retains a comma cue for a parenthetical en dash or em dash between words. It no longer loses the break in the typography fold. This does not split a sentence, prescribe silence in milliseconds or change the reference profile. Disable `prose-dashes` to retain the previous reading.
+
+## Unreleased - scoped legal citations and clinical shorthand
+
+- Read legal citation subdivisions, selected court/statute names, and clinical routes and frequencies
+  in the default German and English frontends, with exact doses and identifiers retained in supported forms.
+- Add locale-specific legal and clinical patterns for Spain, Mexico, Argentina, Italy, Portugal, and Brazil.
+  The frozen German reference remains unchanged. This is text normalization, not clinical advice.
+
 ## Unreleased - English reading improvements and opt-in Dizione compatibility
 
 - Improve contextual readings of numbers, years, phone numbers and codes, dates and clocks, money,

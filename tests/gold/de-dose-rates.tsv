@@ -1,0 +1,8 @@
+# class	input	expected	justification
+medical	Dosierung: 0,05 mg/kg/h.	Dosierung: null Komma null fünf Milligramm pro Kilogramm pro Stunde.	Speak the two written denominators, not an isolated final h.
+medical	Dosis: 1,05 µg/kg/min.	Dosis: eins Komma null fünf Mikrogramm pro Kilogramm pro Minute.	Exact decimal digits and a microgram, not a milligram.
+medical	Eintrag: 1 IE/kg/min.	Eintrag: eine Internationale Einheit pro Kilogramm pro Minute.	International units are not mass; keep singular agreement.
+medical	Die Notiz listet 0,05 mg/kg/h/Tag.	Die Notiz listet 0,05 mg/kg/h/Tag.	Unsupported extra denominator; retain the complete field rather than stopping at h.
+medical	Dosis: 0.05 mg/kg/min.	Dosis: 0.05 mg/kg/min.	The scoped German chain does not guess whether this dot is decimal punctuation.
+medical	Dosis: 0,05 mg/kg/.	Dosis: 0,05 mg/kg/.	An empty denominator is not silently discarded.
+medical	Dosis: 1 234 mg/kg/min.	Dosis: 1 234 mg/kg/min.	An unsupported space-grouped dose does not normalize only its last group.

@@ -1,0 +1,8 @@
+# locale	written	spoken	gate	rationale
+es-ES	Límite: <0,50 mg/dL.	Límite: menor que cero coma cinco cero miligramos por decilitro.	phony	Strict comparison and comma decimal.
+es-MX	Límite: <=0.50 mg/mL.	Límite: menor o igual que cero punto cinco cero miligramos por mililitro.	phony	Inclusive comparison and Mexican decimal.
+es-AR	Límite: ≥1 UI/ml.	Límite: mayor o igual que una unidad internacional por mililitro.	phony	Do not omit equality or change grammatical agreement.
+it-IT	Limite: >2 µg/mL; ≤1 UI/ml.	Limite: maggiore di due microgrammi per millilitro; minore o uguale a un'unità internazionale per millilitro.	phony	Separate strict and inclusive values.
+pt-PT	Limite: >=0,50 mg/dL.	Limite: maior ou igual a zero vírgula cinco zero miligramas por decilitro.	phony	Keep both equality and the deciliter denominator.
+pt-BR	Limite: <1 UI/mL.	Limite: menor que uma unidade internacional por mililitro.	phony	Explicit unit and feminine number in a strict upper bound.
+*	Nota: <<2 mg/mL; ≥1 mg/mL/min.	Nota: <<2 mg/mL; ≥1 mg/mL/min.	text	Do not read only part of an unsupported operator or denominator.

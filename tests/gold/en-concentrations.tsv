@@ -1,0 +1,8 @@
+# class	input	expected	justification
+medical	The label says 0.50 mg/mL.	The label says zero point five zero milligrams per milliliter.	Do not round away the trailing zero.
+medical	The label says 1 IU/ml and 4 mcg/mL.	The label says one international unit per milliliter and four micrograms per milliliter.	Localized international unit and spelled microgram alias.
+medical	The lab recorded 90 mg/dL.	The lab recorded ninety milligrams per deciliter.	The deciliter notation remains distinct.
+medical	The field contains 0.50 mg/mL/min and 2 IU/mL/.	The field contains 0.50 mg/mL/min and 2 IU/mL/.	Do not read a valid prefix of an unsupported denominator chain.
+medical	The field contains 0,50 mg/mL.	The field contains 0,50 mg/mL.	Reject a foreign decimal separator without reading only fifty.
+medical	The fields read 001 mg/mL and 120/80 mg/mL.	The fields read 001 mg/mL and 120/80 mg/mL.	Do not drop padding or mistake an ambiguous ratio for a scalar.
+medical	Field note: 1 mg/mL /day and 2 mg/mL.test.	Field note: 1 mg/mL /day and 2 mg/mL.test.	Additional slash and attached suffix are not independent units.

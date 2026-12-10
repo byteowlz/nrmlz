@@ -1,0 +1,7 @@
+# class	input	expected	justification
+medical	Das Etikett nennt 0,50 mg/mL.	Das Etikett nennt null Komma fünf null Milligramm pro Milliliter.	Decimal digits retain written precision; no conversion.
+medical	Der Aufdruck nennt 1 IE/ml und 4 µg/mL.	Der Aufdruck nennt eine Internationale Einheit pro Milliliter und vier Mikrogramm pro Milliliter.	Localized international unit and microgram alias with complete volume denominator.
+medical	Der Laborwert beträgt 90 mg/dL.	Der Laborwert beträgt neunzig Milligramm pro Deziliter.	Different volume units are not normalized to the same unit.
+medical	Im Feld stehen 0,50 mg/mL/min und 2 IE/mL/.	Im Feld stehen 0,50 mg/mL/min und 2 IE/mL/.	Unknown and empty trailing denominators preserve complete written fields.
+medical	Das Feld lautet 0.50 mg/mL.	Das Feld lautet 0.50 mg/mL.	No foreign decimal fallback in German concentrations.
+medical	Die Felder lauten 001 mg/mL und 120/80 mg/mL.	Die Felder lauten 001 mg/mL und 120/80 mg/mL.	Keep padded values and slash ratios out of scalar concentration readings.

@@ -1,0 +1,11 @@
+# locale	written	spoken	gate	rationale
+es-ES	La etiqueta indica 0,50 mg/mL y 1 UI/ml.	La etiqueta indica cero coma cinco cero miligramos por mililitro y una unidad internacional por mililitro.	phony	Comma decimal, preserved precision and feminine international unit.
+es-MX	La etiqueta indica 0.50 mg/mL y 4 mcg/ml.	La etiqueta indica cero punto cinco cero miligramos por mililitro y cuatro microgramos por mililitro.	phony	Point decimal and complete microgram synonym.
+es-AR	La etiqueta indica 4 μg/mL y 1 UI/mL.	La etiqueta indica cuatro microgramos por mililitro y una unidad internacional por mililitro.	phony	Accept Greek mu as well as the micro sign.
+it-IT	L'etichetta indica 0,50 mg/mL e 1 UI/ml.	L'etichetta indica zero virgola cinque zero milligrammi per millilitro e un'unità internazionale per millilitro.	phony	Keep supplied apostrophe and required singular elision.
+pt-PT	O rótulo indica 0,50 mg/mL e 1 UI/ml.	O rótulo indica zero vírgula cinco zero miligramas por mililitro e uma unidade internacional por mililitro.	phony	Keep accents and written precision without conversion.
+pt-BR	O rótulo indica 4 µg/mL e 1 UI/ml.	O rótulo indica quatro microgramas por mililitro e uma unidade internacional por mililitro.	phony	Keep both complete volume denominators and unit agreement.
+*	Nota: 0,50 mg/mL/min; 2 UI/mL/; 1,05.10 mg/mL.	Nota: 0,50 mg/mL/min; 2 UI/mL/; 1,05.10 mg/mL.	text	Extra and empty slash parts and mixed separators stay literal.
+es-MX	La ficha dice 90 mg/dL.	La ficha dice noventa miligramos por decilitro.	phony	The prior deciliter path remains distinct and exact.
+it-IT	Il dato è 90 mg/dl.	Il dato è novanta milligrammi per decilitro.	phony	Existing lowercase deciliter symbol remains valid.
+*	Nota: 1 IU/mL; 001 mg/mL; 120/80 mg/mL.	Nota: 1 IU/mL; 001 mg/mL; 120/80 mg/mL.	text	An unsupported foreign unit, padded value or ambiguous ratio must not be reprocessed by generic quantities.

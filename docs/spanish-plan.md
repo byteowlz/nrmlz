@@ -36,6 +36,16 @@ before calling nrmlz. Require ISO `YYYY-MM-DD` from sources whose slash date ord
 - `%`, `km/h`, `km`, `m`, `cm`, `mm`, `kg`, `g`, `mg`, `l`/`L`, `ml`/`mL`, `h`, `min`, `s`,
   `°C`, `°F`. Known units get singular/plural and integer agreement where relevant (`un kilogramo`,
   `veintiuna horas`). Multi-digit zero-padded currency/unit amounts are kept literal.
+- A bare unpadded integer immediately before a recognized noun gets gender agreement, including
+  `21 días` → `veintiún días`, `201 plazas` → `doscientas una plazas`, and exact millions with
+  `de`: `1000000 personas` → `un millón de personas`. The closed list and its regular plurals are
+  `día`, `mes`, `año`, `voto`, `caso`, `puesto`, `capítulo`, `persona`, `mujer`, `plaza`,
+  `entrada`, `semana`, `casa`, `caja`, `vez`, `edición`, and `ronda`. Decimals keep their
+  existing reading.
+- Explicit `1.º`–`10.º`, `1.ª`–`10.ª`, `1.er` and `3.er` immediately before one of those
+  singular nouns get the matching ordinal. Before a masculine noun, first and third use `primer`
+  and `tercer` (`1.º capítulo`, `3.er día`). Reject gender mismatches, zero padding, attached codes,
+  and complete candidates outside this range; no ordinary number is inferred to be an ordinal.
 
 Invalid or unsupported **recognized numeric candidates** stay literal as a unit, including
 ambiguous slash dates, ranges/phone-like chains, times with seconds or explicit meridiems, known
@@ -79,7 +89,9 @@ should use NFC; final default-profile lexicon replacements remain byte-for-byte 
 
 ## Verification and next gate
 
-`tests/gold/es.tsv` holds authored fixtures with per-row rationale and a subset meant for Phony.
+`tests/gold/es.tsv` and `tests/gold/es-morphology.tsv` hold independent synthetic fixtures with per-row
+rationale and a subset meant for Phony. The written morphology follows the RAE's cardinal and
+ordinal guidance (https://www.rae.es/dpd/cardinales and https://www.rae.es/dpd/ordinales).
 The native tests and Bun/Node smoke tests check these against literal expected text. For a local
 end-to-end check, build the Phony Node WASM package with its Spanish, Italian and Portuguese exports
 in a separate output path, and run:
@@ -92,5 +104,5 @@ PHONY_NODE_PKG=/path/to/phony-node CARGO_TARGET_DIR="$PWD/target/spanish/cargo" 
 This verifies the actual bytecode path, locale/profile metadata and nonempty Kokoro output for the
 marked rows; it is not independent linguistic or acoustic validation. Future work: held-out Spanish
 human review, local-only PolyNorm es-MX evaluation under the repository data rules, and real voice
-listening for each regional profile. Arbitrary noun agreement, ordinals, richer identifiers, additional
-abbreviations, and spans are separate expansion work.
+listening for each regional profile. Open-ended noun agreement, standalone and higher ordinals,
+richer identifiers, additional abbreviations, and spans are separate expansion work.

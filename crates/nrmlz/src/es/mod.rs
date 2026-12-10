@@ -1,4 +1,5 @@
 //! Bounded regional Spanish text normalization. Pronunciation belongs to the downstream frontend.
+mod morphology;
 mod numbers;
 mod quantities;
 
@@ -23,8 +24,28 @@ impl Locale {
 }
 
 impl Rules for Locale {
+    fn domain_locale(&self) -> romance::domain::Locale {
+        use romance::domain::Locale as Domain;
+        match self {
+            Self::Es => Domain::EsEs,
+            Self::Mx => Domain::EsMx,
+            Self::Ar => Domain::EsAr,
+        }
+    }
+
+    fn feminine_cardinal(&self, n: u64) -> Option<String> {
+        Some(quantities::feminine_head(&numbers::cardinal(n)?))
+    }
     fn cardinal(&self, n: u64) -> Option<String> {
         numbers::cardinal(n)
+    }
+
+    fn marked_ordinals<'a>(&self, text: &'a str) -> crate::pyre::R<std::borrow::Cow<'a, str>> {
+        morphology::ordinals(text)
+    }
+
+    fn contextual_cardinal(&self, number: Number<'_>, after: &str) -> String {
+        morphology::contextual_cardinal(&number, after).unwrap_or(number.words)
     }
 
     fn decimal(&self) -> (char, char, &'static str) {

@@ -1,12 +1,15 @@
 //! Conservative English normalization for speech. See `docs/en.md` for reading conventions.
 
 mod abbreviations;
+mod citations;
 mod clinical;
 mod dates;
 pub mod dizione;
 pub mod dizione_numbers;
 pub mod dizione_tokens;
+mod domain;
 mod fractions;
+mod hourly;
 mod identifiers;
 mod markup;
 mod money;
@@ -14,6 +17,7 @@ mod network;
 mod numbers;
 mod postal;
 mod records;
+mod reporters;
 mod tables {
     include!(concat!(env!("OUT_DIR"), "/en_tables.rs"));
 }
@@ -243,13 +247,28 @@ fn cleanup(s: &str) -> R<String> {
 pub fn try_normalize(text: &str) -> Result<String, crate::Error> {
     let clean = clean_markup(text)?;
     let mut t = Text::new(&ascii_decimals(&clean));
+    hourly::apply(&mut t)?;
+    t.recognize(&crate::route_field::FIELD, |m| {
+        crate::route_field::render(m, "route", |code| {
+            Some(match code {
+                "PO" => "by mouth",
+                "IV" => "intravenously",
+                "IM" => "intramuscularly",
+                "SC" => "subcutaneously",
+                _ => return None,
+            })
+        })
+    })?;
     markup::addresses(&mut t)?;
+    reporters::apply(&mut t)?;
+    citations::apply(&mut t)?;
     records::apply(&mut t)?;
     identifiers::explicit(&mut t)?;
     postal::apply(&mut t)?;
     network::apply(&mut t)?;
     identifiers::versions(&mut t)?;
     clinical::apply(&mut t)?;
+    domain::apply(&mut t)?;
     numbers::scores_and_ratios(&mut t)?;
     fractions::apply(&mut t)?;
     dates::apply(&mut t)?;

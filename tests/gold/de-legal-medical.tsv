@@ -1,0 +1,31 @@
+# class	input	expected	justification
+legal	§ 823 Abs. 1 BGB	Paragraf achthundertdreiundzwanzig Absatz eins beh geh beh.	Singular sign and the current German letter-name spelling; model-level initialism rendering is separate.
+legal	Das steht in §§ 433 ff. BGB, wusstest du das nicht?	Das steht in Paragrafen vierhundertdreiunddreißig folgende B G B, wusstest du das nicht?	Plural sign; use folgende for ff. and do not leave a sentence break in the citation.
+legal	Art. 3 Abs. 2 S. 1 GG	Artikel drei Absatz zwei Satz eins G G.	S. means Satz within this statute citation, not Seite.
+legal	Art. 3 Abs. 2 GG	Artikel drei Absatz zwei geh geh.	Control: common Art. and Abs. already expand without a Satz reference.
+legal	Siehe S. 12 im Anhang.	Siehe Seite zwölf im Anhang.	S. means Seite when introducing a page, outside a provision citation.
+legal	§ 12 Abs. 1 Nr. 2 lit. a	Paragraf zwölf Absatz eins Nummer zwei Buchstabe a.	Read the citation subdivisions in order, not as quantities or a page.
+legal	Art. 4 Abs. 1 Hs. 2	Artikel vier Absatz eins Halbsatz zwei.	Hs. is Halbsatz within a provision.
+legal	§ 433 f. BGB	Paragraf vierhundertdreiunddreißig und der folgende Paragraf B G B.	f. denotes one following section, not the open-ended ff.
+legal	§ 280 Abs. 1 i.V.m. § 241 Abs. 2 BGB	Paragraf zweihundertachtzig Absatz eins in Verbindung mit Paragraf zweihunderteinundvierzig Absatz zwei B G B.	The connective joins two section references, with no sentence break.
+legal	§ 1 a.F. und § 2 n.F.	Paragraf eins alte Fassung und Paragraf zwei neue Fassung.	Version abbreviations only in citation context.
+legal	Vgl. BVerfG, Urt. v. 15.12.1983, Az. 1 BvR 209/83	Vergleiche Bundesverfassungsgericht, Urteil vom fünfzehnten Dezember neunzehnhundertdreiundachtzig, Aktenzeichen eins B v R zweihundertneun Strich dreiundachtzig.	Court name and inflected date; docket slash and year suffix remain audible.
+legal	BGH, Beschl. v. 03.05.2024, Az. I ZB 7/24	Bundesgerichtshof, Beschluss vom dritten Mai zweitausendvierundzwanzig, Aktenzeichen eins Z B sieben Strich vierundzwanzig.	Court name and docket subdivision; this entire citation is a formatting fixture, not a decision reference.
+legal	Gerichte: BAG, EuGH, OLG, LG und AG.	Gerichte: Bundesarbeitsgericht, Europäischer Gerichtshof, Oberlandesgericht, Landgericht und Amtsgericht.	A labeled court list disambiguates AG from a company designation.
+legal	Muster AG meldet den Fund.	Muster ah geh meldet den Fund.	Company context is not Amtsgericht; retain the existing German initialism reading.
+legal	Das Gericht nennt StGB, ZPO, DSGVO und HGB.	Das Gericht nennt S T G B, Z P O, D S G V O und H G B.	Keep statute initialisms explicit, without inventing full names or pronunciation spellings.
+medical	Die Probe enthält 400 mg und 2 ml.	Die Probe enthält vierhundert Milligramm und zwei Milliliter.	Control for unambiguous medical-scale measurement units.
+medical	Im Beispiel sind 0,5 µg und 100 IE notiert.	Im Beispiel sind null Komma fünf Mikrogramm und einhundert Internationale Einheiten notiert.	Leading zero is audible; IE is a labeled unit rather than two arbitrary letters.
+medical	Im Beispiel steht 2x täglich 400 mg.	Im Beispiel steht zweimal täglich vierhundert Milligramm.	Spelled frequency accepts the multiplication-like notation but does not read a variable.
+medical	Im Beispieldatensatz steht 2x tgl. 400 mg p.o.	Im Beispieldatensatz steht zweimal täglich vierhundert Milligramm per os.	Both frequency and oral route expand; preserve the sentence-final period.
+medical	Als Route ist i.v. notiert.	Als Route ist intravenös notiert.	Standalone route regression: do not leave a dot between intravenös and the verb.
+medical	Die markierten Wege sind i.v., s.c. und i.m.	Die markierten Wege sind intravenös, subkutan und intramuskulär.	The route list disambiguates short abbreviations and keeps only list punctuation.
+medical	Im Test steht 3x tgl. ohne weitere Angaben.	Im Test steht dreimal täglich ohne weitere Angaben.	Frequency-only case isolates tgl. from a medication amount or route.
+medical	Notiz: Z.n. Myokardinfarkt, V.a. Thrombose.	Notiz: Zustand nach Myokardinfarkt, Verdacht auf Thrombose.	History is not suspicion. Leave pronunciation of the clinical terms to Phony.
+medical	Befundüberschrift: St.p. Operation, DD Infekt.	Befundüberschrift: Status post Operation, Differenzialdiagnose Infekt.	A diagnostic alternative is not an asserted diagnosis.
+medical	Die Kurznotiz zum Befund lautet o.B.	Die Kurznotiz zum Befund lautet ohne Befund.	Expand only in the documented findings context.
+medical	Im Test steht das Schema 1-0-1.	Im Test steht das Schema eins, null, eins.	Regimen slots are an identity: retain the zero and the pauses between slots.
+medical	Der Bericht enthält EKG, MRT, CT und CRP.	Der Bericht enthält eh kah geh, emm err teh, zeh teh und zeh err peh.	Control: current German spellings account for every letter in the diagnostic and lab initialisms.
+medical	Der Eintrag lautet HbA1c 5,4 % und BMI 22.	Der Eintrag lautet H b A eins c fünf Komma vier Prozent und B M I zweiundzwanzig.	Preserve the embedded digit and suffix in the analyte before the measurement.
+medical	Auf dem Zettel steht nur 1-0-1.	Auf dem Zettel steht nur eins, null, eins.	Do not infer a drug, route, dose or time of day from unlabeled slots.
+medical	Im Beispiel sind 120 mmHg eingetragen.	Im Beispiel sind einhundertzwanzig Millimeter Quecksilbersäule eingetragen.	Expand a pressure unit without adding a measurement or interpretation.

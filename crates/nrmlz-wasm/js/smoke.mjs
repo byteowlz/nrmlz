@@ -111,6 +111,12 @@ if (web.normalize("de", "am 3. Mai") !== "am dritten Mai.") {
 console.log("ok   web build (initSync)");
 canonicalChecks(web, "web");
 phoneGroupChecks(web, "web");
+const pauseRows = readFileSync(join(here, "../../../tests/prosody/de-pause-audit.jsonl"), "utf8")
+  .trimEnd().split(/\r?\n/).map(line => JSON.parse(line));
+for (const row of pauseRows) {
+  eq(normalize("de", row.text), row.normalized, `nodejs pause audit: ${row.id}`);
+  eq(web.normalize("de", row.text), row.normalized, `web pause audit: ${row.id}`);
+}
 await checkRomance({ normalize, normalizeWith, Lexicon }, "nodejs");
 await checkRomance(web, "web");
 if (failed) process.exit(1);
@@ -133,3 +139,30 @@ for (const lang of ["de", "en"]) {
   console.log(`web ${lang}: ${((performance.now() - begin) / inputs.length / 10).toFixed(3)} ms/text (${inputs.length} gold inputs)`);
 }
 console.log(`ok   ${gold} web gold cases`);
+
+for (const [label, api] of [["nodejs", { normalize }], ["web", web]]) {
+  const sets = ["legal-medical", "citation-identities", "clinical-values", "dose-rates", "record-boundaries", "concentrations", "route-fields", "concentration-limits", "measured-volumes"];
+  const localeSets = sets.flatMap(domain => ["de", "en"].map(lang => [lang, domain]));
+  for (const [lang, domain] of [...localeSets, ["en", "network-boundaries"], ["en", "hourly-fields"], ["de", "gazette"], ["de", "code-shapes"], ["en", "reporters"]]) {
+    const path = join(here, "../../../tests/gold", `${lang}-${domain}.tsv`);
+    let checked = 0;
+    let gaps = 0;
+    for (const line of readFileSync(path, "utf8").split(/\r?\n/)) {
+      if (!line || line.startsWith("#")) continue;
+      const [cls, input, expected] = line.split("\t");
+      const got = api.normalize(lang, input);
+      if (cls.startsWith("gap:")) {
+        if (got === expected) {
+          console.error(`FAIL ${label} ${lang}: ${input} now matches; remove the gap: marker`);
+          failed++;
+        }
+        gaps++;
+      } else {
+        eq(got, expected, `${label} ${lang} ${domain}: ${input}`);
+        checked++;
+      }
+    }
+    console.log(`${label} ${lang} ${domain}: ${checked} checked, ${gaps} known gaps`);
+  }
+}
+if (failed) process.exit(1);

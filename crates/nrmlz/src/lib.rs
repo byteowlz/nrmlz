@@ -15,15 +15,20 @@
 //! );
 //! ```
 
+mod comparison;
 pub mod de;
+mod domain_context;
+mod dose_rate;
 pub mod en;
 pub mod es;
+mod id_tokens;
 mod it;
 pub mod lexicon;
 pub mod num;
 mod protected;
 pub mod pt;
 mod pyre;
+mod route_field;
 #[cfg(feature = "coverage")]
 pub use pyre::coverage;
 mod pystr;
@@ -31,6 +36,7 @@ mod pytables;
 mod reading;
 mod romance;
 pub mod speech;
+mod vitals;
 
 pub use de::{Fix, Profile};
 pub use lexicon::{Lexicon, LexiconStage};
@@ -118,7 +124,7 @@ impl From<fancy_regex::Error> for Error {
 /// [`de::try_normalize`] exposes errors. Oversized numbers use digit names in this profile; the frozen reference
 /// profile instead reports the original num2words overflow.
 pub fn normalize_de(text: &str) -> String {
-    let folded = tts_safe(text);
+    let folded = fold_typography(text, true);
     tts_safe(&de::try_normalize(&folded).unwrap_or_else(|_| folded.clone()))
 }
 
@@ -178,7 +184,11 @@ pub fn normalize_styled(
             Lang::De => (StyledLang::De, &de_rules),
             Lang::En => (StyledLang::En, &en::normalize),
         };
-        let prepared = if fold { tts_safe(t) } else { t.to_string() };
+        let prepared = if fold {
+            fold_typography(t, lang == Lang::De && profile.has(Fix::ProseDashes))
+        } else {
+            t.to_string()
+        };
         let out = if style.is_plain() {
             rules(&prepared)
         } else {
@@ -244,13 +254,18 @@ fn styled(
 /// Without it, `„…“` reaches a 4k SentencePiece model as three `<0x..>` byte tokens each, which
 /// derails generation: the quoted span is mispronounced or skipped entirely.
 pub fn tts_safe(text: &str) -> String {
+    fold_typography(text, false)
+}
+
+fn fold_typography(text: &str, keep_prose_dashes: bool) -> String {
     let mut out = String::with_capacity(text.len());
-    for ch in text.chars() {
+    for (i, ch) in text.char_indices() {
         match ch {
             '\u{201e}' | '\u{201c}' | '\u{201d}' | '\u{201f}' | '\u{00ab}' | '\u{00bb}'
             | '\u{2033}' => out.push('"'),
             '\u{2018}' | '\u{2019}' | '\u{201a}' | '\u{201b}' | '\u{2032}' | '\u{2039}'
             | '\u{203a}' => out.push('\''),
+            '–' | '—' if keep_prose_dashes && de::prose_dash(text, i, ch) => out.push(ch),
             '\u{2013}' | '\u{2014}' | '\u{2212}' => out.push('-'),
             '\u{2026}' => out.push_str("..."),
             '\u{00a0}' | '\u{2007}' | '\u{202f}' => out.push(' '),

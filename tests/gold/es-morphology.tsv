@@ -1,0 +1,25 @@
+# locale	written	spoken	gate	rationale
+*	Quedan 21 días y 31 meses.	Quedan veintiún días y treinta y un meses.	phony	Masculine apocope retains the quantity and the supplied noun.
+*	Llegaron 21 personas y 200 mujeres.	Llegaron veintiuna personas y doscientas mujeres.	phony	Feminine terminal one and plural hundred agree with explicit recognized nouns.
+*	La campaña logró 201 plazas y 501 entradas.	La campaña logró doscientas una plazas y quinientas una entradas.	phony	Feminine hundreds and final one for exact cardinal counts.
+*	Faltan 1 día y 1 semana.	Faltan un día y una semana.	phony	Singular article agrees without changing the original following noun.
+*	El informe cuenta 1000000 personas.	El informe cuenta un millón de personas.	phony	A bare exact million requires de before a recognized noun; millón itself is masculine.
+es-ES	La lista contiene 2.000.000 casas.	La lista contiene dos millones de casas.	phony	Dot grouping in Spain and scale noun agreement.
+es-AR	La lista contiene 2.000.000 casas.	La lista contiene dos millones de casas.	phony	Dot grouping in Argentina with the same exact value.
+es-MX	La lista contiene 2,000,000 casas.	La lista contiene dos millones de casas.	phony	Comma grouping in Mexico with the same exact value.
+es-MX	La lista contiene 2.000.000 casas.	La lista contiene 2.000.000 casas.	text	No fallback to a foreign grouping format.
+*	La 1.ª edición llegó el 3.er día.	La primera edición llegó el tercer día.	phony	Explicit feminine ordinal and marked masculine apocope, no guessed grade reading.
+*	Obtuvo el 2.º puesto en la 4.ª ronda.	Obtuvo el segundo puesto en la cuarta ronda.	phony	Written ordinal morphology and lexical gender both agree.
+*	El 10.º capítulo sigue al 1.er capítulo.	El décimo capítulo sigue al primer capítulo.	phony	First ten supported with accents; the er marker selects apocope.
+*	El 1.º capítulo se entregó el 3.º día.	El primer capítulo se entregó el tercer día.	phony	A direct singular masculine noun calls for apocope even when the ordinal is abbreviated with º.
+*	La lista dice 1.º edición, 3.er capítulo-X y 2.º días.	La lista dice 1.º edición, 3.er capítulo-X y 2.º días.	text	Do not repair mismatched gender or number and do not infer syntax from an attached label.
+*	Compare 7,1.º día con € 1.º puesto y 9 2.º capítulo.	Compare 7,1.º día con € 1.º puesto y 9 2.º capítulo.	text	An ordinal is not read off a malformed decimal, amount or numeric chain.
+*	Ver https://ejemplo.test/1.º y guía 1.ª edición.	Ver https://ejemplo.test/1.º y guía primera edición.	text	The URL path is protected before Spanish morphology.
+*	Llegó en la 2.ª edición.	Llegó en la segunda edición.	phony	Sentence punctuation is independent of the written ordinal dot.
+*	En el registro figuran 01.º puesto, 21.º puesto y 2.er capítulo.	En el registro figuran 01.º puesto, 21.º puesto y 2.er capítulo.	text	Padded, out-of-range and invalid apocope forms remain whole.
+*	La etiqueta dice 1.º-X y 3.er-04.	La etiqueta dice 1.º-X y 3.er-04.	text	Do not verbalize a supported prefix of an identifier.
+*	Marcó 1.º, pero no figura el puesto.	Marcó 1.º, pero no figura el puesto.	text	This first slice does not turn a bare symbolic marker into a rank without a recognized noun.
+*	En el casillero hay 007 personas registradas.	En el casillero hay cero cero siete personas registradas.	phony	Padded plain numbers retain all zeros; never apply agreement to a padded identity.
+es-MX	Se anotaron 1.05 horas.	Se anotaron uno punto cero cinco horas.	phony	Decimal grammar still controls typed units, not the cardinal agreement pass.
+es-ES	Se anotaron 1,05 horas.	Se anotaron uno coma cero cinco horas.	phony	Locale-specific separator remains in effect.
+es-AR	¡Llevá 21 cajas y 1 entrada!	¡Llevá veintiuna cajas y una entrada!	phony	New agreement does not rewrite existing voseo or inverted punctuation.

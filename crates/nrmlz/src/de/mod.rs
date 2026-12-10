@@ -18,11 +18,14 @@
 //! ```
 
 mod abbreviations;
+mod domain;
 mod extra;
+mod gazette;
 mod markup;
 mod math;
 mod numbers;
 mod profile;
+mod records;
 mod spans;
 mod stream;
 mod units;
@@ -79,8 +82,32 @@ pub(crate) fn canonical_input(text: &str, p: Profile) -> std::borrow::Cow<'_, st
 }
 
 fn normalize_stages(text: &str, p: Profile) -> Result<String, Error> {
+    let domain = p.has(Fix::DomainReadings) && domain::relevant(text);
+    // The complete-record guard extends the existing identifier policy. Disabling identifiers
+    // must disable both the old and new reader, including known IBAN spellings.
+    let records =
+        p.has(Fix::Identifiers) && p.has(Fix::StructuredRecords) && records::relevant(text);
+    if !domain && !records {
+        return normalize_core(text, p);
+    }
+    let mut final_ = crate::protected::ProtectedText::new(text);
+    let mut prepared = std::borrow::Cow::Borrowed(text);
+    if records {
+        prepared = records::protect(&prepared, &mut final_)?.into();
+    }
+    if domain {
+        prepared = domain::prepare(&prepared, p, &mut final_)?.into();
+    }
+    normalize_core(&prepared, p).map(|spoken| final_.restore(&spoken))
+}
+
+pub(crate) use nrmlz_prosody::prose_dash;
+
+fn normalize_core(text: &str, p: Profile) -> Result<String, Error> {
     // the extra stages are nrmlz's own rules (see extra.rs); with Profile::REFERENCE they pass text through
-    let t = extra::identifiers(text, p)?;
+    // Inspect complete written codes before URL spelling or number rules erase boundaries.
+    let t = abbreviations::read_code_shapes(text, p)?;
+    let t = extra::identifiers(&t, p)?;
     let t = phone_numbers(&t, p)?;
     let t = extra::pre_markup(&t, p)?;
     let t = clean_markup(&t, p)?;
@@ -91,7 +118,18 @@ fn normalize_stages(text: &str, p: Profile) -> Result<String, Error> {
     let t = extra::pre_numbers(&t, p)?;
     let t = numbers(&t, p)?;
     let t = extra::post_numbers(&t, p)?;
-    let t = expand_abbreviations(&t, p)?;
+    let mut t = expand_abbreviations(&t, p)?;
+    if p.has(Fix::ProseDashes) && t.contains(['–', '—']) {
+        let mut spoken = String::with_capacity(t.len());
+        for (i, ch) in t.char_indices() {
+            if matches!(ch, '–' | '—') && prose_dash(&t, i, ch) {
+                spoken.push_str(", ");
+            } else {
+                spoken.push(ch);
+            }
+        }
+        t = spoken;
+    }
     let t = spell_out_letters(&t, p)?;
     let t = extra::leftover_symbols(&t, p);
     // a slash between words separates them ("Rolls-Royce/Snecma" was read as one word). Only here, after the

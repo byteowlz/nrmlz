@@ -1,0 +1,5 @@
+# class	written	spoken	rationale
+medical	Der Aufdruck lautet 10 mg/5 ml.	Der Aufdruck lautet zehn Milligramm pro fünf Milliliter.	Keep both written amounts; do not reduce to a per-one concentration.
+medical	Wert: ≤0,50 μg / 2,5 mL.	Wert: kleiner gleich null Komma fünf null Mikrogramm pro zwei Komma fünf Milliliter.	Preserve upper bound, numerator precision and decimal denominator.
+medical	Wert: 1 IE/1 mL.	Wert: eine Internationale Einheit pro einen Milliliter.	One is present in the denominator; do not silently omit it.
+medical	Feld: 5 mg/00 ml; 5 mg/0 ml; 5 mg/2 ml/min.	Feld: 5 mg/00 ml; 5 mg/0 ml; 5 mg/2 ml/min.	Padded, zero or extended denominator stays opaque.

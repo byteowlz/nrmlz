@@ -16,7 +16,7 @@ fn inflect(words: &str, value: u64, singular: &str, plural: &str, feminine: bool
     format!("{head}{join}{}", if value == 1 { singular } else { plural })
 }
 
-fn feminine_head(words: &str) -> String {
+pub(super) fn feminine_head(words: &str) -> String {
     // Millón is masculine. Change agreement only after the last scale noun.
     let end_of_scale = words
         .rfind("millón")
@@ -75,6 +75,16 @@ pub(super) fn quantity(unit: &str, number: Number<'_>) -> Option<String> {
         "kg" => ("kilogramo", "kilogramos"),
         "g" => ("gramo", "gramos"),
         "mg" => ("miligramo", "miligramos"),
+        "µg" | "μg" | "mcg" => ("microgramo", "microgramos"),
+        "mg/kg" => ("miligramo por kilogramo", "miligramos por kilogramo"),
+        "µg/kg" | "μg/kg" | "mcg/kg" => ("microgramo por kilogramo", "microgramos por kilogramo"),
+        "UI/kg" => (
+            "unidad internacional por kilogramo",
+            "unidades internacionales por kilogramo",
+        ),
+        "mg/dL" | "mg/dl" => ("miligramo por decilitro", "miligramos por decilitro"),
+        "mmHg" => ("milímetro de mercurio", "milímetros de mercurio"),
+        "UI" => ("unidad internacional", "unidades internacionales"),
         "l" | "L" => ("litro", "litros"),
         "ml" | "mL" => ("mililitro", "mililitros"),
         "h" => ("hora", "horas"),
@@ -95,7 +105,7 @@ pub(super) fn quantity(unit: &str, number: Number<'_>) -> Option<String> {
             number.integer,
             one,
             many,
-            unit == "h",
+            matches!(unit, "h" | "UI" | "UI/kg"),
         ))
     }
 }

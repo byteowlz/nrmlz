@@ -1,10 +1,19 @@
 use nrmlz::{normalize, normalize_styled, normalize_with, Lang, Lexicon, Profile, SpeechStyle};
 
 const LOCALES: &[&str] = &["es-ES", "es-MX", "es-AR"];
+const REGIONAL: &[&str] = &["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"];
 
 #[test]
 fn spanish_gold_and_idempotence() {
     gold(include_str!("../../../tests/gold/es.tsv"), LOCALES);
+}
+
+#[test]
+fn spanish_morphology_gold_and_idempotence() {
+    gold(
+        include_str!("../../../tests/gold/es-morphology.tsv"),
+        LOCALES,
+    );
 }
 
 #[test]
@@ -13,6 +22,23 @@ fn italian_and_portuguese_gold_and_idempotence() {
         include_str!("../../../tests/gold/it-pt.tsv"),
         &["it-IT", "pt-PT", "pt-BR"],
     );
+}
+
+#[test]
+fn regional_legal_medical_gold_and_idempotence() {
+    for rows in [
+        include_str!("../../../tests/gold/romance-legal-medical.tsv"),
+        include_str!("../../../tests/gold/romance-clinical-values.tsv"),
+        include_str!("../../../tests/gold/romance-dose-rates.tsv"),
+        include_str!("../../../tests/gold/romance-article-suffixes.tsv"),
+        include_str!("../../../tests/gold/romance-instrument-ids.tsv"),
+        include_str!("../../../tests/gold/romance-concentrations.tsv"),
+        include_str!("../../../tests/gold/romance-concentration-limits.tsv"),
+        include_str!("../../../tests/gold/romance-measured-volumes.tsv"),
+        include_str!("../../../tests/gold/romance-route-fields.tsv"),
+    ] {
+        gold(rows, REGIONAL);
+    }
 }
 
 fn gold(rows: &str, locales: &[&str]) {

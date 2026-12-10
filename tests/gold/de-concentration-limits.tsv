@@ -1,0 +1,5 @@
+# class	written	spoken	rationale
+medical	Laborgrenze: <0,50 mg/dL.	Laborgrenze: kleiner als null Komma fünf null Milligramm pro Deziliter.	Strict upper bound is distinct from equality.
+medical	Grenze: ≥1 IE/ml.	Grenze: größer gleich eine Internationale Einheit pro Milliliter.	Read the supplied inclusive lower bound and singular unit.
+medical	Grenze: <=2 µg/mL; >3 mg/dL.	Grenze: kleiner gleich zwei Mikrogramm pro Milliliter; größer als drei Milligramm pro Deziliter.	ASCII inclusive and strict comparisons differ.
+medical	Grenze: <<0,50 mg/mL; <=0.50 mg/mL.	Grenze: <<0,50 mg/mL; <=0.50 mg/mL.	Unknown operator or foreign decimal input stays together.

@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/nrmlz", "crates/nrmlz-cli", "crates/nrmlz-wasm", "tools/difftest"]
+members = ["crates/nrmlz", "crates/nrmlz-cli", "crates/nrmlz-wasm", "crates/nrmlz-prosody", "tools/difftest"]
 default-members = ["crates/nrmlz", "crates/nrmlz-cli", "tools/difftest"]
 resolver = "2"
 

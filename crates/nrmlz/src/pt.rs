@@ -147,6 +147,18 @@ fn unit(mark: &str) -> Option<Noun> {
         "kg" => ("quilograma", "quilogramas"),
         "g" => ("grama", "gramas"),
         "mg" => ("miligrama", "miligramas"),
+        "µg" | "μg" | "mcg" => ("micrograma", "microgramas"),
+        "mg/kg" => ("miligrama por quilograma", "miligramas por quilograma"),
+        "µg/kg" | "μg/kg" | "mcg/kg" => {
+            ("micrograma por quilograma", "microgramas por quilograma")
+        }
+        "UI/kg" => (
+            "unidade internacional por quilograma",
+            "unidades internacionais por quilograma",
+        ),
+        "mg/dL" | "mg/dl" => ("miligrama por decilitro", "miligramas por decilitro"),
+        "mmHg" => ("milímetro de mercúrio", "milímetros de mercúrio"),
+        "UI" => ("unidade internacional", "unidades internacionais"),
         "l" | "L" => ("litro", "litros"),
         "ml" | "mL" => ("mililitro", "mililitros"),
         "h" => ("hora", "horas"),
@@ -159,6 +171,17 @@ fn unit(mark: &str) -> Option<Noun> {
 }
 
 impl Rules for Locale {
+    fn domain_locale(&self) -> crate::romance::domain::Locale {
+        use crate::romance::domain::Locale as Domain;
+        match self {
+            Self::Pt => Domain::PtPt,
+            Self::Br => Domain::PtBr,
+        }
+    }
+
+    fn feminine_cardinal(&self, n: u64) -> Option<String> {
+        self.agree(n, true)
+    }
     fn cardinal(&self, n: u64) -> Option<String> {
         self.agree(n, false)
     }
@@ -190,9 +213,9 @@ impl Rules for Locale {
             _ => unit(mark),
         };
         match noun {
-            Some(noun) => {
-                amount::measure(number, noun, |n, noun| self.nominal(n, noun, mark == "h"))
-            }
+            Some(noun) => amount::measure(number, noun, |n, noun| {
+                self.nominal(n, noun, matches!(mark, "h" | "UI" | "UI/kg"))
+            }),
             None => self.money(mark, number),
         }
     }

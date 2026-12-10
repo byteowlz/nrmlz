@@ -1,0 +1,26 @@
+{
+  "es-ES": {
+    "handoffs": 17,
+    "selectionSha256": "40810eeb4eb91f48c3567496461dcfd1b840109f84d53dd1645daa6679636c2a"
+  },
+  "es-MX": {
+    "handoffs": 20,
+    "selectionSha256": "f19d1317d99181522932ad2e147abeb489953ff5ea2644108a4098a90dda3c16"
+  },
+  "es-AR": {
+    "handoffs": 14,
+    "selectionSha256": "416995bd39956bce5efff29a4eeeccf0e09d13f23c9136b10f64ec5abf4878f3"
+  },
+  "it-IT": {
+    "handoffs": 19,
+    "selectionSha256": "24a28e376283c7ee57d960407c9a6d53034b90defc11f71b433fa17c84672f76"
+  },
+  "pt-PT": {
+    "handoffs": 16,
+    "selectionSha256": "cfcf2fce21894a4c38552d36db913492a02116ef1c6681b321ab65bf20005357"
+  },
+  "pt-BR": {
+    "handoffs": 17,
+    "selectionSha256": "ab15338effebe2835ee09ce3f1189f29392d17f5c9915674ede32164497e2804"
+  }
+}

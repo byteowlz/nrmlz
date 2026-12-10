@@ -1,0 +1,29 @@
+# class	input	expected	rationale
+code	Die Dichtung besteht aus EPDM.	Die Dichtung besteht aus eh peh deh emm.	A stop plus M is not an ordinary German word ending in this short all-cap shape.
+code	Die Folie besteht aus PTFE.	Die Folie besteht aus peh teh eff eh.	An onset of two unlicensed stops is read as letters.
+code	BITTE EPDM MELDEN.	BITTE eh peh deh emm MELDEN.	The all-cap prose around a non-word code does not make the code a word.
+code	Wir beachten die AwSV.	Wir beachten die ah weh ess fau.	One ASCII lowercase letter surrounded by capitals is an initialism shape.
+code	Beachte AbCD.	Beachte ah beh zeh deh.	A synthetic mixed-case code exercises the same structural rule.
+code	Prüfe K.M27 bitte.	Prüfe kah Punkt emm siebenundzwanzig bitte.	Speak the dots and retain the established cardinal reading of an unpadded suffix.
+code	Prüfe A.Z007.	Prüfe ah Punkt zett null null sieben.	A padded numeric tail keeps all digits; its dot is not an extra sentence boundary.
+code	Prüfe A.B.C2.	Prüfe ah Punkt beh Punkt zeh zwei.	Read all components and keep the real final period.
+code	In KW46 beginnt die Probe.	In Kalenderwoche sechsundvierzig beginnt die Probe.	A compact in-range calendar-week label precedes the generic number stage.
+code	Wir prüfen in KW 46.	Wir prüfen in Kalenderwoche sechsundvierzig.	A horizontal space before the value does not change the label.
+code	Wir prüfen in KW 53.	Wir prüfen in Kalenderwoche dreiundfünfzig.	Accept the possible 53rd week without inferring a year.
+control	Bitte NICHT wenden.	Bitte NICHT wenden.	A common capital word is not a sequence of letter names.
+control	Heute meldet sich die NASA.	Heute meldet sich die NASA.	A known word-like acronym is unchanged.
+control	PFAND und OBST liegen dort.	PFAND und OBST liegen dort.	German PF onset and consonant codas are not automatically illegal.
+control	Die Technik nutzt LaTeX.	Die Technik nutzt LaTeX.	A longer mixed product token is not this initialism shape.
+control	Regal 127 ist leer.	Regal einhundertsiebenundzwanzig ist leer.	Bare-number policy is unchanged.
+control	Die Anzeige hat 46 kW.	Die Anzeige hat sechsundvierzig Kilowatt.	Case-sensitive power units are not calendar weeks.
+control	Die Liste nennt KW 54.	Die Liste nennt kah weh vierundfünfzig.	This is outside the complete calendar-week grammar.
+control	Melde KW46/47.	Melde kah weh sechsundvierzig siebenundvierzig.	An unsupported multi-part week is not partially expanded.
+control	Die KW 46,5 ist eine Dezimalzahl.	Die kah weh sechsundvierzig Komma fünf ist eine Dezimalzahl.	A decimal is not a calendar week.
+control	Der Verweis https://example.com/K.M27 bleibt.	Der Verweis example Punkt komm Schrägstrich K.M siebenundzwanzig bleibt.	A URL path is not a standalone typed dotted code.
+control	Der Verweis https://example.com/PTFE bleibt.	Der Verweis example Punkt komm Schrägstrich PTFE bleibt.	A URL path does not get the new non-word code reading.
+control	Prüfe K.M27-X.	Prüfe K.M siebenundzwanzig-X.	An attached suffix is not a complete supported dotted code.
+control	Die Muster GmbH arbeitet.	Die Muster geh emm beh hah arbeitet.	The existing company-title expansion is untouched.
+control	Bitte PTERODAKTYLUS lesen.	Bitte PTERODAKTYLUS lesen.	Do not use the code heuristic on a long emphatic word.
+control	Die Anlage hat 16.30 Uhr gemeldet.	Die Anlage hat sechzehn Uhr dreißig gemeldet.	A dotted clock is not an identifier.
+control	Die Datei hat 1 GiB.	Die Datei hat ein Gibibyte.	Capital–lowercase–capital is also used in case-sensitive units.
+control	Die Energie beträgt 2GeV.	Die Energie beträgt zwei Gigaelektronenvolt.	Keep a compact compound unit in the existing quantity grammar.

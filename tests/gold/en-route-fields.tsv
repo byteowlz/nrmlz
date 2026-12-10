@@ -1,0 +1,8 @@
+# class	written	spoken	rationale
+medical	Route: IV.	Route: intravenously.	An isolated route field distinguishes clinical IV from a Roman numeral.
+medical	Route: p. o.	Route: by mouth.	Do not expand the spaced p. as page.
+medical	Route: IM; Route: SC.	Route: intramuscularly; Route: subcutaneously.	Semicolons delimit separate typed fields.
+medical	Route: IV/IM.	Route: IV/IM.	An opaque slash must not be interpreted as a choice.
+medical	Route: p. o. / i. v.	Route: p. o. / i. v.	Keep a compound dotted value opaque including all separator spaces.
+medical	The bus route: IV.	The bus route: IV.	A prose substring is not a standalone clinical field.
+medical	Appendix IV contains the note.	Appendix IV contains the note.	An unlabeled Roman numeral does not select a route.

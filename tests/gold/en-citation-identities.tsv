@@ -1,0 +1,10 @@
+# class	input	expected	justification
+legal	Under 42 U.S.C. § 1983(a)(1).	Under forty-two U S C section one thousand nine hundred eighty-three subdivision A subdivision one.	Each explicit parenthesized component is read without assigning a more specific legal rank.
+legal	See 26 U.S.C. § 0012(b).	See twenty-six U S C section zero zero one two subdivision B.	The padded section identifier is not an ordinary quantity.
+legal	26 U.S.C. §§ 001–003.	twenty-six U S C sections zero zero one to zero zero three.	The plural marker and both padded range endpoints survive.
+legal	See 12 C.F.R. § 1026.5(a)(1).	See twelve C F R section one thousand twenty-six point five subdivision A subdivision one.	The dotted abbreviation and nested regulation components form one structured reference.
+legal	See 40 CFR § 60.002.	See forty C F R section sixty point zero zero two.	The dotted component preserves every zero rather than rounding a decimal.
+legal	See 26 U.S.C. § 0012(a1)(b).	See 26 U.S.C. § 0012(a1)(b).	An unsupported alphanumeric subdivision remains literal in its complete citation.
+legal	See 26 U.S.C. § 0012(a)(b.	See 26 U.S.C. § 0012(a)(b.	An unclosed subdivision is not silently repaired or split.
+legal	The index cites 26 U.S.C. § 0012(b) et seq. for background.	The index cites twenty-six U S C section zero zero one two subdivision B and following for background.	A following-sections phrase binds to the complete typed citation without adding a sentence break.
+legal	The figure labels v. as a variable.	The figure labels v. as a variable.	No case-caption expansion is triggered.
