@@ -86,6 +86,13 @@ fn german_legal_medical_gold_set() {
 }
 
 #[test]
+fn scoped_readings_gold() {
+    for lang in [nrmlz::Lang::De, nrmlz::Lang::En] {
+        check(lang, &format!("{}-scoped-readings.tsv", lang.tag()));
+    }
+}
+
+#[test]
 fn legal_citation_identity_gold() {
     check(nrmlz::Lang::De, "de-citation-identities.tsv");
     check(nrmlz::Lang::En, "en-citation-identities.tsv");
@@ -134,6 +141,17 @@ fn legal_publication_identities_gold() {
 #[test]
 fn english_network_boundaries_gold() {
     check(nrmlz::Lang::En, "en-network-boundaries.tsv");
+}
+
+#[test]
+fn english_measurement_and_context_gold() {
+    for file in [
+        "en-measurements.tsv",
+        "en-state-zip.tsv",
+        "en-context-readings.tsv",
+    ] {
+        check(nrmlz::Lang::En, file);
+    }
 }
 
 #[test]

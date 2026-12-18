@@ -42,11 +42,19 @@ struct Span {
 struct Text(Vec<Span>);
 
 impl Text {
-    fn new(s: &str) -> Self {
+    fn new(s: impl Into<String>) -> Self {
         Self(vec![Span {
-            text: s.to_owned(),
+            text: s.into(),
             final_: false,
         }])
+    }
+
+    fn standalone(text: &str, stages: &[fn(&mut Self) -> R<()>]) -> R<String> {
+        let mut t = Self::new(ascii_decimals(text));
+        for stage in stages {
+            stage(&mut t)?;
+        }
+        Ok(t.finish())
     }
 
     fn apply(&mut self, re: &Re, render: impl Fn(&Match<'_>) -> String) -> R<()> {
@@ -246,7 +254,7 @@ fn cleanup(s: &str) -> R<String> {
 /// Normalize English without guessing a pronunciation for ordinary words, names or unknown acronyms.
 pub fn try_normalize(text: &str) -> Result<String, crate::Error> {
     let clean = clean_markup(text)?;
-    let mut t = Text::new(&ascii_decimals(&clean));
+    let mut t = Text::new(ascii_decimals(&clean));
     hourly::apply(&mut t)?;
     t.recognize(&crate::route_field::FIELD, |m| {
         crate::route_field::render(m, "route", |code| {
@@ -263,6 +271,7 @@ pub fn try_normalize(text: &str) -> Result<String, crate::Error> {
     reporters::apply(&mut t)?;
     citations::apply(&mut t)?;
     records::apply(&mut t)?;
+    postal::zip_codes(&mut t)?;
     identifiers::explicit(&mut t)?;
     postal::apply(&mut t)?;
     network::apply(&mut t)?;
@@ -270,6 +279,7 @@ pub fn try_normalize(text: &str) -> Result<String, crate::Error> {
     clinical::apply(&mut t)?;
     domain::apply(&mut t)?;
     numbers::scores_and_ratios(&mut t)?;
+    units::structured(&mut t)?;
     fractions::apply(&mut t)?;
     dates::apply(&mut t)?;
     numbers::phones(&mut t)?;

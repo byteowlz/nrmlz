@@ -36,6 +36,9 @@ before calling nrmlz. Require ISO `YYYY-MM-DD` from sources whose slash date ord
 - `%`, `km/h`, `km`, `m`, `cm`, `mm`, `kg`, `g`, `mg`, `l`/`L`, `ml`/`mL`, `h`, `min`, `s`,
   `°C`, `°F`. Known units get singular/plural and integer agreement where relevant (`un kilogramo`,
   `veintiuna horas`). Multi-digit zero-padded currency/unit amounts are kept literal.
+- For a mass range, write two increasing, unsigned, ungrouped amounts separated by a hyphen
+  or en dash and one shared unit (`kg`, `g`, `mg`, `µg`, `μg` or `mcg`). Use the locale's decimal
+  mark. The connector is `a`: `1–21 kg` → `uno a veintiún kilogramos`.
 - A bare unpadded integer immediately before a recognized noun gets gender agreement, including
   `21 días` → `veintiún días`, `201 plazas` → `doscientas una plazas`, and exact millions with
   `de`: `1000000 personas` → `un millón de personas`. The closed list and its regular plurals are

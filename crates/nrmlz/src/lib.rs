@@ -34,6 +34,7 @@ pub use pyre::coverage;
 mod pystr;
 mod pytables;
 mod reading;
+mod roman;
 mod romance;
 pub mod speech;
 mod vitals;

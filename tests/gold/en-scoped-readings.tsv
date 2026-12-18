@@ -1,0 +1,24 @@
+# class	input	expected	rationale
+medical	Dana Gray, RN, signed the report.	Dana Gray, R N, signed the report.	A postnominal credential is not chat shorthand.
+medical	The note was signed by Sam Reed, RN.	The note was signed by Sam Reed, R N.	Retain the sentence stop after a credential.
+medical	An RN reviewed the chart.	An R N reviewed the chart.	An article introduces the occupational title.
+medical	The RN checked the log.	The R N checked the log.	Keep the two initials rather than infer a specialty.
+finance	The loan has a fixed APR.	The loan has a fixed annual percentage rate.	Do not send a terminal month abbreviation to the reader.
+finance	The offer quotes 7.50% APR.	The offer quotes seven point five zero percent annual percentage rate.	Keep the quoted rate and its printed precision.
+finance	Compare the APR. The fee is separate.	Compare the annual percentage rate. The fee is separate.	Preserve the sentence break and do not infer an amount.
+finance	The card has a variable APR.	The card has a variable annual percentage rate.	A variable annual rate is not a calendar month.
+control	I need it rn.	I need it rn.	Lowercase chat shorthand stays available to the reader.
+control	I need it RN.	I need it RN.	Uppercase alone is not a credential cue either.
+control	Call me, RN.	Call me, RN.	A comma without a name is insufficient.
+control	Our label is RN.	Our label is RN.	A plain label need not be a clinical credential.
+control	APR. 4, 2016	April fourth, twenty sixteen	Date grammar retains priority.
+control	The APR. 9 deadline is firm.	The April ninth deadline is firm.	An article before a dotted calendar date is not a finance cue.
+control	The payment is due in Apr.	The payment is due in April.	Keep the conventional month abbreviation.
+control	The APR is fixed.	The APR is fixed.	The reader already spells nonterminal APR correctly.
+control	Check APR.	Check APR.	No financial or date meaning is supplied for an isolated abbreviation.
+finance	We compared the credit card APR.	We compared the credit card annual percentage rate.	A card rate need not have an adjacent percentage.
+finance	The lender listed a penalty APR.	The lender listed a penalty annual percentage rate.	An explicit rate type supplies the context.
+control	The APR. invoice arrived.	The APR. invoice arrived.	A lower-case continuation can be a month modifying a noun.
+control	The RN-42 code.	The R N forty-two code.	An attached model identifier belongs to the existing code rule.
+control	Please email RN@example.org.	Please email RN at example dot org.	A mailbox is not a credential.
+control	Send it RN. The chart can wait.	Send it RN. The chart can wait.	A later sentence must not license a role.

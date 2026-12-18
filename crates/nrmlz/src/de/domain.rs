@@ -23,6 +23,12 @@ static DECISION: LazyRe = re!(r"(?<![\w./])(Urt\.|Beschl\.)[ \t]+v\.(?=[ \t]+[0-
 // Protect explicitly labeled docket candidates even when they use an unsupported code or
 // contain an extra component. Final sentence punctuation stays outside a successful docket.
 static DOCKET: LazyRe = re!(r"(?<![\w./])(?:Az\.|Aktenzeichen)[ \t]+([0-9]+|[IVXLCDM]+)[ \t]+([A-Z][A-Za-z]{0,11})[ \t]+([0-9][\w./:-]*/(?:[\w./:-]*[\w/:-])?)(?![\w/:-]|\.[\w/:-])"; needs &["Az.", "Aktenzeichen"]);
+// Capture the whole labelled identity, including unknown locators and procedure
+// suffixes. Keep a sentence stop outside and don't consume the next prose word.
+pub(super) static EU_CASE: LazyRe = re!(concat!(
+    r"(?<![\w./-])Rs\.[ \t]+([A-Z]+)[-‐‑]([0-9](?:[\w:+@#=‐‑–—-]|[.?][\w/]|[ \t]*/[ \t]*)*)",
+    r"(?:[ \t]+([A-Z][A-Z0-9()/+-]*)(?!\w))?"
+); needs &["Rs."]);
 static SECTION_RANGE: LazyRe = re!(r"(?<![\w/§])(§{1,2})[ \t]*([0-9][\w./:]*)(?:[ \t]*[-–—][ \t]*([0-9](?:[\w./:]*[\w/:])?))(?![\w/:-]|\.[\w/:]|[ \t]*[-–—])"; needs &["§"]);
 static TYPED_SECTION: LazyRe = re!(r"^([0-9]+)([a-z]?)$");
 static STATUTE: LazyRe = re!(r"(?<![\w./])(?:BGB|GG|StGB|ZPO|DSGVO|HGB)(?![\w/])"; needs &["BGB", "GG", "StGB", "ZPO", "DSGVO", "HGB"]);
@@ -39,6 +45,15 @@ static DOSE_NUMBER: LazyRe = re!(r"^(?:0|[1-9][0-9]{0,11})(?:,[0-9]+)?$");
 static PRESSURE: LazyRe = std::sync::LazyLock::new(|| {
     vitals::cued("Blutdruck", "lag|bei|war|ist|beträgt|von|mit|gemessen")
 });
+// RR alone is ambiguous. Separate field boundaries from the stricter
+// two-integer grammar so an invalid observation cannot be partly read.
+static RR: LazyRe = re!(concat!(
+    r"(?<![\w./-])RR([ \t]*[:=][ \t]*|[ \t]+)",
+    r"([+−-]?[0-9](?:[0-9+−-]|[.,][0-9])*(?:[ \t]*/[ \t]*(?:[0-9+−-]|[.,][0-9])*)+)",
+    r"((?:[ \t]+(?i:mmHg|kPa|psi|bar|torr)|[a-zA-Z_])[\w-]*(?:[ \t]*/[ \t]*[\w-]*)*)?"
+); needs &["RR"]);
+static RR_CUE: LazyRe =
+    re!(r"(?i)\b(?:Befund|Vitalwerte|Vitalzeichen|Blutdruck|Aufnahmebefund)[ \t]*:?[ \t]*$");
 static MEDICAL_CUE: LazyRe = re!(
     r"\b(?:Route|Wege|Befund\w*|Notiz|Kurznotiz|Diagnose|Eintrag|Schema|Dosierung|Medikation)\b",
     "i"
@@ -119,6 +134,30 @@ fn docket(m: &Match<'_>) -> R<String> {
     ))
 }
 
+fn eu_case(m: &Match<'_>) -> R<String> {
+    let Some((serial, year)) = m.g(2).split_once('/') else {
+        return Ok(m.all().into());
+    };
+    if !matches!(m.g(1), "C" | "T")
+        || !numeric_field(serial, 1, 8)
+        || !numeric_field(year, 2, 2)
+        || !matches!(m.g(3), "" | "P" | "R" | "PPU")
+    {
+        return Ok(m.all().into());
+    }
+    let mut reading = format!(
+        "Rechtssache {} {} Strich {}",
+        m.g(1),
+        docket_number(serial)?,
+        docket_number(year)?
+    );
+    if let Some(suffix) = m.get(3) {
+        reading.push(' ');
+        reading.push_str(&spaced_letters(suffix));
+    }
+    Ok(reading)
+}
+
 fn numeric_field(s: &str, min: usize, max: usize) -> bool {
     (min..=max).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit())
 }
@@ -173,6 +212,7 @@ fn spaced_letters(s: &str) -> String {
 
 fn legal(text: &str, final_: &mut ProtectedText) -> R<String> {
     let t = super::gazette::protect(text, final_)?;
+    let t = EU_CASE.sub_fn(&t, |m| Ok(final_.insert(eu_case(m)?)))?;
     let t = SUBDIVISION.sub_fn(&t, |m| Ok(format!("{}Satz", &m.all()[..m.all().len() - 2])))?;
     let t = VERSION.sub_fn(&t, |m| {
         Ok(format!(
@@ -251,9 +291,9 @@ fn medical(m: &Match<'_>, protected: &mut ProtectedText) -> String {
     format!("{}{}", protected.insert(reading.into()), terminal(m))
 }
 
-fn pressure(m: &Match<'_>) -> Option<String> {
-    let pair = Pair::parse(m.g(3))?.render("zu", |field| docket_number(field).ok())?;
-    let unit = match m.get(4) {
+fn pressure_value(value: &str, unit: Option<&str>) -> Option<String> {
+    let pair = Pair::parse(value)?.render("zu", |field| docket_number(field).ok())?;
+    let unit = match unit {
         None => "",
         Some(mark) => match vitals::unit(mark)? {
             "mmHg" => " Millimeter Quecksilbersäule",
@@ -261,7 +301,37 @@ fn pressure(m: &Match<'_>) -> Option<String> {
             _ => return None,
         },
     };
-    Some(format!("{}{} {pair}{unit}", m.g(1), m.g(2).trim_end()))
+    Some(format!("{pair}{unit}"))
+}
+
+fn pressure(m: &Match<'_>) -> Option<String> {
+    let value = pressure_value(m.g(3), m.get(4))?;
+    Some(format!("{}{} {value}", m.g(1), m.g(2).trim_end()))
+}
+
+fn rr_field(m: &Match<'_>, protected: &mut ProtectedText) -> R<String> {
+    let before = m.before().rsplit(['\n', ';']).next().unwrap_or("");
+    let after = m.after().trim_start_matches([' ', '\t']);
+    let field_end = after.is_empty() || after.starts_with(['.', ',', ';', '!', '?', '\n', ')']);
+    let field_start = before.trim().is_empty() || before.trim_end().ends_with(['.', '?', '!']);
+    let unit = m.get(3).map(str::trim_start);
+    if !RR_CUE.is_match(before)?
+        && !(field_start && field_end)
+        && unit.and_then(vitals::unit).is_none()
+    {
+        return Ok(m.all().into());
+    }
+    if field_end || unit.is_some() {
+        if let Some(value) = pressure_value(m.g(2), unit) {
+            // Leave the label to the existing initialism stage.
+            return Ok(format!(
+                "RR{} {}",
+                m.g(1).trim_end(),
+                protected.insert(value)
+            ));
+        }
+    }
+    Ok(protected.insert(m.all().into()))
 }
 
 fn signed_amount(written: &str, unit: &str, profile: Profile) -> R<Option<String>> {
@@ -345,6 +415,7 @@ pub(super) fn prepare(text: &str, profile: Profile, protected: &mut ProtectedTex
             profile,
         )?))
     })?;
+    let t = RR.sub_fn(&t, |m| rr_field(m, protected))?;
     let t = PRESSURE.sub_fn(&t, |m| {
         Ok(protected.insert(pressure(m).unwrap_or_else(|| m.all().into())))
     })?;
@@ -377,6 +448,7 @@ pub(super) fn relevant(text: &str) -> bool {
         "Beschl.",
         "Az.",
         "Aktenzeichen",
+        "Rs.",
         "Gerichte:",
         "Gericht",
         "BGB",
@@ -402,8 +474,9 @@ pub(super) fn relevant(text: &str) -> bool {
     .any(|needle| text.contains(needle))
         || (text.contains(':') && crate::route_field::FIELD.is_match(text).unwrap_or(false))
         || (text.contains('/')
-            && (dose_rate::VOLUME_MARKS
-                .iter()
-                .any(|needle| text.contains(needle))
+            && (text.contains("RR")
+                || dose_rate::VOLUME_MARKS
+                    .iter()
+                    .any(|needle| text.contains(needle))
                 || PRESSURE.is_match(text).unwrap_or(false)))
 }

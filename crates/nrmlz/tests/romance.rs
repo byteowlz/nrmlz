@@ -35,6 +35,7 @@ fn regional_legal_medical_gold_and_idempotence() {
         include_str!("../../../tests/gold/romance-concentrations.tsv"),
         include_str!("../../../tests/gold/romance-concentration-limits.tsv"),
         include_str!("../../../tests/gold/romance-measured-volumes.tsv"),
+        include_str!("../../../tests/gold/romance-mass-ranges.tsv"),
         include_str!("../../../tests/gold/romance-route-fields.tsv"),
     ] {
         gold(rows, REGIONAL);

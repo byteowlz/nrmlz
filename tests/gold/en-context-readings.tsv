@@ -1,0 +1,72 @@
+# class	input	expected	rationale
+range	The load is 5 kg–10 kg.	The load is five kilograms to ten kilograms.	Repeated symbols still need a spoken range connector.
+range	Use 1kg-2kg.	Use one kilogram to two kilograms.	Each endpoint agrees independently in a compact interval.
+range	We tested 1.0 Gbps–2.50 Gbps.	We tested one point zero gigabit per second to two point five zero gigabits per second.	Preserve precision and rate agreement at both ends.
+range	The target is 4 Gb/s–8 Gb/s.	The target is four gigabits per second to eight gigabits per second.	The second endpoint is not a malformed slash extension.
+range	Allow 1,000 MB - 2,000 MB.	Allow one thousand megabytes to two thousand megabytes.	Grouped quantities and surrounding spaces do not obscure the separator.
+range	Walk 0.05 km–0.10 km.	Walk zero point zero five kilometers to zero point one zero kilometers.	Compare fractional parts without dropping their final digits.
+rate	The link runs at 500 kb/s.	The link runs at five hundred kilobits per second.	Lowercase b is a bit.
+rate	Send 1 kb, not 1 kB.	Send one kilobit, not one kilobyte.	Do not fold case or convert scales.
+rate	We measured 1 Tb/s and 2 Tbps.	We measured one terabit per second and two terabits per second.	Slash and compact bit rates keep their case and number.
+rate	The modem reached 0.50 Tbps.	The modem reached zero point five zero terabits per second.	Do not lose decimal padding.
+rate	The card accepts 2–5 Tbps.	The card accepts two to five terabits per second.	A single shared unit remains shared.
+rate	The test covered 2 kb/s–5 kb/s.	The test covered two kilobits per second to five kilobits per second.	Two fully written kilobit rates form a range.
+rate	A 50-kb/s line failed.	A fifty kilobit per second line failed.	The modifier uses a singular numerator.
+rate	We copied 4 TB at 1 TBps.	We copied four terabytes at one terabyte per second.	A capital B specifies bytes.
+area	We rented a 900 sq ft apartment.	We rented a nine hundred square foot apartment.	An apartment is the head noun of the area modifier.
+area	A 2,100 sq. ft. house sold.	A two thousand one hundred square foot house sold.	Internal abbreviation stops do not end the modifier.
+area	The 80 ft² room is empty.	The eighty square foot room is empty.	An explicit room noun licenses the same agreement for a superscript.
+area	The floor covers 15 sq. m.	The floor covers fifteen square meters.	Keep a sentence stop after a metric area.
+area	A 52 sq. m. office opened.	A fifty-two square meter office opened.	Metric area modifiers also take a singular.
+area	The sign takes 1 sq.m. of space.	The sign takes one square meter of space.	A compact dotted area is a single unit.
+area	The rug spans 3–5 sq. m.	The rug spans three to five square meters.	Metric area notation also works for a shared range.
+area	Use ½ sq. m.	Use one half of a square meter.	A rational area retains the complete unit and final stop.
+postal	Portland OR 97201.	Portland Oregon nine seven two zero one.	A recognized city and state pair disambiguates the conjunction.
+postal	Mail to Portland ME 04101-0002.	Mail to Portland Maine zero four one zero one zero zero zero two.	The written state, not the city alone, selects Maine.
+postal	Boise ID 83702.	Boise Idaho eight three seven zero two.	A strong city cue disambiguates the ID label.
+postal	Indianapolis IN 46204.	Indianapolis Indiana four six two zero four.	The uppercase preposition is a state only with address evidence.
+postal	Honolulu HI 96813.	Honolulu Hawaii nine six eight one three.	A known locality makes HI an address component.
+postal	Tulsa OK 74103.	Tulsa Oklahoma seven four one zero three.	A known city precedes an ambiguous word and postal digits.
+chapter	See Chapter IV.	See Chapter four.	An explicit chapter label calls for a cardinal.
+chapter	Read chapter IX before class.	Read chapter nine before class.	A lowercase label can introduce a written uppercase numeral.
+chapter	CHAPTER XLII	CHAPTER forty-two	Use canonical subtractive notation, preserving the label.
+chapter	Chapter I: Arrival	Chapter one: Arrival	A delimited first chapter is not the first-person pronoun.
+chapter	Chapter XIX follows Chapter XVIII.	Chapter nineteen follows Chapter eighteen.	Two independent chapter cues can occur together.
+chapter	In Chapter XCIV, the story ends.	In Chapter ninety-four, the story ends.	More than one subtractive pair can be valid.
+control	We sold 900 sq ft of storage.	We sold nine hundred square feet of storage.	The quantity is not a modifier.
+control	The apartment measures 900 sq ft.	The apartment measures nine hundred square feet.	The noun before an area is not an attributive cue.
+control	The room is 15 sq. m. in total.	The room is fifteen square meters in total.	An internal abbreviation period is not a full stop.
+control	The patch spans 2 sq mi.	The patch spans two square miles.	A meter alias cannot take the prefix of a mile.
+control	We measured 500 kB/s and 1 TB/s.	We measured five hundred kilobytes per second and one terabyte per second.	Existing byte units remain unchanged.
+control	The value was 4 kb/s/s and 1 Tbps/min.	The value was 4 kb/s/s and 1 Tbps/min.	Chained denominators remain literal.
+control	Skip 2 Tb/slot and 4 kb//s.	Skip 2 Tb/slot and 4 kb//s.	Unknown or missing components do not expose a number.
+control	SKU 09Tb.	S K U zero nine T B.	A labelled product is not a quantity.
+control	We need 5 kg - 2 kg = 3 kg.	We need five kilograms - two kilograms equals three kilograms.	An equation is not a range.
+control	Use 5 kg–10 lb.	Use five kilograms-ten pounds.	Keep the existing mixed-unit reading without assuming an interval.
+control	Use -1 kg–2 kg.	Use minus one kilogram-two kilograms.	Do not assume a signed value begins a simple interval.
+control	Use 5–10 kg.	Use five to ten kilograms.	An existing shared unit is not duplicated.
+control	Keep 1 kg-2 kg-3 kg.	Keep 1 kg-2 kg-3 kg.	A chain cannot be rendered as an isolated pair.
+control	Do it IN 20250 steps.	Do it IN twenty thousand two hundred fifty steps.	An ordinary preposition is not an address.
+control	Choose 40000 OR 50000.	Choose forty thousand OR fifty thousand.	A conjunction between counts is not Oregon.
+control	Order ID 00345.	Order I D zero zero three four five.	An ordinary record label still wins.
+control	Call ME 04101.	Call ME four thousand one hundred one.	A number alone does not disambiguate a pronoun.
+control	Portland OR 97201-12.	Portland OR 97201-12.	A truncated postal extension stays intact.
+control	The chapter I read was long.	The chapter I read was long.	The first-person pronoun after chapter is not a number.
+control	Route: IV.	Route: intravenously.	An explicit clinical route is not a chapter.
+control	Appendix IV contains the note.	Appendix IV contains the note.	Do not generalize to other headings.
+control	Chapter IIX is a typo.	Chapter IIX is a typo.	Reject noncanonical subtractive sequences.
+control	Chapter IV-02.	Chapter IV-02.	A chapter subdivision is not a standalone Roman value.
+control	Chapter IV.02 follows.	Chapter IV.02 follows.	Do not expose an unsupported numeric subdivision.
+control	Chapter iv is lowercase.	Chapter iv is lowercase.	Only uppercase numerals qualify.
+control	Chapter CIVIL begins here.	Chapter CIVIL begins here.	Do not read a valid prefix of a word.
+range	The rug covers 5 sq ft–10 sq ft.	The rug covers five square feet to ten square feet.	Recognize repeated two-word area units.
+rate	The trunk carries 2 Tbit/s.	The trunk carries two terabits per second.	The long bit symbol is case-sensitive.
+control	Skip 4 Tbit/s/s.	Skip 4 Tbit/s/s.	A long rate spelling cannot take a second denominator.
+control	Keep 5 kg-10 kg-15.	Keep 5 kg-10 kg-15.	A missing final unit cannot turn a chain into a valid pair.
+control	Keep 5 kg-10 kg/slot.	Keep 5 kg-10 kg/slot.	A malformed right endpoint cannot be partially rendered.
+control	We tested 1.0 kg - 1.00 kg.	We tested one point zero kilogram - one point zero zero kilogram.	Equal endpoints are not an interval and absolute one takes singular agreement.
+control	We need 1 kg - 2 kg = -1 kg.	We need one kilogram - two kilograms equals minus one kilogram.	Even ascending terms inside an equation are not an interval.
+control	The chapter I'm reading is short.	The chapter I'm reading is short.	A contraction uses the first-person pronoun.
+control	Chapter IV:02.	Chapter IV:02.	A colon before a subdivision is not terminal punctuation.
+control	Chapter IV(a).	Chapter IV(a).	A parenthetical subdivision is outside the chapter rule.
+control	The office covers 2 sq km.	The office covers two square kilometers.	Do not collapse square kilometers to square meters.

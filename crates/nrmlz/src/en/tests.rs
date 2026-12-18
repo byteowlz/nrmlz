@@ -131,6 +131,14 @@ fn preserved_content_and_public_stages() {
     );
     assert_eq!(units("2 kg/s").unwrap(), "two kilograms per second");
     assert_eq!(
+        units("2 Mb/s, 3 Gb/s/s").unwrap(),
+        "two megabits per second, 3 Gb/s/s"
+    );
+    assert_eq!(
+        numbers("ZIP 00012-0045").unwrap(),
+        "ZIP zero zero zero one two zero zero four five"
+    );
+    assert_eq!(
         spell_letters("PDF NASA iPhone").unwrap(),
         "P D F NASA iPhone"
     );

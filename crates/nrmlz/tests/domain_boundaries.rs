@@ -27,6 +27,29 @@ fn german_domain_rule_is_default_only_and_keeps_citation_components() {
 }
 
 #[test]
+fn german_scoped_readings_survive_stream_cuts_and_respect_the_domain_switch() {
+    let source = "Siehe Rs. C-037/08. Befund: RR 118/76. Der Bericht folgt später.";
+    let expected = "Siehe Rechtssache C null drei sieben Strich null acht. Befund: err err einhundertachtzehn zu sechsundsiebzig. Der Bericht folgt später.";
+    assert_eq!(normalize(Lang::De, source), expected);
+    for width in [1, 7, 16] {
+        let mut stream = nrmlz::de::StreamNormalizer::new();
+        let mut out = String::new();
+        for part in source.chars().collect::<Vec<_>>().chunks(width) {
+            out.push_str(&stream.push(&part.iter().collect::<String>()));
+        }
+        out.push_str(&stream.flush(""));
+        assert_eq!(out, expected, "chunk width {width}");
+    }
+    for profile in [
+        Profile::REFERENCE,
+        Profile::NRMLZ.without(Fix::DomainReadings),
+    ] {
+        let out = normalize_with(Lang::De, source, profile, None);
+        assert!(!out.contains("Rechtssache") && !out.contains(" zu "));
+    }
+}
+
+#[test]
 fn german_code_extensions_follow_existing_profile_switches() {
     for (fix, input, expected) in [
         (

@@ -2,6 +2,7 @@
 pub(crate) mod amount;
 pub(crate) mod domain;
 mod instrument;
+mod mass_range;
 
 use crate::dose_rate;
 use crate::pyre::{re, LazyRe, Match};
@@ -58,7 +59,8 @@ fn try_normalize(locale: &dyn Rules, text: &str) -> crate::pyre::R<String> {
     let has_concentration = dose_rate::CONCENTRATION.is_match(text)?;
     let has_field = crate::route_field::FIELD.is_match(text)?;
     let has_instrument = instrument::relevant(text)?;
-    if !preserve_addresses && !has_concentration && !has_field && !has_instrument {
+    let has_range = mass_range::relevant(text);
+    if !preserve_addresses && !has_concentration && !has_field && !has_instrument && !has_range {
         return normalize_spans(locale, text);
     }
     let mut protected = crate::protected::ProtectedText::new(text);
@@ -76,6 +78,9 @@ fn try_normalize(locale: &dyn Rules, text: &str) -> crate::pyre::R<String> {
     }
     if has_instrument {
         t = instrument::protect(locale, &t, &mut protected)?.into();
+    }
+    if has_range {
+        t = mass_range::protect(locale, &t, &mut protected)?.into();
     }
     if has_concentration {
         t = dose_rate::CONCENTRATION

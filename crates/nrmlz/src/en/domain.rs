@@ -19,6 +19,17 @@ static CLINICAL_CUE: LazyRe = re!(
     r"\b(?:chart|record|prescription|dose|dosage|route|transcription|report|header|fields?|medication|treatment|medical|clinical)\b",
     "i"
 );
+// The reader treats RN as chat shorthand and dotted APR as April. Require
+// local syntax for competing readings; don't put either in a global word list.
+static CREDENTIAL: LazyRe = re!(r"(?<![\w./-])RN(?=$|[ \t\n,;:!?)]|\.(?!\w))"; needs &["RN"]);
+static ROLE_BEFORE: LazyRe = re!(concat!(
+    r"\b(?:(?i:an|the|our|your)[ \t]+|",
+    r"[A-Z][a-z]+[ \t]+[A-Z][a-z]+,[ \t]+)$"
+));
+static APR: LazyRe = re!(r"(?<![\w./-])APR\.(?!\w)"; needs &["APR."]);
+static RATE_BEFORE: LazyRe = re!(
+    r"(?i)(?:[0-9][ \t]*%[ \t]*|\b(?:percent|fixed|variable|introductory|promotional|penalty|loan|mortgage|card|purchase|the|your|an)[ \t]+)$"
+);
 static DOSAGE_BEFORE: LazyRe = re!(r"[0-9][ \t]*(?:mg|mcg|mL|ml|g|IU)[ \t]+$");
 
 fn citation(m: &Match<'_>, tail: &str) -> Option<String> {
@@ -77,5 +88,15 @@ fn clinical(m: &Match<'_>, tail: &str) -> Option<String> {
 pub(super) fn apply(t: &mut Text) -> R<()> {
     t.recognize_with_tail(&CITATION, true, citation)?;
     t.apply(&CASE, |m| format!("{} versus {}", m.g(1), m.g(2)))?;
-    t.recognize_with_tail(&CLINICAL, true, clinical)
+    t.recognize_with_tail(&CLINICAL, true, clinical)?;
+    t.recognize(&CREDENTIAL, |m| {
+        ROLE_BEFORE.is_match(m.before()).ok()?.then(|| "R N".into())
+    })?;
+    t.recognize_with_tail(&APR, true, |m, tail| {
+        // Leave "the APR. 9 deadline" available to the date recognizer.
+        let next = tail.trim_start().chars().next();
+        let terminal = next.is_none_or(|c| c.is_uppercase() || matches!(c, '"' | ')' | ']'));
+        (terminal && RATE_BEFORE.is_match(m.before()).ok()?)
+            .then(|| "annual percentage rate.".into())
+    })
 }

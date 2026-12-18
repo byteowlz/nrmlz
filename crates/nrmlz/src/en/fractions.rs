@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 use super::{integer, units, words, Text};
 use crate::pyre::{re, LazyRe, Match, Re, R};
 
-const GLYPHS: &str = "¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞";
+pub(super) const GLYPHS: &str = "¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞";
 static SLASH: LazyLock<Re> = LazyLock::new(|| {
     Re::new(&format!(
         r"(?<![\w./])([+-]?)(?:([0-9]+)[ \t]+)?([0-9]+)[ \t]*/[ \t]*([0-9]+)(?:[ \t]*({})(?:/({}))?)?(?![\w/]|[ \t]*/)",
@@ -136,17 +136,18 @@ fn glyph_fraction(s: &str) -> (&'static str, &'static str) {
 }
 
 pub(super) fn apply(t: &mut Text) -> R<()> {
-    t.recognize(&SLASH, |m| {
+    t.recognize_with_tail(&SLASH, true, |m, tail| {
         if !quantity_context(m) {
             return None;
         }
         if m.g(4).bytes().all(|b| b == b'0') {
             return Some(m.all().to_owned());
         }
-        Some(render(m.g(1), m.get(2), m.g(3), m.g(4), m.get(5), m.get(6)))
+        let value = render(m.g(1), m.get(2), m.g(3), m.g(4), m.get(5), m.get(6));
+        Some(value + super::terminal_dot_with_tail(m, tail))
     })?;
-    t.apply(&GLYPH, |m| {
+    t.apply_with_tail(&GLYPH, |m, tail| {
         let (n, d) = glyph_fraction(m.g(3));
-        render(m.g(1), m.get(2), n, d, m.get(4), m.get(5))
+        render(m.g(1), m.get(2), n, d, m.get(4), m.get(5)) + super::terminal_dot_with_tail(m, tail)
     })
 }

@@ -1,0 +1,33 @@
+# class	input	expected	rationale
+unit	The flag takes 1 Mb, not 1 MB.	The flag takes one megabit, not one megabyte.	Lowercase b is a bit; uppercase B is a byte.
+unit	We sent 3Gb and saved 3GB.	We sent three gigabits and saved three gigabytes.	Compact capacity spellings keep the case distinction.
+rate	The link runs at 2.50 Gb/s.	The link runs at two point five zero gigabits per second.	Preserve both fractional digits and a singular denominator.
+rate	Upload 1Mb/s and download 8 MB/s.	Upload one megabit per second and download eight megabytes per second.	Use the written unit, not an inferred scale conversion.
+rate	The logs show 4 Gbps and 2 GBps.	The logs show four gigabits per second and two gigabytes per second.	Do not fold the case of the rate symbol.
+rate	The test reached 1 MBps.	The test reached one megabyte per second.	The rate numerator agrees with one.
+rate	We measured 5–9 Mb/s.	We measured five to nine megabits per second.	An explicit shared rate covers both endpoints.
+rate	A 50-Mb/s link is enough.	A fifty megabit per second link is enough.	A hyphenated numeric modifier uses a singular unit.
+area	The patch covers 1 sq. ft.	The patch covers one square foot.	Retain the sentence stop after the dotted unit.
+area	The floor measures 1,250 sq. ft. in total.	The floor measures one thousand two hundred fifty square feet in total.	An internal abbreviation dot does not end the sentence.
+area	A 240-sq-ft studio opened.	A two hundred forty square foot studio opened.	An explicitly hyphenated attributive measure takes singular foot.
+area	We used 3 sq-ft and 6 sq.ft.	We used three square feet and six square feet.	A hyphen inside the unit alone does not make a modifier.
+area	It covers 12 ft2 and another 7 ft².	It covers twelve square feet and another seven square feet.	Recognize the ASCII exponent beside the Unicode form.
+area	The rug spans 3–5 sq. ft.	The rug spans three to five square feet.	Consume the whole shared area range.
+control	The panel covers 6 sq ft. The badge covers 1 sqft.	The panel covers six square feet. The badge covers one square foot.	Unpunctuated area spellings and the sentence split still work.
+control	We saw 1 ft. and 2 ft.	We saw one foot and two feet.	Ordinary lengths keep their own agreement.
+control	The radio sends 2 Mbps and 1 Gbit/s.	The radio sends two megabits per second and one gigabit per second.	Existing rate spellings retain their exact readings.
+control	Use 1/2 Mb/s.	Use one half of a megabit per second.	A rational quantity retains the complete bit rate.
+control	Use 8 Mb/s/2 and 3 Gb//s.	Use 8 Mb/s/2 and 3 Gb//s.	An extra or missing rate component must not expose a scalar.
+control	A value of 4 Mb/slot was logged.	A value of 4 Mb/slot was logged.	An unsupported denominator stays with its amount.
+control	Skip 2 GBps/s and 4 Mbps/min.	Skip 2 GBps/s and 4 Mbps/min.	A rate cannot acquire a second denominator.
+control	Mb and Gb are labels here.	Mb and Gb are labels here.	Do not expand a symbol by itself.
+control	SKU 08Mb.	S K U zero eight M B.	A labelled product identity wins over a capacity reading.
+area	The trim takes 1/2 sq. ft.	The trim takes one half of a square foot.	A rational area keeps its terminal stop.
+area	We need 1½ sq. ft.	We need one and one half square feet.	A mixed glyph quantity keeps plural agreement and sentence punctuation.
+area	A 1,000-sq.-ft. loft opened.	A one thousand square foot loft opened.	Dotted hyphenated area modifiers consume both abbreviation stops.
+rate	The backup used 2 GB/hr.	The backup used two gigabytes per hour.	An existing unit denominator remains available.
+control	We saw 1/2 Mbps/s and 4 Mb/s+2.	We saw 1/2 Mbps/s and 4 Mb/s+2.	Do not render a fraction or scalar inside a chained rate.
+control	Keep 1 Mb/s/slot, then add 3 Gb.	Keep 1 Mb/s/slot, then add three gigabits.	The invalid rate does not protect a following valid quantity.
+control	Keep 5 Mb / s.	Keep 5 Mb / s.	Unsupported spaces around the slash stay literal.
+control	Skip ½ Gb/s/s and 4 Mb/Mbps.	Skip ½ Gb/s/s and 4 Mb/Mbps.	Neither a fractional quantity nor a known rate name licenses a nested denominator.
+control	We saw 2 Mb/s:7.	We saw 2 Mb/s:7.	The internal colon and digits invalidate a simple rate.

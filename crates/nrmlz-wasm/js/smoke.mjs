@@ -141,9 +141,9 @@ for (const lang of ["de", "en"]) {
 console.log(`ok   ${gold} web gold cases`);
 
 for (const [label, api] of [["nodejs", { normalize }], ["web", web]]) {
-  const sets = ["legal-medical", "citation-identities", "clinical-values", "dose-rates", "record-boundaries", "concentrations", "route-fields", "concentration-limits", "measured-volumes"];
+  const sets = ["legal-medical", "scoped-readings", "citation-identities", "clinical-values", "dose-rates", "record-boundaries", "concentrations", "route-fields", "concentration-limits", "measured-volumes"];
   const localeSets = sets.flatMap(domain => ["de", "en"].map(lang => [lang, domain]));
-  for (const [lang, domain] of [...localeSets, ["en", "network-boundaries"], ["en", "hourly-fields"], ["de", "gazette"], ["de", "code-shapes"], ["en", "reporters"]]) {
+  for (const [lang, domain] of [...localeSets, ["en", "network-boundaries"], ["en", "measurements"], ["en", "state-zip"], ["en", "context-readings"], ["en", "hourly-fields"], ["de", "gazette"], ["de", "code-shapes"], ["en", "reporters"]]) {
     const path = join(here, "../../../tests/gold", `${lang}-${domain}.tsv`);
     let checked = 0;
     let gaps = 0;

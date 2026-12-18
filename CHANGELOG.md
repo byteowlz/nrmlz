@@ -1,24 +1,39 @@
 # Changelog
 
-## Unreleased - German prose dashes
+## 0.3.0 - 2026-12-18
+
+### Highlights and compatibility
+
+- Add six explicit regional locales for Spanish, Italian and Portuguese across the Rust, CLI
+  and WebAssembly interfaces. Update exhaustive Rust matches on `Lang` to handle
+  `Es`, `It` and `Pt` when upgrading.
+- English reads repeated-unit ranges, bit and byte rates, square-area modifiers, selected
+  city/state ZIP endings and Roman chapter numbers in context. Improve initialism plurals,
+  credential and financial abbreviations, and preservation of record and network identifiers.
+- German reads additional letter codes, calendar weeks, labelled EU cases and pressure pairs.
+  The default profile changes; the frozen German `reference` profile does not.
+- Read shared mass ranges in the six regional locales and expand supported legal citations,
+  pressure fields, concentrations and dose rates without inferring missing units.
+
+### German prose dashes
 
 The default German speech profile retains a comma cue for a parenthetical en dash or em dash between words. It no longer loses the break in the typography fold. This does not split a sentence, prescribe silence in milliseconds or change the reference profile. Disable `prose-dashes` to retain the previous reading.
 
-## Unreleased - scoped legal citations and clinical shorthand
+### Scoped legal citations and clinical shorthand
 
 - Read legal citation subdivisions, selected court/statute names, and clinical routes and frequencies
   in the default German and English frontends, with exact doses and identifiers retained in supported forms.
 - Add locale-specific legal and clinical patterns for Spain, Mexico, Argentina, Italy, Portugal, and Brazil.
   The frozen German reference remains unchanged. This is text normalization, not clinical advice.
 
-## Unreleased - English reading improvements and opt-in Dizione compatibility
+### English reading improvements and opt-in Dizione compatibility
 
 - Improve contextual readings of numbers, years, phone numbers and codes, dates and clocks, money,
   unit abbreviations, scores, and ratios. Preserve leading zeros in identifiers and sentence punctuation.
 - Expose an opt-in [Dizione compatibility layer](docs/dizione.md) in Rust and WASM. The extra rewrite
   and typed-token stage is separate from ordinary English normalization and ships no model assets.
 
-## Unreleased - Standard Italian and both Portuguese locales
+### Standard Italian and both Portuguese locales
 
 - Add `it-IT`, `pt-PT`, and `pt-BR` in Rust, CLI and WASM. Portuguese profiles differ in number
   and unit wording, not just the label. Preserve accents, apostrophes, and regional spelling.
@@ -26,7 +41,7 @@ The default German speech profile retains a comma cue for a parenthetical en das
   exact currencies and measures. Keep incomplete decimal and unsupported recognized currency forms literal.
 - Extend the isolated WASM smoke gate to test actual matching Phony Kokoro handoffs in all six locales.
 
-## Unreleased - first regional Spanish normalization slice
+### First regional Spanish normalization slice
 
 - Rust, CLI and WASM accept explicit `es-ES`, `es-MX`, and `es-AR`; no generic Spanish fallback.
 - Read localized cardinals/decimals, full DMY/ISO dates, 24-hour times, and selected currencies and units.
@@ -34,22 +49,22 @@ The default German speech profile retains a comma cue for a parenthetical en das
 - Shared fixtures exercise actual Node and web bindings and an opt-in handoff to matching Phony profiles.
   `just wasm` accepts separate output paths for testing without replacing live packages.
 
-## Unreleased - leading zeros in hyphenated phone/code groups
+### Leading zeros in hyphenated phone/code groups
 
 - Default German identifier-chain handling retains leading zeros in short groups, including phone extensions.
   Long groups already read digit by digit; short groups without leading zeros retain their existing readings.
 - ISO dates retain precedence and two-group ranges are unchanged. Frozen `reference` stays byte-identical.
 - Native and Node/web-WASM regressions cover final, intermediate, zero-only and multiple-leading-zero groups.
 
-## Unreleased - canonical German Unicode input
+### Canonical German Unicode input
 
 - Compose German default input to NFC in Rust before lexicon, speech-style, language-span and rule processing.
   Decomposed umlauts now read like composed ones in native and WASM, including streamed combining marks.
 - `canonical-unicode` is a named profile fix; frozen `reference` remains exact. This is canonical composition,
   not compatibility folding, transliteration or pronunciation respelling. Explicit lexicon output stays final.
-- Adds native and Node/browser-binding regressions; WASM grows from 1,343,384 to 1,468,000 bytes.
+- Add native and Node/browser-binding regressions for canonical input.
 
-## Unreleased - respelling lexicons per TTS engine, user-expandable
+### Respelling lexicons per TTS engine, user-expandable
 
 - `--engine <name>` (config `engine`) applies an engine's respelling lexicon: the list shipped with nrmlz
   (`pocket-bilingual`) plus the user layer `~/.config/nrmlz/lexicons/<engine>/<lang>.toml`, later wins. Any engine
@@ -60,19 +75,32 @@ The default German speech profile retains a comma cue for a parenthetical en das
 - `--lexicon` is repeatable; files apply on top of the engine lists. Library: `Lexicon::merge`,
   `nrmlz::lexicon::shipped`, `SHIPPED_ENGINES`.
 
-## Unreleased - a.m. marker reads "ae emm"
+## 0.2.4 - 2026-11-09
+
+- Add one context decision for plain integer runs. Phone/identifier cues read digits (`My phone number is
+  46255577782`, `Telefonnummer 462555`); amount cues read a cardinal (`46255577782 Stück`, `... units`).
+  Without a cue, existing behaviour is unchanged: English long numbers stay amounts, German long numbers keep
+  their digit fallback. New German `number-context` deviation class; reference profile unaffected.
+- Group space-separated digit runs under `--phone-chunks` (both languages).
+- English gold is unchanged; local WER moves to **17.12%** (57 labelled + 42 unjudged) and German to **18.45%**
+  (44 + 12). No new API grading. German gold remains 180/180 and reference parity 15,694/15,694.
+
+The following earlier changes were already present in the 0.2.4 source tree. The final
+0.2.4 defaults supersede intermediate opt-in settings described below.
+
+### a.m. marker reads "ae emm"
 
 - With `letter_names`, the English a.m. marker ("A M" from "a.m."/"AM") is spoken "ae emm" instead of "A em".
   Owner choice; respelling tuner run 7 (Parakeet Ultra, 24 renders each): "ae emm" 88%, "A em" 83%.
   A lone A keeps its rules (article, "ay" after another letter); default output unchanged.
 
-## Unreleased - p.m. marker reads "pe em"
+### p.m. marker reads "pe em"
 
 - With `letter_names`, the English p.m. marker ("P M" from "p.m."/"PM") is spoken "pe em" instead of "pee em".
   Owner choice by ear in the TTS playground; respelling tuner run 6 (Parakeet Ultra, 24 renders each) scores
   "pe em" 100%, the same as "pee em". A lone P elsewhere stays "pee"; default output unchanged.
 
-## Unreleased - phone numbers as one sentence per digit group
+### Phone numbers as one sentence per digit group
 
 - Speech style `phone_chunks` (`--phone-chunks`, config `phone_chunks`): English and German phone numbers are
   spoken as one sentence per digit group, "four one five. Five five five. Zero one nine nine, before Friday."
@@ -80,7 +108,7 @@ The default German speech profile retains a comma cue for a parenthetical en das
   measured EN 46% vs 8% and DE 83% vs 75% against the number as one chunk. Years, prices and plain counts are
   not matched; German needs a leading 0 or +49 and 8-14 digits. Default output unchanged.
 
-## Unreleased - letter runs: "ay" after another letter
+### Letter runs: "ay" after another letter
 
 - In English letter runs, "A" stays "A" only as the first letter; after another letter it is spoken "ay"
   ("UA" -> "you ay", "CIA" -> "see eye ay"). "I" stays only on its own. Measured with the respelling tuner:
@@ -88,7 +116,7 @@ The default German speech profile retains a comma cue for a parenthetical en das
 - The letter-name pass now maps whole runs of standalone capitals, so both rules apply to normaliser-spelled
   initialisms too ("U S" -> "you es").
 
-## Unreleased - opt-in speech styles and a.m./p.m. sentence boundary
+### Opt-in speech styles and a.m./p.m. sentence boundary
 
 - Add `SpeechStyle` with two opt-in passes and `normalize_styled`; `normalize_with` and all default output are
   unchanged (gold corpora identical):
@@ -102,7 +130,7 @@ The default German speech profile retains a comma cue for a parenthetical en das
   not a weekday or month now keeps the sentence boundary.
 - Config keys `letter_names` and `code_digits`.
 
-## Unreleased - Pocket bilingual TTS lexicons
+### Pocket bilingual TTS lexicons
 
 - Add `crates/nrmlz/lexicons/pocket-bilingual/{de,en}.toml`: model-specific respellings for the Foxline
   bilingual Pocket TTS model, which reads "Okay"/"OK" as "okah". German: Okay/OK/O.K. -> "Okeh";
@@ -110,7 +138,7 @@ The default German speech profile retains a comma cue for a parenthetical en das
 - `tests/pocket_lexicon.rs` pins the regression sentences, including sentence-final "O.K." and words that
   must stay untouched ("Token", "okayish").
 
-## Unreleased - lexicon terms keep a sentence-final dot
+### Lexicon terms keep a sentence-final dot
 
 - A lexicon term ending in "." ("O.K.", "usw.") used to swallow the dot even where it also ended the
   sentence: "That is O.K." became "That is O K" and "That's O.K. Then we go." merged into one sentence,
@@ -125,7 +153,7 @@ The default German speech profile retains a comma cue for a parenthetical en das
 - Found while adding an "O.K." -> "O K" TTS lexicon entry; tests cover end of text, closing quotes,
   mid-sentence, following "?" and ",", English sentence starters and the German noun case.
 
-## Unreleased - typography folding is the default
+### Typography folding is the default
 
 - Make TTS-safe typography folding the **default** for the nrmlz profile, in `normalize_de`, `normalize_en` and
   `normalize_with`: `„“”‘’«»‹›` -> straight quotes, `–—−` -> `-`, `…` -> `...`, non-breaking spaces -> space,
@@ -138,7 +166,8 @@ The default German speech profile retains a comma cue for a parenthetical en das
   quotes against 0.026-0.043 folded, on the same clips. A 4k SentencePiece model has no piece for `„`, so it
   arrived as three `<0x..>` byte tokens and the quoted span was mispronounced or dropped.
 - `--tts-safe` on the CLI remains as an explicit no-op switch; folding is already on.
-## Unreleased - TTS-safe typography
+
+### TTS-safe typography
 
 - Add opt-in `tts_safe` folding plus `--tts-safe`: `„“”‘’«»` -> straight quotes, `–—−` -> `-`,
   `…` -> `...`, non-breaking and zero-width spaces folded or dropped. Default normalisation output is
@@ -149,16 +178,6 @@ The default German speech profile retains a comma cue for a parenthetical en das
   Folding is a front-end concern, not number normalisation, so it stays separate and explicit.
 - Tests cover quote/dash/space folding, idempotence, untouched numbers and letters, absence of
   fallback-prone characters, and that `normalize_de` output keeps typography.
-
-## 0.2.4 - 2026-11-09
-
-- Add one context decision for plain integer runs. Phone/identifier cues read digits (`My phone number is
-  46255577782`, `Telefonnummer 462555`); amount cues read a cardinal (`46255577782 Stück`, `... units`).
-  Without a cue, existing behaviour is unchanged: English long numbers stay amounts, German long numbers keep
-  their digit fallback. New German `number-context` deviation class; reference profile unaffected.
-- Group space-separated digit runs under `--phone-chunks` (both languages).
-- English gold is unchanged; local WER moves to **17.12%** (57 labelled + 42 unjudged) and German to **18.45%**
-  (44 + 12). No new API grading. German gold remains 180/180 and reference parity 15,694/15,694.
 
 ## 0.2.3 - 2026-11-08
 

@@ -354,12 +354,14 @@ fn number(m: &Match<'_>) -> String {
 
 /// Expand structured numbers without interpreting markup or addresses.
 pub fn numbers(text: &str) -> R<String> {
-    let mut t = Text::new(&ascii_decimals(text));
+    let mut t = Text::new(ascii_decimals(text));
     super::records::apply(&mut t)?;
+    super::postal::zip_codes(&mut t)?;
     super::identifiers::explicit(&mut t)?;
     super::network::apply(&mut t)?;
     super::identifiers::versions(&mut t)?;
     super::clinical::apply(&mut t)?;
+    super::units::structured(&mut t)?;
     super::fractions::apply(&mut t)?;
     super::dates::apply(&mut t)?;
     phones(&mut t)?;

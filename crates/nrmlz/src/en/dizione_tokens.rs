@@ -265,6 +265,18 @@ impl Tokenizer {
         fresh: bool,
         is_word: &impl Fn(&str) -> bool,
     ) -> crate::pyre::R<Vec<Word>> {
+        // The reader already applies the phonological plural to spelled
+        // possessives. Use that same suffix key for plurals, keeping raw exact.
+        if let Some(stem) = raw
+            .strip_suffix("'s")
+            .or_else(|| raw.strip_suffix('s'))
+            .filter(|stem| super::abbreviations::inflected_initialism(stem))
+        {
+            return Ok(vec![Word {
+                spell: true,
+                ..Word::new(&format!("{}'s", stem.to_ascii_lowercase()), raw)
+            }]);
+        }
         let text = raw.to_lowercase();
         if let Some(chat) = self
             .chat

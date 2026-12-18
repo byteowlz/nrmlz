@@ -1,0 +1,33 @@
+# locale	written	spoken	gate	rationale
+es-ES	La masa varía de 2–4 mg.	La masa varía de dos a cuatro miligramos.	phony	Do not repeat the introductory preposition.
+es-ES	0,05 – 0,10 µg.	cero coma cero cinco a cero coma uno cero microgramos.	phony	Keep both fractional zeros and read the shared unit once.
+es-MX	La muestra pesa de 3-5 g.	La muestra pesa de tres a cinco gramos.	phony	A single hyphen connects unpadded endpoints.
+es-MX	0.50–1.25 mg.	cero punto cinco cero a uno punto dos cinco miligramos.	phony	Mexican decimal points and the written precision on each side.
+es-AR	Masa: 1–21 kg.	Masa: uno a veintiún kilogramos.	phony	Only the final endpoint directly modifies the masculine noun.
+es-AR	0,8–1 mg.	cero coma ocho a un miligramo.	phony	An integer upper endpoint of one takes a singular noun.
+it-IT	La massa varia da 2–4 mg.	La massa varia da due a quattro milligrammi.	phony	Keep da from the carrier; supply only the interval connector.
+it-IT	0,20-0,25 μg.	zero virgola due zero a zero virgola due cinque microgrammi.	phony	Greek mu and trailing precision.
+pt-PT	A massa varia de 16 – 19 kg.	A massa varia de dezasseis a dezanove quilogramas.	phony	European Portuguese cardinals on both sides.
+pt-PT	0,5–1 g.	zero vírgula cinco a um grama.	phony	One gram is masculine and singular.
+pt-BR	A massa varia de 16–19 kg.	A massa varia de dezesseis a dezenove quilogramas.	phony	Brazilian cardinals on both sides.
+pt-BR	0,010–0,02mcg.	zero vírgula zero um zero a zero vírgula zero dois microgramas.	phony	Compact microgram spelling and unequal fractional lengths.
+*	1 – – 2 mg; 3–4– mg; 5– mg.	1 – – 2 mg; 3–4– mg; 5– mg.	text	Spaced double separators and missing right endpoints must not expose scalars.
+*	3–4 mgx; 3–4 mg–5; 2 mg–4 mg.	3–4 mgx; 3–4 mg–5; 2 mg–4 mg.	text	Attached extensions, trailing endpoints and repeated units are outside this grammar.
+*	1 500–2 500 mg; 3−5 g; 2—4 mg.	1 500–2 500 mg; 3−5 g; 2—4 mg.	text	No grouping, mathematical minus or em dash as a range separator.
+es-ES	2–4 gatos; 2–4 mL; 3–5 mg; 6 mg/2 mL.	dos–cuatro gatos; dos–cuatro mililitros; tres a cinco miligramos; seis miligramos por dos mililitros.	text	An initial g in prose is not grams; retain existing non-mass and concentration behavior.
+es-MX	0.10–0.1 g; 0.20–0.201 g.	0.10–0.1 g; cero punto dos cero a cero punto dos cero uno gramos.	text	Reject equal values regardless of scale and compare unequal tails without rounding.
+*	1 lb–4 kg; 1 cm–4 mg; 3 mL – 6 g.	1 lb–4 kg; 1 cm–4 mg; 3 mL – 6 g.	text	An explicit different unit rules out shared mass.
+*	− 2–4 mg; + 2–4 mg; 2–4 mg#7.	− 2–4 mg; + 2–4 mg; 2–4 mg#7.	text	Spaced signs and identifier extensions remain literal.
+es-ES	Son 5. 1–2 mg — nota.	Son cinco. uno a dos miligramos — nota.	text	Neither a previous sentence nor a following prose dash joins the interval.
+*	001–004 mg.	001–004 mg.	text	Neither padded endpoint is a quantity.
+*	2–4–6 mg.	2–4–6 mg.	text	No partial pair from a chain.
+*	02–4 mg; 2–04 mg; 1 - 3 – 5 g.	02–4 mg; 2–04 mg; 1 - 3 – 5 g.	text	One padded endpoint or another separator invalidates the interval.
+*	3 g – 5 mg; 1mg–2g; 2 mg–4 mL.	3 g – 5 mg; 1mg–2g; 2 mg–4 mL.	text	Do not convert or reconcile separate units.
+*	3––5 mg; 1..2–4 g; 2–,5 mg; 1–2, mg.	3––5 mg; 1..2–4 g; 2–,5 mg; 1–2, mg.	text	Broken separators and incomplete decimal parts remain literal.
+*	8–3 mg; 4–4 g; −1–2 kg; <2–4 mg.	8–3 mg; 4–4 g; −1–2 kg; <2–4 mg.	text	Not a strictly increasing pair of unsigned endpoints.
+*	ID7–9mg; 2–4 mg-X; 2–4mg/v2; 2–4mgA.	ID7–9mg; 2–4 mg-X; 2–4mg/v2; 2–4mgA.	text	Do not detach identifiers from either edge.
+*	2–4 mg/kg/min; 2–4 mg / 5 mL; 1/2–4 mg.	2–4 mg/kg/min; 2–4 mg / 5 mL; 1/2–4 mg.	text	Rates, concentrations and fractions are not simple mass intervals.
+*	0.5–1,5 mg; 0,5–1.5 mg.	0.5–1,5 mg; 0,5–1.5 mg.	text	One endpoint is foreign in every locale.
+es-MX	1,500–2,500 mg.	1,500–2,500 mg.	text	Do not guess grouping versus a foreign decimal.
+pt	1.500–2.500 mg.	1.500–2.500 mg.	text	Dotted grouping is outside the ungrouped interval grammar.
+it-IT	2–04 mg; 3–5 mg; 7 g.	2–04 mg; tre a cinque milligrammi; sette grammi.	text	A rejected interval must not suppress a valid neighbor.

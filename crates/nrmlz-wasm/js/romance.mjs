@@ -14,6 +14,7 @@ const suites = [
   ["Regional dose rates", "romance-dose-rates", ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"]],
   ["Regional route fields", "romance-route-fields", ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"]],
   ["Regional measured volumes", "romance-measured-volumes", ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"]],
+  ["Regional mass ranges", "romance-mass-ranges", ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"]],
   ["Regional concentration limits", "romance-concentration-limits", ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"]],
   ["Regional concentrations", "romance-concentrations", ["es-ES", "es-MX", "es-AR", "it-IT", "pt-PT", "pt-BR"]],
 ];

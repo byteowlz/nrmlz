@@ -35,6 +35,9 @@ and `dezesseis` in `pt-BR`; `2 km` reads `dois quilómetros` and `dois quilômet
 - `%`, `km/h`, `km`, `m`, `cm`, `mm`, `kg`, `g`, `mg`, `l`/`L`, `ml`/`mL`, `h`, `min`, `s`,
   `°C` and `°F`. Typed integer amounts use singular/plural and applicable gender (`un'ora`, `duas horas`).
   Typed decimal units use a standalone decimal reading and plural unit. Padded money/unit amounts remain literal.
+- For a mass range, write two increasing, unsigned, ungrouped amounts separated by a hyphen
+  or en dash and one shared unit (`kg`, `g`, `mg`, `µg`, `μg` or `mcg`). The connector is `a`:
+  Italian `2–4 mg` → `due a quattro milligrammi`, Portuguese `0,5–1 g` → `zero vírgula cinco a um grama`.
 
 The shared Spanish/Italian/Portuguese recognizer preserves invalid or unsupported **recognized candidates**
 whole. This includes ambiguous ranges, partial/invalid dates, incomplete decimals, and common URLs and emails.

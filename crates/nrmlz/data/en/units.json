@@ -116,6 +116,11 @@
    "square feet",
    0
   ],
+  "ft2": [
+   "square foot",
+   "square feet",
+   0
+  ],
   "ft²": [
    "square foot",
    "square feet",
@@ -686,6 +691,26 @@
    "kilobytes",
    0
   ],
+  "kb": [
+   "kilobit",
+   "kilobits",
+   0
+  ],
+  "Tb": [
+   "terabit",
+   "terabits",
+   0
+  ],
+  "Mb": [
+   "megabit",
+   "megabits",
+   0
+  ],
+  "Gb": [
+   "gigabit",
+   "gigabits",
+   0
+  ],
   "MB": [
    "megabyte",
    "megabytes",
@@ -739,6 +764,36 @@
   "kbit/s": [
    "kilobit per second",
    "kilobits per second",
+   0
+  ],
+  "kBps": [
+   "kilobyte per second",
+   "kilobytes per second",
+   0
+  ],
+  "TBps": [
+   "terabyte per second",
+   "terabytes per second",
+   0
+  ],
+  "Tbps": [
+   "terabit per second",
+   "terabits per second",
+   0
+  ],
+  "Tbit/s": [
+   "terabit per second",
+   "terabits per second",
+   0
+  ],
+  "MBps": [
+   "megabyte per second",
+   "megabytes per second",
+   0
+  ],
+  "GBps": [
+   "gigabyte per second",
+   "gigabytes per second",
    0
   ],
   "Mbps": [

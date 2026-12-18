@@ -8,7 +8,7 @@ static ISBN: LazyRe = re!(
     "i"
 );
 static CODE: LazyRe = std::sync::LazyLock::new(|| {
-    let labels = r"PIN|ZIP(?:[ \t]+code)?|postal[ \t]+code|serial(?:[ \t]+(?:number|no\.?))?|license[ \t]+plate|VIN|part[ \t]+(?:number|code)|product[ \t]+code|ID|identifier|SKU";
+    let labels = r"PIN|postal[ \t]+code|serial(?:[ \t]+(?:number|no\.?))?|license[ \t]+plate|VIN|part[ \t]+(?:number|code)|product[ \t]+code|ID|identifier|SKU";
     Re::with_flags(
         &format!(
             r"\b({labels})(?=[ \t:#0-9])([ \t]*(?::|#)?[ \t]*(?:(?:is|was)[ \t]+)?)(?=[\w./:_-]*[0-9])({COMPACT}){END}"
@@ -16,6 +16,29 @@ static CODE: LazyRe = std::sync::LazyLock::new(|| {
         "i",
     )
 });
+// A chapter cue does not make an arbitrary Roman-looking prefix a number.
+// Capture subdivisions too so product/quantity rules cannot rewrite the suffix.
+static CHAPTER: LazyRe = re!(
+    r"(?<![\w/-])((?i:chapter))[ \t]+([IVXLCDM]+)(?![A-Za-z])((?:[-–—/_]|\.(?=\w)|:(?=[0-9])|\(\w+\)|\w)*)"
+);
+
+fn chapter(m: &crate::pyre::Match<'_>) -> Option<String> {
+    let raw = m.g(2);
+    if !m.g(3).is_empty() {
+        return Some(m.all().into());
+    }
+    // "The chapter I read" is prose. Only accept I at a field boundary.
+    if raw == "I"
+        && m.after()
+            .trim_start_matches([' ', '\t'])
+            .starts_with(|c: char| c.is_alphanumeric() || matches!(c, '\'' | '’'))
+    {
+        return None;
+    }
+    let value = crate::roman::roman_value(raw)?;
+    Some(format!("{} {}", m.g(1), words::cardinal(value)))
+}
+
 static VERSION: LazyRe = re!(
     r"\b(v|version)\.?[ \t]*([0-9]+(?:\.[0-9]+)+)(?:[+-]([A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*))?(?!\w|\.[0-9])",
     "i"
@@ -87,6 +110,7 @@ pub(super) fn separated_code(value: &str, digitwise: bool) -> Option<String> {
 }
 
 pub(super) fn explicit(t: &mut Text) -> R<()> {
+    t.recognize(&CHAPTER, chapter)?;
     t.apply(&ISBN, |m| {
         let kind = m
             .get(1)
@@ -98,9 +122,7 @@ pub(super) fn explicit(t: &mut Text) -> R<()> {
     t.apply(&CODE, |m| {
         let key = m.g(1).to_ascii_uppercase();
         let value = m.g(3);
-        if (matches!(key.as_str(), "PIN" | "ZIP" | "VIN")
-            || key.starts_with("ZIP ")
-            || key.starts_with("POSTAL "))
+        if (matches!(key.as_str(), "PIN" | "VIN") || key.starts_with("POSTAL "))
             && value.contains(['/', ':', '_', '.'])
         {
             return m.all().into();

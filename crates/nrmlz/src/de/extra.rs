@@ -13,6 +13,7 @@ use std::sync::LazyLock;
 
 use crate::pyre::{re, LazyRe, Match, Re, R};
 use crate::pystr::{capitalize, small_int};
+pub(super) use crate::roman::roman_value;
 
 use super::abbreviations::letter_name;
 use super::markup::{domain, tld_name};
@@ -238,8 +239,6 @@ static ROMAN_KEYWORD: LazyRe = re!(concat!(
     r"[ \t]+([IVXLCDM]{1,10})(?![\w])"
 ));
 static ROMAN_REGNAL: LazyRe = re!(r"\b([A-ZÄÖÜ][a-zäöüß]{2,})[ \t]+([IVX]{1,6})(\.)?(?![\wÀ-ɏ])");
-static ROMAN_VALID: LazyRe =
-    re!(r"\AM{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})\Z");
 static WORD_BEFORE_NAME: LazyRe = re!(r"(\w+)[ \t]+$");
 static SENTENCE_GOES_ON: LazyRe = re!(r"\A[ \t]+[a-zäöüß]");
 
@@ -302,32 +301,6 @@ const NOT_NAMES: &[&str] = &[
     "Formel",
     "Kapitel",
 ];
-
-pub(super) fn roman_value(s: &str) -> Option<u64> {
-    if s.is_empty() || !ROMAN_VALID.is_match(s).ok()? {
-        return None;
-    }
-    let val = |c| match c {
-        'I' => 1,
-        'V' => 5,
-        'X' => 10,
-        'L' => 50,
-        'C' => 100,
-        'D' => 500,
-        _ => 1000,
-    };
-    let chars: Vec<u64> = s.chars().map(val).collect();
-    // subtractive notation: a smaller value before a larger one counts negative (IV, XC)
-    let mut exact = 0i64;
-    for (i, &v) in chars.iter().enumerate() {
-        if chars.get(i + 1).is_some_and(|&n| n > v) {
-            exact -= v as i64;
-        } else {
-            exact += v as i64;
-        }
-    }
-    (exact > 0).then_some(exact as u64)
-}
 
 fn fraction_value(c: char) -> (u64, u64) {
     match c {

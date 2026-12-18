@@ -241,7 +241,7 @@ dependencies = [
 
 [[package]]
 name = "difftest"
-version = "0.2.4"
+version = "0.3.0"
 dependencies = [
  "nrmlz",
  "serde",
@@ -425,7 +425,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "nrmlz"
-version = "0.2.4"
+version = "0.3.0"
 dependencies = [
  "fancy-regex",
  "nrmlz-prosody",
@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "nrmlz-cli"
-version = "0.2.4"
+version = "0.3.0"
 dependencies = [
  "clap",
  "config",
@@ -454,14 +454,14 @@ dependencies = [
 
 [[package]]
 name = "nrmlz-prosody"
-version = "0.2.4"
+version = "0.3.0"
 dependencies = [
  "wasm-bindgen",
 ]
 
 [[package]]
 name = "nrmlz-wasm"
-version = "0.2.4"
+version = "0.3.0"
 dependencies = [
  "js-sys",
  "nrmlz",

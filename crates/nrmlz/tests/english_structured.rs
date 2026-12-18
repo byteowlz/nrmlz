@@ -28,6 +28,19 @@ fn english_spans_and_lexicons_keep_their_boundaries() {
         "Hier: [en]PIN zero seven two four and version eight point zero two[/en] fertig."
     );
     let mut lex = Lexicon::new();
+    lex.insert("FIELD", "Boston, MA 02108-0042; 1 Mb/s; 42 sq. ft.");
+    assert_eq!(
+        nrmlz::normalize_with(Lang::En, "FIELD and 2 Gb.", Profile::NRMLZ, Some(&lex)),
+        "Boston, MA 02108-0042; 1 Mb/s; 42 sq. ft. and two gigabits."
+    );
+    lex.insert(
+        "LITERAL",
+        "Chapter IV, 5 kg-10 kg, Portland OR 97201, 2 Tbps",
+    );
+    assert_eq!(
+        nrmlz::normalize_with(Lang::En, "LITERAL and 3 kb/s.", Profile::NRMLZ, Some(&lex)),
+        "Chapter IV, 5 kg-10 kg, Portland OR 97201, 2 Tbps and three kilobits per second."
+    );
     lex.insert("TOKEN", "PIN 0724, v8.02 and ½");
     assert_eq!(
         nrmlz::normalize_with(Lang::En, "TOKEN", Profile::NRMLZ, Some(&lex)),
@@ -52,6 +65,15 @@ fn ordinary_words_with_label_prefixes_are_not_ids() {
 
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(128))]
+
+    #[test]
+    fn state_zip_preserves_every_digit(main in "[0-9]{5}", ext in "[0-9]{4}") {
+        let input = format!("Boston, MA {main}-{ext}.");
+        let expected = format!("Boston, Massachusetts {} {}.", nrmlz::num::en::digits(&main), nrmlz::num::en::digits(&ext));
+        let got = normalize(Lang::En, &input);
+        prop_assert_eq!(&got, &expected);
+        prop_assert_eq!(normalize(Lang::En, &got), expected);
+    }
 
     #[test]
     fn pin_preserves_every_digit(digits in "[0-9]{1,18}") {

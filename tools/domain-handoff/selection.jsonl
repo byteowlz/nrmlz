@@ -17,3 +17,8 @@
 {"suite":"en-measured-volumes","select":[1,2,3],"sha256":"8a711a1c9df38557003cea5557851c552e0529990ad681b1dd8424b3d24140b3"}
 {"suite":"en-reporters","select":[1,2,3,4,5],"sha256":"29902a75ea2aa8f5fb98d35458001665b088a8ab2d475a26734532c32eadc918"}
 {"suite":"en-route-fields","select":[1,2,3],"sha256":"38c2c350c7a78af47b162c92ef799045087f83e32cdd16f8cc8d5a9cbba4b135"}
+{"suite":"de-scoped-readings","select":[1,2,3,4,5,6,7,8,9,25,28],"sha256":"8a1b44606250b6fdd469bba8b345164571945f77940cf5deded421899ed94924"}
+{"suite":"en-scoped-readings","select":[1,2,3,4,5,6,7,8,18,19],"sha256":"0ec92e405706cad0bbd735abe7b032b1e0894521afcc26bbb7362a90e7b90dae"}
+{"suite":"en-measurements","select":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,24,25,26,27],"sha256":"eae4a3e48bb8feffb54ad5375844793b3c78efd3c5dfde72cc7a64c6e01e9906"}
+{"suite":"en-state-zip","select":[1,2,3,4,5,6,7,8,9,22,23],"sha256":"e449bf530bfb8331fa842f0abaab350c4c675b31a0d1ad941aa8e98085c1f934"}
+{"suite":"en-context-readings","select":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,61,62],"sha256":"5376a6f58b8b62db48f2d9dbdd99a9e8ce3bb4156fbf2273248c4cdbcf17de26"}

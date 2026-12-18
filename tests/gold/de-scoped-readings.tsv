@@ -1,0 +1,30 @@
+# class	input	expected	rationale
+medical	Befund: RR 118/76, Puls 62.	Befund: err err einhundertachtzehn zu sechsundsiebzig, Puls zweiundsechzig.	Keep the label and the pressure relation without inventing a unit.
+medical	Vitalwerte: RR 087 / 060.	Vitalwerte: err err null acht sieben zu null sechs null.	Preserve both padded integer fields.
+medical	Der Messwert ist RR 124/81 mmHg.	Der Messwert ist err err einhundertvierundzwanzig zu einundachtzig Millimeter Quecksilbersäule.	The pressure unit licenses a pair in prose.
+medical	RR: 16/10 kPa.	err err: sechzehn zu zehn Kilopascal.	No unit conversion or inferred interpretation of the values.
+medical	RR 112/68.	err err einhundertzwölf zu achtundsechzig.	An isolated field with the label and a pair keeps the relation.
+legal	Siehe Rs. C-037/08.	Siehe Rechtssache C null drei sieben Strich null acht.	Keep the court code and each zero in the serial and year.
+legal	Die Rs. T‑42/19 ist vermerkt.	Die Rechtssache T zweiundvierzig Strich neunzehn ist vermerkt.	Accept a nonbreaking hyphen without splitting the sentence after the label.
+legal	Rs. C-72/23 P.	Rechtssache C zweiundsiebzig Strich dreiundzwanzig P.	A separate appeal marker is a letter, not part of the year.
+legal	Rs. C-9/01 PPU.	Rechtssache C neun Strich null eins P P U.	Keep a recognized procedure marker separate.
+control	Gerät RR 12/24.	Gerät err err zwölf vierundzwanzig.	A product designation supplies no pressure cue.
+control	RR ist ein Kürzel.	err err ist ein Kürzel.	The letters alone do not describe a measurement.
+control	Befund: RR 118/76/55.	Befund: RR 118/76/55.	Do not truncate a three-field observation.
+control	RR 118//76 mmHg.	RR 118//76 mmHg.	Do not silently remove an empty component.
+control	RR 118/76 psi.	RR 118/76 psi.	No unsupported unit conversion or partial expansion.
+control	RR 118/76 mmHg/min.	RR 118/76 mmHg/min.	An extended unit is not a plain pressure.
+control	Befund: RR 118/76X.	Befund: RR 118/76X.	A suffix invalidates the pair.
+control	Die Kennung C-123/44 bleibt.	Die Kennung zeh eins zwei drei vierundvierzig bleibt.	No case interpretation without the explicit label.
+control	Rs. X-023/04.	Rs. X-023/04.	An unknown register stays opaque.
+control	Rs. C-137/21/07.	Rs. C-137/21/07.	An extra slash component must not be detached.
+control	Rs. T-137/21 / 07.	Rs. T-137/21 / 07.	A spaced continuation invalidates the whole citation.
+control	Rs. C-137/2021.	Rs. C-137/2021.	Do not shorten or guess a four-digit year.
+control	Rs. C-137/21-X9.	Rs. C-137/21-X9.	An attached locator is not a procedure marker.
+control	Rs. C-137/21 P(R).	Rs. C-137/21 P(R).	Do not accept a prefix of a compound suffix.
+control	Rs. C-137/21+02.	Rs. C-137/21+02.	Keep a numeric extension opaque.
+medical	RR 123/77mmHg.	err err einhundertdreiundzwanzig zu siebenundsiebzig Millimeter Quecksilbersäule.	The explicit unit can touch the second integer.
+control	RR 123/77 mmHg / min.	RR 123/77 mmHg / min.	Do not strip a spaced denominator.
+control	Rs. C-137/21?rev=02.	Rs. C-137/21?rev=02.	A query is part of an unsupported locator.
+legal	Rs. C-14/05?	Rechtssache C vierzehn Strich null fünf?	A sentence question mark is not a locator.
+control	Rs. C-005/07 XYZ.	Rs. C-005/07 XYZ.	Unknown procedure codes stay together with the identity.

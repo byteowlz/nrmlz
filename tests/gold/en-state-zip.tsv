@@ -1,0 +1,32 @@
+# class	input	expected	rationale
+postal	Send it to 17 Fox St., Boston, MA 02108-0042.	Send it to seventeen Fox Street, Boston, Massachusetts zero two one zero eight zero zero four two.	Street expansion and both ZIP fields retain their independent readings.
+postal	Portland, OR 97201.	Portland, Oregon nine seven two zero one.	A city and postal digits make OR a state.
+postal	The address ends in Albany, NY 12207.	The address ends in Albany, New York one two two zero seven.	Keep every digit even without leading zeros.
+postal	Boise, ID 83702-0007.	Boise, Idaho eight three seven zero two zero zero zero seven.	A city and comma disambiguate Idaho from the explicit ID label.
+postal	Indianapolis, IN 46204.	Indianapolis, Indiana four six two zero four.	The abbreviation is not a preposition in an address.
+postal	Washington, DC 20001.	Washington, District of Columbia two zero zero zero one.	Recognize the federal district without claiming the ZIP exists.
+postal	Salem MA 01970	Salem Massachusetts zero one nine seven zero	A capitalized locality can precede a conventional unpunctuated address ending.
+postal	NJ 07001-0010	New Jersey zero seven zero zero one zero zero one zero	A standalone state and ZIP field is not a quantity range.
+postal	The label says ZIP code 01002-0009.	The label says ZIP code zero one zero zero two zero zero zero nine.	Keep explicit ZIP labels and all extension digits.
+control	Beacon, NY 12508-009.	Beacon, NY 12508-009.	An incomplete extension cannot be read as a range.
+control	Beacon, NY 12508-0001-02.	Beacon, NY 12508-0001-02.	An extra component invalidates the entire postal candidate.
+control	Beacon, NY 12508/02.	Beacon, NY 12508/02.	Unsupported delimiters must not leave the suffix for generic number rules.
+control	Beacon, NY 12508A.	Beacon, NY 12508A.	Do not strip letters attached to a five-digit prefix.
+control	ZIP code 00123-12.	ZIP code 00123-12.	An explicit ZIP label does not validate a truncated extension.
+control	ZIP 00123-0000-03.	ZIP 00123-0000-03.	Explicit label and extra field stay together.
+control	The ID 00123 is correct.	The I D zero zero one two three is correct.	A generic ID is not a postal address.
+control	Do it IN 20250 steps.	Do it IN twenty thousand two hundred fifty steps.	An uppercase preposition does not establish a location.
+control	We need 40000 OR 50000 items.	We need forty thousand OR fifty thousand items.	An alternative between counts is not Oregon.
+control	We counted 12345 people.	We counted twelve thousand three hundred forty-five people.	Do not reinterpret bare five-digit quantities.
+control	Portland, OR is on the form.	Portland, OR is on the form.	No state-name expansion without a ZIP.
+control	The parcel went to PO Box 0027.	The parcel went to P O Box zero zero two seven.	Existing box identifiers remain digitwise.
+postal	Mail to New York NY 10001.	Mail to New York New York one zero zero zero one.	Preserve distinct city and state fields without a comma.
+postal	The ZIP is 01234.	The ZIP is zero one two three four.	Retain the linking verb in an explicit field.
+control	ZIP code A01234.	ZIP code A01234.	Do not render letters or digits from a malformed labelled code.
+control	ZIP code 00123 0042.	ZIP code 00123 0042.	A space does not license a ZIP extension.
+control	Albany, NY 12207 - 0002.	Albany, NY 12207 - 0002.	Unsupported whitespace around the hyphen stays literal.
+control	Albany, NY 12207.0001.	Albany, NY 12207.0001.	An internal dot is not a sentence boundary.
+control	ID 00123.	I D zero zero one two three.	An ID label without a city is still an identifier.
+control	Give ME 10000 samples.	Give ME ten thousand samples.	An uppercase pronoun is not a state field.
+control	Check, ID 00012 is valid.	Check, I D zero zero zero one two is valid.	Comma-separated prose with a continuing predicate is not an Idaho field.
+control	ZIP code 00123: 2 files.	ZIP code zero zero one two three: two files.	A punctuation colon separates the next quantity from a valid field.

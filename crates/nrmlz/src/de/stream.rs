@@ -20,6 +20,7 @@ pub struct StreamNormalizer {
     rest: String,
     normalize: NormalizeFn,
     english_spans: bool,
+    domain_readings: bool,
     preserve_separator: bool,
 }
 
@@ -41,6 +42,7 @@ impl StreamNormalizer {
             rest: String::new(),
             normalize: Box::new(move |t| super::try_normalize_with(t, profile)),
             english_spans: profile.has(super::Fix::CodeSwitching),
+            domain_readings: profile.has(super::Fix::DomainReadings),
             preserve_separator: profile.has(super::Fix::TidySpaces),
         }
     }
@@ -51,6 +53,7 @@ impl StreamNormalizer {
             rest: String::new(),
             normalize: Box::new(move |t| Ok(f(t))),
             english_spans: true,
+            domain_readings: true,
             preserve_separator: true,
         }
     }
@@ -130,7 +133,8 @@ impl StreamNormalizer {
             );
         }
         // a period after a number is mostly no sentence end either: list number, ordinal ("am 3. Oktober")
-        for rx in [&LIST_PERIOD, &NUMBER_PERIOD] {
+        let cases = self.domain_readings.then_some(&super::domain::EU_CASE);
+        for rx in [&LIST_PERIOD, &NUMBER_PERIOD].into_iter().chain(cases) {
             protected.extend(
                 rx.find_iter(rest)
                     .ok()?

@@ -1,7 +1,7 @@
 //! Exact decimal currency readings. Bare $ means USD and bare ¥ means JPY; qualified codes disambiguate.
 use std::sync::LazyLock;
 
-use super::{ascii_decimals, escape, integer, plain_number, words, Text, UNSIGNED};
+use super::{escape, integer, plain_number, words, Text, UNSIGNED};
 use crate::pyre::{Match, Re, R};
 
 struct Currency {
@@ -312,7 +312,5 @@ pub(super) fn apply(t: &mut Text) -> R<()> {
 
 /// Expand supported monetary tokens without floating-point arithmetic.
 pub fn money(text: &str) -> R<String> {
-    let mut t = Text::new(&ascii_decimals(text));
-    apply(&mut t)?;
-    Ok(t.finish())
+    Text::standalone(text, &[apply])
 }

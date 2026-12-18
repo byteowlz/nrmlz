@@ -74,9 +74,22 @@ pub(super) fn apply(t: &mut Text) -> R<()> {
     Ok(())
 }
 
+// Preserve the stem and suffix as one word for the typed Dizione handoff.
+// Restrict extra stems to known initialisms (not mixed case words or NASA).
+pub(super) fn inflected_initialism(stem: &str) -> bool {
+    (tables::ALWAYS_SPELLED.contains(&stem)
+        || matches!(stem, "EMT" | "RV" | "MP" | "SSD" | "KPI" | "NDA" | "AED"))
+        && !tables::ACRONYM_WORDS.contains(&stem)
+}
+
 pub(super) fn letters(t: &mut Text) -> R<()> {
     t.apply(&CAPITALS, |m| {
         let w = m.g(1);
+        if inflected_initialism(w)
+            && (!m.g(2).is_empty() || m.after().starts_with("'s") || m.after().starts_with("’s"))
+        {
+            return m.all().to_owned();
+        }
         if tables::ALWAYS_SPELLED.contains(&w) && !tables::ACRONYM_WORDS.contains(&w) {
             format!(
                 "{}{}",

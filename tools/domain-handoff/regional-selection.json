@@ -1,26 +1,26 @@
 {
   "es-ES": {
-    "handoffs": 17,
-    "selectionSha256": "40810eeb4eb91f48c3567496461dcfd1b840109f84d53dd1645daa6679636c2a"
+    "handoffs": 19,
+    "selectionSha256": "e2d090176991e87a3f3ab68f10d5f4424264a43e430be38082c377c1fae0f197"
   },
   "es-MX": {
-    "handoffs": 20,
-    "selectionSha256": "f19d1317d99181522932ad2e147abeb489953ff5ea2644108a4098a90dda3c16"
+    "handoffs": 22,
+    "selectionSha256": "1f2937a675b0609d096e888192c8baa614a37523cf487d6bdd05769b3288955a"
   },
   "es-AR": {
-    "handoffs": 14,
-    "selectionSha256": "416995bd39956bce5efff29a4eeeccf0e09d13f23c9136b10f64ec5abf4878f3"
+    "handoffs": 16,
+    "selectionSha256": "ba067513d06d63180f464427e738c496dd60027f16e201da337d37ead492b9a6"
   },
   "it-IT": {
-    "handoffs": 19,
-    "selectionSha256": "24a28e376283c7ee57d960407c9a6d53034b90defc11f71b433fa17c84672f76"
+    "handoffs": 21,
+    "selectionSha256": "adeeccccbeb802f5862e40102ef9e69eb44e7dc42c91903bd70543431ef20b66"
   },
   "pt-PT": {
-    "handoffs": 16,
-    "selectionSha256": "cfcf2fce21894a4c38552d36db913492a02116ef1c6681b321ab65bf20005357"
+    "handoffs": 18,
+    "selectionSha256": "ba1bfd424ac000daaadd69a82b4deac4629fde4c96a683cf54b2f511afd88ad2"
   },
   "pt-BR": {
-    "handoffs": 17,
-    "selectionSha256": "ab15338effebe2835ee09ce3f1189f29392d17f5c9915674ede32164497e2804"
+    "handoffs": 19,
+    "selectionSha256": "f32a13a37c4b71dcfedba78f024f7f06941e7ec6689cfc6cdcb5a00ebf7071a5"
   }
 }

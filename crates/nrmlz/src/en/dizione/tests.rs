@@ -138,3 +138,38 @@ fn can_prepare_from_the_default_nrmlz_stage_without_a_model() {
         .prepare(&"he ".repeat(1000), |_| true, |_| None)
         .is_err());
 }
+
+#[test]
+fn spelled_plurals_keep_the_suffix_on_the_last_letter() {
+    let rules = compatibility();
+    for raw in [
+        "PDFs", "IDs", "APIs", "GPUs", "EMTs", "RVs", "SSDs", "ICUs", "PDF's", "RV's",
+    ] {
+        let result = rules.prepare(raw, |_| true, |_| None).unwrap();
+        assert_eq!(result.normalized, raw);
+        let [Token::Word(w)] = &result.tokens[..] else {
+            panic!("{raw}")
+        };
+        assert!(w.spell, "{raw}");
+        assert_eq!(w.raw, raw);
+        assert_eq!(
+            w.text,
+            format!(
+                "{}'s",
+                raw.trim_end_matches('s')
+                    .trim_end_matches('\'')
+                    .to_ascii_lowercase()
+            )
+        );
+    }
+    for raw in ["NASA", "URLsafe", "Apis", "ids", "RVshell", "PDFS", "JPEGs"] {
+        let result = rules.prepare(raw, |_| true, |_| None).unwrap();
+        assert!(
+            !result
+                .tokens
+                .iter()
+                .any(|t| matches!(t, Token::Word(w) if w.spell && w.text.ends_with("'s"))),
+            "{raw}"
+        );
+    }
+}
